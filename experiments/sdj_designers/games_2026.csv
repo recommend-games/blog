@@ -1,56 +1,56 @@
 bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,designer
-1,Die Macher,1986,spiel,False,False,True,,6.97486,1
-5,Acquire,1963,spiel,False,False,True,,7.12786,4
-9,El Caballero,1998,spiel,False,False,True,,5.84518,7
-9,El Caballero,1998,spiel,False,False,True,,5.84518,8
-10,Elfenland,1998,spiel,True,True,True,,6.41554,9
-11,Bohnanza,1997,spiel,False,False,True,,6.96458,10
-13,Catan,1995,spiel,True,True,True,,6.90148,11
-14,Basari,1998,spiel,False,False,True,,6.0303,12
-19,Wacky Wacky West,1991,spiel,True,True,True,,5.85082,11
-38,Runes,1981,spiel,False,False,True,,5.52685,34
-38,Runes,1981,spiel,False,False,True,,5.52685,35
-38,Runes,1981,spiel,False,False,True,,5.52685,36
-41,Can't Stop,1980,spiel,False,False,True,,6.79512,4
-42,Tigris & Euphrates,1997,spiel,False,False,True,,7.50526,2
-44,David & Goliath,1997,spiel,False,False,True,,5.93044,12
-45,Liar's Dice,1800,spiel,True,True,True,,6.72787,25
-46,Medici,1995,spiel,False,False,True,,6.82794,2
-47,Chinatown,1999,spiel,False,False,True,,7.10786,37
-49,Mamma Mia!,1998,spiel,False,False,True,,6.21059,10
-54,Tikal,1999,spiel,True,True,True,,7.10472,7
-54,Tikal,1999,spiel,True,True,True,,7.10472,42
-57,Schoko & Co.,1987,spiel,False,False,True,,5.67648,44
-57,Schoko & Co.,1987,spiel,False,False,True,,5.67648,45
-59,Giganten,1999,spiel,False,True,True,,5.95458,48
-60,Vinci,1999,spiel,False,False,True,,6.46624,49
-66,Löwenherz,1997,spiel,False,False,True,,6.33266,11
-72,Verräter,1998,spiel,False,False,True,,6.03737,59
-73,Show Manager,1996,spiel,False,False,True,,6.13545,60
-88,Torres,1999,spiel,True,True,True,,6.73874,7
-88,Torres,1999,spiel,True,True,True,,6.73874,42
-93,El Grande,1995,spiel,True,True,True,,7.59511,7
-93,El Grande,1995,spiel,True,True,True,,7.59511,8
-94,Union Pacific,1999,spiel,False,True,True,,6.59099,9
-110,Auf Achse,1987,spiel,True,True,True,,5.82768,7
-112,Condottiere,1995,spiel,False,False,True,,6.62212,79
-112,Condottiere,1995,spiel,False,False,True,,6.62212,80
-112,Condottiere,1995,spiel,False,False,True,,6.62212,72460
-115,I'm the Boss!,1994,spiel,False,False,True,,6.28255,4
-117,Ta Yü,1999,spiel,False,False,True,,6.06725,83
-118,Modern Art,1992,spiel,False,False,True,,7.33263,2
-120,Hoity Toity,1990,spiel,True,True,True,,6.19425,11
-122,Quo Vadis?,1992,spiel,False,False,True,,5.98698,2
-125,Money!,1999,spiel,False,False,True,,6.16714,2
-128,Take it Easy!,1983,spiel,False,False,True,,6.13023,84
-132,Caesar & Cleopatra,1997,spiel,False,False,True,,6.08627,87
-135,Kontor,1999,spiel,False,False,True,,5.61547,86
-145,Metropolis,1984,spiel,False,False,True,,5.61917,4
-150,PitchCar,1995,spiel,False,False,False,Dexterity Game,6.97701,5
-152,Mü & More,1995,spiel,False,False,True,,6.27279,74
-152,Mü & More,1995,spiel,False,False,True,,6.27279,75
-155,Was sticht?,1993,spiel,False,False,True,,5.83415,1
-175,What the Heck?,1988,spiel,False,False,True,,6.0244,24
+1,Die Macher,1986,spiel,False,False,True,,6.97417,1
+5,Acquire,1963,spiel,False,False,True,,7.12815,4
+9,El Caballero,1998,spiel,False,False,True,,5.84347,7
+9,El Caballero,1998,spiel,False,False,True,,5.84347,8
+10,Elfenland,1998,spiel,True,True,True,,6.41438,9
+11,Bohnanza,1997,spiel,False,False,True,,6.96517,10
+13,Catan,1995,spiel,True,True,True,,6.90073,11
+14,Basari,1998,spiel,False,False,True,,6.03052,12
+19,Wacky Wacky West,1991,spiel,True,True,True,,5.84958,11
+38,Runes,1981,spiel,False,False,True,,5.52653,34
+38,Runes,1981,spiel,False,False,True,,5.52653,35
+38,Runes,1981,spiel,False,False,True,,5.52653,36
+41,Can't Stop,1980,spiel,False,False,True,,6.79752,4
+42,Tigris & Euphrates,1997,spiel,False,False,True,,7.50514,2
+44,David & Goliath,1997,spiel,False,False,True,,5.93141,12
+45,Liar's Dice,1800,spiel,True,True,True,,6.72917,25
+46,Medici,1995,spiel,False,False,True,,6.82857,2
+47,Chinatown,1999,spiel,False,False,True,,7.10672,37
+49,Mamma Mia!,1998,spiel,False,False,True,,6.21046,10
+54,Tikal,1999,spiel,True,True,True,,7.10482,7
+54,Tikal,1999,spiel,True,True,True,,7.10482,42
+57,Schoko & Co.,1987,spiel,False,False,True,,5.67588,44
+57,Schoko & Co.,1987,spiel,False,False,True,,5.67588,45
+59,Giganten,1999,spiel,False,True,True,,5.95345,48
+60,Vinci,1999,spiel,False,False,True,,6.46424,49
+66,Löwenherz,1997,spiel,False,False,True,,6.33419,11
+72,Verräter,1998,spiel,False,False,True,,6.03608,59
+73,Show Manager,1996,spiel,False,False,True,,6.1352,60
+88,Torres,1999,spiel,True,True,True,,6.74001,7
+88,Torres,1999,spiel,True,True,True,,6.74001,42
+93,El Grande,1995,spiel,True,True,True,,7.59529,7
+93,El Grande,1995,spiel,True,True,True,,7.59529,8
+94,Union Pacific,1999,spiel,False,True,True,,6.58942,9
+110,Auf Achse,1987,spiel,True,True,True,,5.82785,7
+112,Condottiere,1995,spiel,False,False,True,,6.62356,79
+112,Condottiere,1995,spiel,False,False,True,,6.62356,80
+112,Condottiere,1995,spiel,False,False,True,,6.62356,72460
+115,I'm the Boss!,1994,spiel,False,False,True,,6.28351,4
+117,Ta Yü,1999,spiel,False,False,True,,6.06628,83
+118,Modern Art,1992,spiel,False,False,True,,7.33254,2
+120,Hoity Toity,1990,spiel,True,True,True,,6.195,11
+122,Quo Vadis?,1992,spiel,False,False,True,,5.98721,2
+125,Money!,1999,spiel,False,False,True,,6.16845,2
+128,Take it Easy!,1983,spiel,False,False,True,,6.13,84
+132,Caesar & Cleopatra,1997,spiel,False,False,True,,6.08559,87
+135,Kontor,1999,spiel,False,False,True,,5.6139,86
+145,Metropolis,1984,spiel,False,False,True,,5.61876,4
+150,PitchCar,1995,spiel,False,False,False,Dexterity Game,6.97667,5
+152,Mü & More,1995,spiel,False,False,True,,6.27188,74
+152,Mü & More,1995,spiel,False,False,True,,6.27188,75
+155,Was sticht?,1993,spiel,False,False,True,,5.83345,1
+175,What the Heck?,1988,spiel,False,False,True,,6.02503,24
 196,Kremlin,1986,spiel,False,False,True,,6.29139,172
 199,Manhattan,1994,spiel,True,True,True,,6.37281,117
 202,Targui,1988,spiel,False,False,True,,5.71021,199
@@ -166,7 +166,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 1045,Malawi,1986,spiel,False,False,True,,5.52396,1130
 1063,Schraumen,1992,spiel,False,False,True,,5.4959,172
 1071,Aztec,1995,spiel,False,False,True,,5.52939,83
-1072,Wat'n dat!?,1996,spiel,False,False,True,,5.6216,2077
+1072,Wat'n dat!?,1996,spiel,False,False,True,,5.62117,2077
 1077,Baubylon,1981,spiel,False,False,True,,5.51501,94
 1082,Invers,1991,spiel,False,False,True,,5.52545,244
 1101,Flying Carpet,1987,spiel,False,False,True,,5.53617,511
@@ -197,7 +197,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 1597,Streetcar,1995,spiel,False,False,True,,5.88776,13
 1702,Klondike,1993,kinder,True,True,True,,5.62043,579
 1702,Klondike,1993,kinder,True,True,True,,5.62043,580
-1703,Kula Kula,1991,spiel,False,False,True,,5.4873,94
+1703,Kula Kula,1991,spiel,False,False,True,,5.48802,94
 1733,Iago,1984,spiel,False,False,True,,,24
 1753,Im Märchenwald,2000,kinder,False,True,True,,5.51548,748
 1806,The Piggyback Brigade,2001,kinder,False,True,True,,5.59229,24
@@ -262,12 +262,12 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 4586,Bärenspiel,1983,spiel,False,False,True,,5.50235,816
 4636,Clans,2002,spiel,False,True,True,,6.24646,138
 5096,Sly,1975,spiel,False,False,True,,5.51775,4
-5136,Piraten-Abenteuer,1991,kinder,True,True,True,,5.52575,7
+5136,Piraten-Abenteuer,1991,kinder,True,True,True,,5.52565,7
 5380,Lancelot,1985,spiel,False,False,True,,5.51418,365
 5389,Niki Lauda's Formel 1,1980,spiel,False,False,True,,5.53876,7
 5404,Amun-Re,2003,spiel,False,False,True,,6.90938,2
 5664,3 Or More,1980,spiel,False,False,True,,5.50315,5339
-5694,Highly Suspect!,2002,kinder,False,True,True,,5.53513,500
+5694,Highly Suspect!,2002,kinder,False,True,True,,5.53561,500
 5707,Cuckoo Zoo,2002,kinder,False,False,True,,5.50952,1210
 5709,Touché,1979,spiel,False,False,True,,5.49829,3
 5709,Touché,1979,spiel,False,False,True,,5.49829,2114
@@ -281,7 +281,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 5825,Paris Paris,2003,spiel,False,False,True,,5.73867,86
 5886,Die Dracheninsel,2003,spiel,False,True,True,,5.50214,316
 5953,Karambolage,1995,kinder,True,True,True,,5.54195,256
-5986,Ra: Strategy Among Hexagons,1981,spiel,False,False,True,,5.5073,839
+5986,Ra: Strategy Among Hexagons,1981,spiel,False,False,True,,5.50727,839
 6249,Alhambra,2003,spiel,True,True,True,,6.9057,60
 6383,Life Style,1989,spiel,False,False,True,,5.50192,782
 6383,Life Style,1989,spiel,False,False,True,,5.50192,783
@@ -302,7 +302,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 7806,Vive le Roi!,2003,spiel,False,False,True,,5.94987,2729
 7806,Vive le Roi!,2003,spiel,False,False,True,,5.94987,7227
 7854,YINSH,2003,spiel,False,False,True,,7.25942,244
-7973,My Haunted Castle,1989,kinder,True,True,True,,5.51108,179
+7973,My Haunted Castle,1989,kinder,True,True,True,,5.51079,179
 7993,Pole Position,1989,spiel,False,False,True,,5.53848,1130
 8051,Attika,2003,spiel,False,False,True,,6.57093,59
 8126,Maya,2003,spiel,False,False,True,,5.66245,2790
@@ -313,7 +313,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 8203,"Hey, That's My Fish!",2003,spiel,False,False,True,,6.57038,132
 8203,"Hey, That's My Fish!",2003,spiel,False,False,True,,6.57038,2815
 8217,San Juan,2004,spiel,False,False,True,,7.05012,117
-8262,Mücke mit Tücke,2003,kinder,False,False,True,,5.50651,1726
+8262,Mücke mit Tücke,2003,kinder,False,False,True,,5.50648,1726
 8299,Robbys Rutschpartie,2003,kinder,False,True,True,,,7
 8299,Robbys Rutschpartie,2003,kinder,False,True,True,,,272
 8299,Robbys Rutschpartie,2003,kinder,False,True,True,,,2268
@@ -338,7 +338,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 9989,Mare Polare,2004,kinder,False,True,True,,5.50453,285
 10508,Leinen los!,1997,kinder,True,True,True,,5.51753,24
 10509,Ringel-Rangel,1993,kinder,True,True,True,,,1391
-10511,Gute Freunde,1988,kinder,True,True,True,,5.49159,24
+10511,Gute Freunde,1988,kinder,True,True,True,,5.49162,24
 10802,Somethin' Fishy,2004,spiel,False,False,True,,5.52148,961
 10814,Dawn Under,2004,spiel,False,True,True,,5.75697,3513
 10997,Boomtown,2004,spiel,False,False,True,,6.03828,125
@@ -451,7 +451,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 21882,Blue Moon City,2006,spiel,False,True,True,,6.69564,2
 21985,Giro Galoppo,2006,kinder,False,True,True,,5.73325,272
 21986,Ramba Samba,2006,kinder,False,False,True,,5.50196,8022
-21987,Doktor Schlüsselbart,2006,kinder,False,False,True,,5.51565,6623
+21987,Doktor Schlüsselbart,2006,kinder,False,False,True,,5.51559,6623
 22123,Enkounter,2006,spiel,False,False,True,,5.50469,6304
 22123,Enkounter,2006,spiel,False,False,True,,5.50469,6305
 22233,Fischmarkt,2006,spiel,False,False,True,,5.53017,4323
@@ -488,7 +488,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 27173,Vikings,2007,spiel,False,False,True,,6.84965,42
 27363,Danger 13,2007,spiel,False,False,True,,5.54358,381
 27385,Alchemist,2007,spiel,False,False,True,,5.76484,3540
-27536,Der kleine Sprechdachs,2006,kinder,False,False,True,,5.49922,2
+27536,Der kleine Sprechdachs,2006,kinder,False,False,True,,5.49923,2
 27588,Zooloretto,2007,spiel,True,True,True,,6.58309,86
 27940,RattleSnake,2007,kinder,False,False,True,,5.61651,3247
 27948,Beppo der Bock,2007,kinder,True,True,True,,5.53232,267
@@ -505,7 +505,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 28834,Heli Hopper,2007,kinder,False,False,True,,5.4943,8566
 28856,Cornu,2001,kinder,False,False,True,,,94
 29017,Dschungelschatz,2006,kinder,False,False,True,,5.62108,285
-29073,Blockers!,2007,spiel,False,False,True,,6.04748,2201
+29073,Triskel,2007,spiel,False,False,True,,6.04472,2201
 29223,Marrakech,2007,spiel,False,True,True,,6.33651,79
 29355,Knister,2007,spiel,False,False,True,,5.732,8679
 29411,Castle Knights,2007,kinder,False,True,True,,5.60687,6647
@@ -548,7 +548,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 35812,Wild Vikings,2008,kinder,False,False,True,,5.55395,3990
 36218,Dominion,2008,spiel,True,True,True,,7.47319,10525
 36725,Lauras erste Übernachtung,2007,kinder,False,False,True,,,645
-36727,Capt'n Sharky: Abenteuer auf der Schatzinsel,2008,kinder,False,True,True,,5.51215,645
+36727,Capt'n Sharky: Abenteuer auf der Schatzinsel,2008,kinder,False,True,True,,5.5121,645
 36728,Pingo Tour,2008,kinder,False,False,True,,,1794
 36729,Fluss der Drachen,2008,kinder,False,True,True,,,6940
 36729,Fluss der Drachen,2008,kinder,False,True,True,,,6941
@@ -564,13 +564,13 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 38657,Cities,2008,spiel,False,False,True,,5.82636,9369
 38984,MOW,2008,spiel,False,False,True,,5.75231,1727
 39095,Klickado,2008,kinder,False,False,True,,5.53849,11333
-39192,Schwarzer Kater,2008,kinder,False,False,True,,5.48229,4677
+39192,Schwarzer Kater,2008,kinder,False,False,True,,5.48243,4677
 39856,Dixit,2008,spiel,True,True,True,,7.06239,11547
 40234,Einauge sei wachsam!,2009,spiel,False,False,True,,5.62725,7
 40234,Einauge sei wachsam!,2009,spiel,False,False,True,,5.62725,42
 40393,FITS,2009,spiel,False,True,True,,6.12977,2
 40425,Maori,2009,spiel,False,False,True,,5.94147,173
-40619,Tonga Island,2009,kinder,False,True,True,,5.52539,13
+40619,Tonga Island,2009,kinder,False,True,True,,5.52529,13
 40628,Finca,2009,spiel,False,True,True,,6.7064,314
 40628,Finca,2009,spiel,False,True,True,,6.7064,11782
 40769,Valdora,2009,spiel,False,False,True,,6.06273,86
@@ -593,10 +593,10 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 54137,Battle Sheep,2010,spiel,False,False,True,,6.24756,2432
 55834,Mosaix,2009,spiel,False,False,True,,5.73589,11797
 56933,Penguin Party,2008,spiel,False,False,True,,6.06339,2
-57349,Vampires of the Night,2009,kinder,False,True,True,,5.54645,1288
-57349,Vampires of the Night,2009,kinder,False,True,True,,5.54645,3432
-58565,Panic Tower!,2009,kinder,False,True,True,,5.52986,3342
-58565,Panic Tower!,2009,kinder,False,True,True,,5.52986,3343
+57349,Vampires of the Night,2009,kinder,False,True,True,,5.54628,1288
+57349,Vampires of the Night,2009,kinder,False,True,True,,5.54628,3432
+58565,Panic Tower!,2009,kinder,False,True,True,,5.52964,3342
+58565,Panic Tower!,2009,kinder,False,True,True,,5.52964,3343
 59223,Diego Drachenzahn,2009,kinder,True,True,True,,5.58466,500
 59776,Razzo Raketo,2009,kinder,False,False,True,,,10067
 60245,Mummy's Treasure,2009,kinder,False,False,True,,5.57376,4884
@@ -649,7 +649,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 91514,Rhino Hero,2011,kinder,False,False,True,,6.62553,3911
 91514,Rhino Hero,2011,kinder,False,False,True,,6.62553,44378
 91523,Mondo,2011,spiel,False,False,True,,5.97988,86
-91653,Zicke Zacke: Finde die Verstecke hinter Zaun und Hecke,2011,kinder,False,False,True,,5.52664,44443
+91653,Zicke Zacke: Finde die Verstecke hinter Zaun und Hecke,2011,kinder,False,False,True,,5.52702,44443
 91671,Da ist der Wurm drin,2011,kinder,True,True,True,,5.7057,44455
 91873,Strasbourg,2011,kenner,False,True,True,,6.41657,4958
 92415,Skull,2011,spiel,False,False,True,,7.00805,1318
@@ -666,7 +666,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 98122,Monster Trap,2011,kinder,False,True,True,,5.58207,6941
 98229,Pictomania,2011,spiel,False,False,True,,6.59501,789
 98778,Hanabi,2010,spiel,True,True,True,,6.91912,9714
-99316,Grimaffen,2010,kinder,False,False,True,,5.50571,2
+99316,Grimaffen,2010,kinder,False,False,True,,5.50566,2
 99379,Octo,2010,kinder,False,False,True,,,3524
 103132,Rapa Nui,2011,spiel,False,False,True,,5.83322,398
 104006,Village,2011,kenner,True,True,True,,7.28068,6940
@@ -680,7 +680,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 105593,Cheating Moth,2011,kinder,False,False,True,,6.09088,51523
 106217,Hawaii,2011,kenner,False,False,True,,6.5467,51590
 107529,Kingdom Builder,2011,spiel,True,True,True,,6.77904,10525
-107680,Broomsticks and Backflips,2011,kinder,False,False,True,,5.50157,93
+107680,Broomsticks and Backflips,2011,kinder,False,False,True,,5.50178,93
 108157,Kalimambo,2011,spiel,False,False,True,,5.60435,52026
 108831,Kulami,2011,spiel,False,False,True,,5.89335,42256
 112897,Magors Lesezauber,2010,kinder,False,False,True,,,645
@@ -701,7 +701,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 120677,Terra Mystica,2012,kenner,False,False,True,,7.8556,4300
 120677,Terra Mystica,2012,kenner,False,False,True,,7.8556,4407
 124361,Concordia,2013,kenner,False,True,True,,7.92266,6045
-124378,Die kleinen Drachenritter,2012,kinder,False,True,True,,5.49697,4884
+124378,Die kleinen Drachenritter,2012,kinder,False,True,True,,5.49699,4884
 125618,Libertalia,2012,spiel,False,False,True,,6.8606,7640
 126163,Tzolk'in: The Mayan Calendar,2012,kenner,False,False,True,,7.67893,35418
 126163,Tzolk'in: The Mayan Calendar,2012,kenner,False,False,True,,7.67893,59986
@@ -722,7 +722,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 130792,The Enchanted Tower,2012,kinder,True,True,True,,5.91306,6941
 130877,Blood Bound,2013,kenner,False,False,True,,5.93,63813
 131260,Qwixx,2012,spiel,False,True,True,,6.65954,11781
-131788,Game Over,2012,kinder,False,False,True,,5.54589,64265
+131788,Game Over,2012,kinder,False,False,True,,5.54527,64265
 132372,Guildhall,2012,kenner,False,False,True,,6.37419,52007
 132783,Monster-Alarm,2011,kinder,False,False,True,,,64767
 133620,Yay!,2012,spiel,False,False,True,,5.53115,256
@@ -730,14 +730,14 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 135851,Connect the Thoughts,2013,kinder,False,False,True,,5.50253,1210
 136280,La Boca,2013,spiel,False,False,True,,6.18136,6940
 136280,La Boca,2013,spiel,False,False,True,,6.18136,6941
-136712,"Linus, der kleine Magier",2013,kinder,False,False,True,,5.51155,3990
+136712,"Linus, der kleine Magier",2013,kinder,False,False,True,,5.51146,3990
 136888,Bruges,2013,kenner,False,True,True,,7.09766,4958
 136991,Loony Quest,2015,spiel,False,False,True,,6.49372,3327
 136991,Loony Quest,2015,spiel,False,False,True,,6.49372,3418
 137152,Mucca Pazza,2013,kinder,False,True,True,,5.49738,64163
 137155,Potato Man,2013,spiel,False,False,True,,6.08204,173
 137155,Potato Man,2013,spiel,False,False,True,,6.08204,237
-137297,Rise of Augustus,2013,spiel,False,True,True,,6.45266,7640
+137297,Rise of Augustus,2013,spiel,False,True,True,,6.45217,7640
 137408,Amerigo,2013,kenner,False,False,True,,6.90386,4958
 137480,Gold am Orinoko,2013,kinder,False,True,True,,5.59829,129
 137909,Bugs in the Kitchen,2013,kinder,False,False,True,,5.74086,1783
@@ -770,7 +770,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 148768,"Oh Schreck, der Speck fliegt weg!",2013,kinder,False,False,True,,,305
 148768,"Oh Schreck, der Speck fliegt weg!",2013,kinder,False,False,True,,,69969
 148949,Istanbul,2014,kenner,True,True,True,,7.36942,381
-153753,Gruselrunde zur Geisterstunde,2014,kinder,False,False,True,,5.50241,645
+153753,Gruselrunde zur Geisterstunde,2014,kinder,False,False,True,,5.5024,645
 153938,Camel Up,2014,spiel,True,True,True,,6.87439,10067
 154681,Flizz & Miez,2014,kinder,False,True,True,,5.51334,427
 154681,Flizz & Miez,2014,kinder,False,True,True,,5.51334,11222
@@ -782,7 +782,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 161936,Pandemic Legacy: Season 1,2015,kenner,False,True,True,,8.34319,378
 161936,Pandemic Legacy: Season 1,2015,kenner,False,True,True,,8.34319,442
 162082,Deus,2014,kenner,False,False,True,,6.90436,38335
-162191,Look!,2012,kinder,False,False,True,,5.54908,1210
+162191,Look!,2012,kinder,False,False,True,,5.5493,1210
 163412,Patchwork,2014,spiel,False,False,True,,7.47005,10
 163930,Abracada...What?,2014,spiel,False,False,True,,5.96446,41794
 163968,Elysium,2015,kenner,False,True,True,,6.85312,56058
@@ -810,8 +810,8 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 172308,Broom Service,2015,kenner,True,True,True,,6.86436,11767
 172386,Mombasa,2015,kenner,False,False,True,,7.47274,11767
 172507,Mmm!,2015,kinder,False,True,True,,5.6985,2
-172542,Push a Monster,2015,kinder,False,True,True,,5.59333,3990
-172542,Push a Monster,2015,kinder,False,True,True,,5.59333,10614
+172542,Push a Monster,2015,kinder,False,True,True,,5.59108,3990
+172542,Push a Monster,2015,kinder,False,True,True,,5.59108,10614
 172543,Chef Alfredo,2015,kinder,False,False,True,,5.53461,86
 172550,Harry Hopper,2015,kinder,False,False,True,,5.51234,80476
 172931,Outfoxed!,2014,kinder,False,False,True,,6.61014,27808
@@ -820,19 +820,19 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 173090,The Game,2015,spiel,False,True,True,,6.4992,11781
 173346,7 Wonders Duel,2015,kenner,False,False,True,,7.94935,1727
 173346,7 Wonders Duel,2015,kenner,False,False,True,,7.94935,9714
-174219,Time's Up! Kids,2015,kinder,False,False,True,,5.70205,567
+174219,Time's Up! Kids,2015,kinder,False,False,True,,5.70194,567
 176494,Isle of Skye: From Chieftain to King,2015,kenner,True,True,True,,7.20996,8397
 176494,Isle of Skye: From Chieftain to King,2015,kenner,True,True,True,,7.20996,11767
 177478,IKI,2015,kenner,False,True,True,,7.02385,77702
 177524,ICECOOL,2016,kinder,True,True,True,,6.54718,66638
-178053,Schatz-Rabatz,2015,kinder,False,True,True,,5.51734,60914
+178053,Schatz-Rabatz,2015,kinder,False,True,True,,5.51721,60914
 178900,Codenames,2015,spiel,True,True,True,,7.42716,789
 180565,Die geheimnisvolle Drachenhöhle,2015,kinder,False,False,True,,5.51021,607
 180565,Die geheimnisvolle Drachenhöhle,2015,kinder,False,False,True,,5.51021,49760
 183006,Qwinto,2015,spiel,False,False,True,,6.40869,4307
 183006,Qwinto,2015,spiel,False,False,True,,6.40869,4308
 183251,Karuba,2015,spiel,False,True,True,,6.85981,381
-183401,Sleepy Castle,2015,kinder,False,False,True,,5.53706,256
+183401,Sleepy Castle,2015,kinder,False,False,True,,5.53781,256
 184490,Mein Schatz,2015,kinder,False,False,True,,5.51828,961
 186302,Die Fiesen 7,2015,spiel,False,False,True,,5.72905,144
 191004,My First Stone Age,2016,kinder,True,True,True,,6.09946,4884
@@ -866,7 +866,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 203427,Fabled Fruit,2016,spiel,False,False,True,,6.56739,141
 204583,Kingdomino,2016,spiel,True,True,True,,7.16836,1727
 204592,The Mysterious Forest,2016,kinder,False,True,True,,5.56293,3540
-206915,Tempel des Schreckens,2016,spiel,False,False,True,,6.55208,82544
+206915,Tempel des Schreckens,2016,spiel,False,False,True,,6.55776,82544
 206938,Kullerhexe,2016,kinder,False,False,True,,5.52335,4884
 206939,Do De Li Do,2016,spiel,False,False,True,,5.86188,144
 207830,5-Minute Dungeon,2017,spiel,False,False,True,,6.58108,85851
@@ -878,7 +878,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 217861,Paper Tales,2017,kenner,False,False,True,,6.53871,76303
 218333,Rhino Hero: Super Battle,2017,kinder,False,False,True,,6.69912,3911
 218333,Rhino Hero: Super Battle,2017,kinder,False,False,True,,6.69912,44378
-219215,Werewords,2017,spiel,False,True,True,,6.65119,6046
+219215,Werewords,2017,spiel,False,True,True,,6.64917,6046
 219509,Captain Silver,2017,kinder,False,True,True,,5.56792,3990
 219509,Captain Silver,2017,kinder,False,True,True,,5.56792,10614
 221107,Pandemic Legacy: Season 2,2017,kenner,False,False,False,Special Prize,7.68596,378
@@ -947,7 +947,7 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 258779,Planet Unknown,2022,kenner,False,True,True,,7.41319,98336
 259374,Belratti,2018,spiel,False,False,True,,6.23894,104579
 259830,Hedgehog Roll,2019,kinder,True,True,True,,5.67814,111626
-261265,Monster-Bande,2018,kinder,False,False,True,,5.52772,112154
+261265,Monster-Bande,2018,kinder,False,False,True,,5.5275,112154
 262712,Res Arcana,2019,kenner,False,False,True,,7.38519,150
 263918,Cartographers,2019,kenner,False,True,True,,7.38542,109218
 264055,Draftosaurus,2019,spiel,False,False,True,,6.8535,4337
@@ -970,9 +970,9 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 270140,Go Gecko Go!,2019,kinder,False,True,True,,5.54953,34434
 271785,Slide Quest,2019,kinder,False,False,True,,5.97813,57953
 271785,Slide Quest,2019,kinder,False,False,True,,5.97813,77649
-274960,Point Salad,2019,spiel,False,False,True,,6.91032,116180
-274960,Point Salad,2019,spiel,False,False,True,,6.91032,116181
-274960,Point Salad,2019,spiel,False,False,True,,6.91032,116182
+274960,Point Salad,2019,spiel,False,False,True,,6.90714,116180
+274960,Point Salad,2019,spiel,False,False,True,,6.90714,116181
+274960,Point Salad,2019,spiel,False,False,True,,6.90714,116182
 283073,Zoo Run,2019,kinder,False,False,True,,5.55192,78797
 284083,The Crew: The Quest for Planet Nine,2019,kenner,True,True,True,,7.61111,45563
 284108,Pictures,2019,spiel,True,True,True,,6.58581,60694
@@ -985,20 +985,20 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 286569,Octopus,2018,kinder,False,False,True,,,59321
 287591,Storytailors,2020,kinder,False,True,True,,5.62976,79462
 287591,Storytailors,2020,kinder,False,True,True,,5.62976,79463
-288969,Puzzle-Memo,2019,kinder,False,False,True,,5.51899,173
+288969,Puzzle-Memo,2019,kinder,False,False,True,,5.51891,173
 291453,SCOUT,2019,spiel,False,True,True,,7.57361,116503
 291457,Gloomhaven: Jaws of the Lion,2020,kenner,False,False,True,,8.0896,69802
 291549,Go Slow!,2020,kinder,False,False,True,,5.54297,8767
 291550,Foto Fish,2020,kinder,False,True,True,,5.53075,106414
-291859,Riftforce,2021,kenner,False,False,True,,6.45768,101836
+291859,Riftforce,2021,kenner,False,False,True,,6.45413,101836
 295486,My City,2020,spiel,False,True,True,,7.2405,2
 295947,Cascadia,2021,spiel,True,True,True,,7.73046,122804
 296514,Robots,2020,kinder,False,True,True,,5.54277,12
 299028,Dream Catcher,2020,kinder,False,False,True,,5.53001,3327
 299028,Dream Catcher,2020,kinder,False,False,True,,5.53001,3418
 299169,Spicy,2020,spiel,False,False,True,,6.73081,111439
-299630,Honey,2021,kinder,False,False,True,,5.52257,77946
-299630,Honey,2021,kinder,False,False,True,,5.52257,84381
+299630,Honey,2021,kinder,False,False,True,,5.52354,77946
+299630,Honey,2021,kinder,False,False,True,,5.52354,84381
 299684,Khôra: Rise of an Empire,2021,kenner,False,False,True,,6.70944,117987
 300010,Dragomino,2020,kinder,True,True,True,,6.34337,1727
 300010,Dragomino,2020,kinder,True,True,True,,6.34337,79462
@@ -1021,10 +1021,10 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 318195,Biss 20,2020,spiel,False,False,True,,5.81868,173
 318195,Biss 20,2020,spiel,False,False,True,,5.81868,85283
 318243,Hitster,2022,spiel,False,False,True,,7.03054,153553
-318560,Witchstone,2021,kenner,False,False,True,,6.74178,2
-318560,Witchstone,2021,kenner,False,False,True,,6.74178,76530
+318560,Witchstone,2021,kenner,False,False,True,,6.74492,2
+318560,Witchstone,2021,kenner,False,False,True,,6.74492,76530
 318977,MicroMacro: Crime City,2020,spiel,True,True,True,,7.20763,70631
-320157,Swip'Sheep,2020,kinder,False,False,True,,5.49773,111422
+320157,Swip'Sheep,2020,kinder,False,False,True,,5.49775,111422
 320840,Tapikékoi,2020,kinder,False,False,True,,,81298
 320840,Tapikékoi,2020,kinder,False,False,True,,,130860
 322039,The Key: Sabotage at Lucky Llama Land,2020,spiel,False,False,True,,5.73836,45563
@@ -1065,8 +1065,8 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 350933,The Guild of Merchant Explorers,2022,kenner,False,True,True,,7.13702,56058
 350933,The Guild of Merchant Explorers,2022,kenner,False,True,True,,7.13702,69007
 351937,Carla Caramel,2022,kinder,False,True,True,,5.53454,113106
-352515,Trio,2021,spiel,False,False,True,,7.02978,72830
-353288,Trekking Through History,2022,spiel,False,False,True,,6.96133,35026
+352515,Trio,2021,spiel,False,False,True,,7.02933,72830
+353288,Trekking Through History,2022,spiel,False,False,True,,6.96032,35026
 353545,Next Station: London,2022,spiel,False,True,True,,6.93932,69007
 354886,Quacks & Co.: Quedlinburg Dash,2022,kinder,False,True,True,,6.15197,80162
 354892,That's Pretty Clever! Kids,2022,kinder,False,True,True,,5.75899,80162
@@ -1095,9 +1095,9 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 370164,Fun Facts,2022,spiel,False,True,True,,6.37134,95143
 370591,Dorfromantik: The Board Game,2022,spiel,True,True,True,,7.1739,461
 370591,Dorfromantik: The Board Game,2022,spiel,True,True,True,,7.1739,7808
-373055,Ritual,2022,kenner,False,False,True,,5.747,109778
+373055,Ritual,2022,kenner,False,False,True,,5.74819,109778
 373106,Sky Team,2023,spiel,True,True,True,,7.89052,140103
-375651,That's Not a Hat,2023,spiel,False,False,True,,6.57862,95143
+375651,That's Not a Hat,2023,spiel,False,False,True,,6.57314,95143
 375737,Douzanimo,2022,kinder,False,False,True,,,79777
 376683,In the Footsteps of Darwin,2023,spiel,False,True,True,,6.55088,119408
 376683,In the Footsteps of Darwin,2023,spiel,False,True,True,,6.55088,123695
@@ -1115,12 +1115,12 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 392491,Taco Kitten Pizza,2023,kinder,False,True,True,,5.5212,89781
 393325,Captain Flip,2024,spiel,False,True,True,,6.73152,7640
 393325,Captain Flip,2024,spiel,False,True,True,,6.73152,49759
-393352,Perfect Words,2023,spiel,False,False,True,,5.85755,154736
+393352,Perfect Words,2023,spiel,False,False,True,,5.86383,154736
 393888,Match!,2023,spiel,False,False,True,,5.79035,153086
 396822,Le Clan des Souris,2023,kinder,False,True,True,,5.52057,97601
 399094,Lecker Lava,2023,kinder,False,False,True,,5.53807,102899
 400495,JinxO,2024,spiel,True,True,True,,5.86714,121032
-401885,Schätz it if you can,2023,spiel,False,False,True,,5.72887,314
+401885,Schätz it if you can,2023,spiel,False,False,True,,5.72993,314
 402360,Fluffy Valley,2023,kinder,False,False,True,,5.57147,72628
 402360,Fluffy Valley,2023,kinder,False,False,True,,5.57147,75577
 402457,Die Nadel im Heuhaufen,2023,kinder,False,False,True,,5.50842,126813
@@ -1149,14 +1149,14 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 422732,Agent Avenue,2024,spiel,False,False,True,,6.99812,139861
 422732,Agent Avenue,2024,spiel,False,False,True,,6.99812,162313
 423232,Cherry on the Cake,2024,kinder,True,True,True,,5.59178,80162
-424219,Zenith,2025,kenner,False,False,True,,7.03913,64917
-424219,Zenith,2025,kenner,False,False,True,,7.03913,119408
-424581,Half-and-Seek,2025,kinder,False,False,True,,5.52137,166402
-424975,Wilmot's Warehouse,2024,spiel,False,False,True,,6.31271,162908
-424975,Wilmot's Warehouse,2024,spiel,False,False,True,,6.31271,162909
-424975,Wilmot's Warehouse,2024,spiel,False,False,True,,6.31271,162910
-425078,You Little Stinker,2024,kinder,False,False,True,,5.49952,68072
-425078,You Little Stinker,2024,kinder,False,False,True,,5.49952,68073
+424219,Zenith,2025,kenner,False,False,True,,7.05411,64917
+424219,Zenith,2025,kenner,False,False,True,,7.05411,119408
+424581,Half-and-Seek,2025,kinder,False,False,True,,5.5265,166402
+424975,Wilmot's Warehouse,2024,spiel,False,False,True,,6.33204,162908
+424975,Wilmot's Warehouse,2024,spiel,False,False,True,,6.33204,162909
+424975,Wilmot's Warehouse,2024,spiel,False,False,True,,6.33204,162910
+425078,You Little Stinker,2024,kinder,False,False,True,,5.50252,68072
+425078,You Little Stinker,2024,kinder,False,False,True,,5.50252,68073
 425549,Moon Colony Bloodbath,2025,kenner,False,True,True,,7.04709,10525
 433007,Cascadia Junior,2025,kinder,False,True,True,,5.73381,122804
 433007,Cascadia Junior,2025,kinder,False,True,True,,5.73381,130905
@@ -1176,8 +1176,8 @@ bgg_id,name,year,award,winner,nominated,recommended,sonderpreis,bayes_rating,des
 449853,Frosted Blooms,2026,kenner,False,False,True,,6.03634,4337
 454672,Boss Fighters QR,2025,kenner,False,True,True,,6.47138,461
 454672,Boss Fighters QR,2025,kenner,False,True,True,,6.47138,7808
-454722,Boo Party,2025,kinder,False,True,True,,5.51444,78797
-454722,Boo Party,2025,kinder,False,True,True,,5.51444,94040
+454722,Boo Party,2025,kinder,False,True,True,,5.51562,78797
+454722,Boo Party,2025,kinder,False,True,True,,5.51562,94040
 456440,Cozy Stickerville,2026,spiel,False,True,True,,6.93138,6651
 462742,Morty Sorty Magic Shop,2026,spiel,False,True,True,,5.68963,110904
 464279,Paleolino,2026,kinder,False,False,True,,,4884
