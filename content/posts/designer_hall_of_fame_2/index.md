@@ -5,7 +5,7 @@ slug: game-designer-hall-of-fame-2
 share_img: /posts/game-designer-hall-of-fame-2/sdj-all.webp
 author: Markus Shepherd
 type: post
-date: 2026-11-24T21:38:50+02:00
+date: 2026-11-24T21:45:20+02:00
 tags:
   - Spiel des Jahres
   - Kennerspiel des Jahres
