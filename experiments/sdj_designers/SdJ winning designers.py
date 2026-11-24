@@ -6,7 +6,7 @@
 #       extension: .py
 #       format_name: percent
 #       format_version: '1.3'
-#       jupytext_version: 1.16.1
+#       jupytext_version: 1.19.7
 #   kernelspec:
 #     display_name: Python 3 (ipykernel)
 #     language: python
@@ -18,92 +18,119 @@
 
 # %%
 import jupyter_black
-import pandas as pd
+import polars as pl
 from more_itertools import powerset
+from pathlib import Path
 from pytility import arg_to_iter, clear_list, parse_int
+from tabulate import tabulate
 
 jupyter_black.load()
 
 SEED = 23
+# Set to e.g. "_2026" to write designers_2026.csv / games_2026.csv / table_2026.md
+# instead of overwriting the originals.
+OUTPUT_SUFFIX = "_2026"
 
-pd.options.display.max_columns = 100
-pd.options.display.max_rows = 100
-pd.options.display.float_format = "{:.6g}".format
+pl.Config.set_tbl_cols(100)
+pl.Config.set_tbl_rows(100)
+pl.Config.set_float_precision(6)
+
+STEPS = ("winner", "sonderpreis", "nominated", "recommended")
+COLUMN_STEPS = ("winner", "nominated", "recommended", "sonderpreis")
+AWARDS = ("kenner", "kinder", "spiel")
+
+DATA_DIR = Path.home() / "Recommend.Games" / "board-game-data" / "scraped"
 
 # %% [markdown]
 # ## Basic data
 
 # %%
-game_data = pd.read_csv(
-    "../../../board-game-data/scraped/bgg_GameItem.csv",
-    index_col="bgg_id",
-    low_memory=False,
+game_data = pl.scan_csv(DATA_DIR / "bgg_GameItem.csv", infer_schema_length=None).select(
+    "bgg_id",
+    "name",
+    "year",
+    "bayes_rating",
+    "designer",
 )
-game_data.shape
+designers = pl.scan_csv(DATA_DIR / "bgg_Person.csv", infer_schema_length=None).select(
+    "bgg_id",
+    "name",
+)
+game_data.collect_schema(), designers.collect_schema()
+
 
 # %%
-designers = pd.read_csv(
-    "../../../board-game-data/scraped/bgg_Person.csv",
-    index_col="bgg_id",
-    low_memory=False,
-)["name"]
-designers.shape
+def read_award(path, award):
+    return (
+        pl.scan_csv(
+            path,
+            schema_overrides={
+                "winner": pl.Int8,
+                "nominated": pl.Int8,
+                "recommended": pl.Int8,
+                "sonderpreis": pl.String,
+            },
+        )
+        .with_columns(pl.col(["winner", "nominated", "recommended"]).cast(pl.Boolean))
+        .with_columns(award=pl.lit(award))
+    )
 
-# %%
-sdj = pd.read_csv(
-    "sdj.csv",
-    dtype={"winner": bool, "nominated": bool, "recommended": bool, "sonderpreis": str},
-)
-sdj["award"] = "spiel"
 
-kennersdj = pd.read_csv(
-    "ksdj.csv",
-    dtype={"winner": bool, "nominated": bool, "recommended": bool, "sonderpreis": str},
-)
-kennersdj["award"] = "kenner"
+sdj = read_award("sdj.csv", "spiel")
+kennersdj = read_award("ksdj.csv", "kenner")
+kindersdj = read_award("kindersdj.csv", "kinder")
 
-kindersdj = pd.read_csv(
-    "kindersdj.csv",
-    dtype={"winner": bool, "nominated": bool, "recommended": bool, "sonderpreis": str},
+awards = (
+    pl.concat([sdj, kennersdj, kindersdj], how="diagonal_relaxed")
+    .group_by("bgg_id")
+    .agg(
+        pl.col("jahrgang").max(),
+        pl.col("jahrgang").min().alias("first_jahrgang"),
+        pl.col("winner").max(),
+        pl.col("nominated").max(),
+        pl.col("recommended").max(),
+        pl.col("sonderpreis").drop_nulls().unique().sort().str.join(", "),
+        pl.col("award").unique().sort().str.join(", "),
+    )
+    # Just one Exit and Sherlock game
+    .filter(~pl.col("bgg_id").is_in([203416, 203417, 247436, 250779]))
+    # Games with no Sonderpreis end up with an empty string, not null
+    .with_columns(
+        sonderpreis=pl.when(pl.col("sonderpreis") == "")
+        .then(None)
+        .otherwise(pl.col("sonderpreis"))
+    )
+    # The early "Beautiful Game" special awards clutter the results
+    .with_columns(
+        recommended=pl.when(pl.col("sonderpreis") == "Beautiful Game")
+        .then(True)
+        .otherwise(pl.col("recommended")),
+        sonderpreis=pl.when(pl.col("sonderpreis") == "Beautiful Game")
+        .then(None)
+        .otherwise(pl.col("sonderpreis")),
+    )
+    .cache()
 )
-kindersdj["award"] = "kinder"
-
-awards = pd.concat((sdj, kennersdj, kindersdj))
-awards = awards.groupby("bgg_id").agg(
-    {
-        "jahrgang": "max",
-        "winner": "max",
-        "nominated": "max",
-        "recommended": "max",
-        "sonderpreis": lambda group: ", ".join(
-            sorted(set(s for s in group if isinstance(s, str)))
-        ),
-        "award": lambda group: ", ".join(sorted(set(group))),
-    }
-)
-# Just one Exit and Sherlock game
-awards.drop(
-    index=[203416, 203417, 247436, 250779],
-    inplace=True,
-)
-# The early "Beautiful Game" special awards clutter the results
-awards.loc[
-    awards["sonderpreis"] == "Beautiful Game",
-    ["recommended", "sonderpreis"],
-] = (True, "")
-awards.shape
+awards.collect_schema()
 
 # %%
 games_summary = (
-    awards.assign(sonderpreis=awards["sonderpreis"].str.len() > 0)
-    .groupby("award")[["winner", "nominated", "recommended", "sonderpreis"]]
-    .sum()
+    awards.with_columns(pl.col("sonderpreis").is_not_null())
+    .group_by("award")
+    .agg(
+        pl.col("winner").sum(),
+        pl.col("nominated").sum(),
+        pl.col("recommended").sum(),
+        pl.col("sonderpreis").sum(),
+    )
+    .sort("award")
+    .collect()
 )
-print(games_summary.to_markdown())
+print(tabulate(games_summary.rows(), headers=games_summary.columns, tablefmt="pipe"))
 
 # %%
-games = game_data.join(awards, how="inner")
-games.shape
+games = game_data.join(awards, on="bgg_id", how="inner").cache()
+games.collect_schema()
 
 
 # %% [markdown]
@@ -116,11 +143,17 @@ def parse_ids(value):
     return clear_list(map(parse_int, arg_to_iter(value)))
 
 
-designer_awards = games["designer"].apply(parse_ids).explode().dropna().astype("int64")
-designer_awards.shape
+designer_awards = (
+    games.select(["bgg_id", "designer"])
+    .with_columns(
+        pl.col("designer").map_elements(parse_ids, return_dtype=pl.List(pl.Int64))
+    )
+    .explode("designer", empty_as_null=False)
+)
 
 # %%
 columns = [
+    "bgg_id",
     "name",
     "year",
     "award",
@@ -129,39 +162,81 @@ columns = [
     "recommended",
     "sonderpreis",
     "bayes_rating",
+    "jahrgang",
+    "first_jahrgang",
 ]
-data = games[columns].dropna(subset=["award"]).join(designer_awards).copy()
-data["designer"] = data["designer"].fillna(3).astype("int64")
-data["year"] = data["year"].fillna(0).astype("int64")
-data.shape
-
-# %%
-data.to_csv("games.csv")
-
-# %%
-best_rating = data.groupby("designer").agg({"bayes_rating": "max"})
-best_rating.columns = pd.MultiIndex.from_arrays([["all"], ["best_rating"]])
-best_rating.shape
-
-# %%
-winner_mask = data["winner"]
-sonderpreis_mask = ~winner_mask & (data["sonderpreis"].str.len() > 0)
-nominated_mask = ~winner_mask & ~sonderpreis_mask & data["nominated"]
-recommended_mask = (
-    ~winner_mask & ~sonderpreis_mask & ~nominated_mask & data["recommended"]
+data = (
+    games.select(columns)
+    .filter(pl.col("award").is_not_null())
+    .join(designer_awards, on="bgg_id", how="left")
+    .with_columns(
+        pl.col("designer").fill_null(3),
+        pl.col("year").fill_null(0),
+    )
+    .cache()
 )
-winner = data[winner_mask]
-sonderpreis = data[sonderpreis_mask]
-nominated = data[nominated_mask]
-recommended = data[recommended_mask]
-winner.shape, sonderpreis.shape, nominated.shape, recommended.shape
+data.collect_schema()
+
+# %%
+data.with_columns(
+    pl.col("winner", "nominated", "recommended").map_elements(
+        lambda value: "True" if value else "False", return_dtype=pl.String
+    )
+).select(
+    [
+        "bgg_id",
+        "name",
+        "year",
+        "award",
+        "winner",
+        "nominated",
+        "recommended",
+        "sonderpreis",
+        "bayes_rating",
+        "designer",
+    ]
+).sort(
+    "bgg_id",
+    "designer",
+).sink_csv(
+    f"games{OUTPUT_SUFFIX}.csv"
+)
+
+# %%
+best_rating = data.group_by("designer").agg(best_rating=pl.col("bayes_rating").max())
+
+# %%
+winner = data.filter(pl.col("winner"))
+sonderpreis = data.filter(~pl.col("winner") & pl.col("sonderpreis").is_not_null())
+nominated = data.filter(
+    ~pl.col("winner") & pl.col("sonderpreis").is_null() & pl.col("nominated")
+)
+recommended = data.filter(
+    ~pl.col("winner")
+    & pl.col("sonderpreis").is_null()
+    & ~pl.col("nominated")
+    & pl.col("recommended")
+)
 
 
 # %%
 def count_awards(data, label):
-    count = data.groupby(["designer", "award"]).size().unstack(fill_value=0)
-    count["total"] = count.sum(axis=1)
-    count.columns = pd.MultiIndex.from_product([[label], count.columns])
+    count = (
+        data.pivot(
+            on="award",
+            on_columns=list(AWARDS),
+            index="designer",
+            values="award",
+            aggregate_function="len",
+        )
+        .fill_null(0)
+        .with_columns(total=pl.sum_horizontal(list(AWARDS)))
+        .select(
+            ["designer"]
+            + [pl.col(award).cast(pl.Int64) for award in (*AWARDS, "total")]
+        )
+        .rename({award: f"{label}_{award}" for award in (*AWARDS, "total")})
+    )
     return count
 
 
@@ -174,71 +249,61 @@ sonderpreis_count = count_awards(sonderpreis, "sonderpreis")
 
 # Join the counts
 counts = (
-    winner_count.join(nominated_count, how="outer")
-    .join(recommended_count, how="outer")
-    .join(sonderpreis_count, how="outer")
-    .join(best_rating, how="left")
-    .fillna(0)
+    winner_count.join(nominated_count, on="designer", how="full", coalesce=True)
+    .join(recommended_count, on="designer", how="full", coalesce=True)
+    .join(sonderpreis_count, on="designer", how="full", coalesce=True)
+    .join(best_rating, on="designer", how="left")
+    .fill_null(0)
 )
 
 # "Uncredited" designs don't really make sense in our analysis
-counts.drop(index=3, inplace=True)
+counts = counts.filter(pl.col("designer") != 3)
 
-# Bring index and dtypes in correct format
-counts.index = counts.index.astype("int64")
-counts.index.name = None
-count_columns = pd.MultiIndex.from_product(
-    [
-        ["winner", "sonderpreis", "nominated", "recommended"],
-        ["spiel", "kenner", "kinder", "total"],
-    ]
-)
-counts[count_columns] = counts[count_columns].astype("int64")
+# Bring dtypes in correct format
+count_columns = [f"{step}_{award}" for step in STEPS for award in (*AWARDS, "total")]
+counts = counts.with_columns([pl.col(c).cast(pl.Int64) for c in count_columns])
 
 # Add some more data
-counts.insert(0, ("designer", "name"), designers)
-counts["all", "total"] = (
-    counts[("winner", "total")]
-    + counts[("nominated", "total")]
-    + counts[("recommended", "total")]
-    + counts[("sonderpreis", "total")]
+counts = counts.join(
+    designers.rename({"bgg_id": "designer", "name": "designer_name"}),
+    on="designer",
+    how="left",
+).rename({"designer": "bgg_id", "designer_name": "name"})
+counts = counts.with_columns(
+    total=pl.col("winner_total")
+    + pl.col("nominated_total")
+    + pl.col("recommended_total")
+    + pl.col("sonderpreis_total")
 )
 
 # Rank and sort
-counts["all", "rank"] = (
-    counts[
-        [
-            ("winner", "total"),
-            ("sonderpreis", "total"),
-            ("nominated", "total"),
-            ("recommended", "total"),
-            ("winner", "spiel"),
-            ("winner", "kenner"),
-            ("winner", "kinder"),
-            ("sonderpreis", "spiel"),
-            ("sonderpreis", "kenner"),
-            ("sonderpreis", "kinder"),
-            ("nominated", "spiel"),
-            ("nominated", "kenner"),
-            ("nominated", "kinder"),
-            ("recommended", "spiel"),
-            ("recommended", "kenner"),
-            ("recommended", "kinder"),
-            ("all", "total"),
-            ("all", "best_rating"),
-        ]
-    ]
-    .apply(tuple, axis=1)
-    .rank(method="min", ascending=False)
-    .astype("int64")
-)
-counts.sort_values(
-    [
-        ("all", "rank"),
-        ("designer", "name"),
-    ],
-    ascending=True,
-    inplace=True,
+RANK_COLUMNS = [
+    "winner_total",
+    "sonderpreis_total",
+    "nominated_total",
+    "recommended_total",
+    "winner_spiel",
+    "winner_kenner",
+    "winner_kinder",
+    "sonderpreis_spiel",
+    "sonderpreis_kenner",
+    "sonderpreis_kinder",
+    "nominated_spiel",
+    "nominated_kenner",
+    "nominated_kinder",
+    "recommended_spiel",
+    "recommended_kenner",
+    "recommended_kinder",
+    "total",
+    "best_rating",
+]
+counts = (
+    counts.sort(RANK_COLUMNS, descending=[True] * len(RANK_COLUMNS), nulls_last=True)
+    .with_row_index("_rn", offset=1)
+    .with_columns(rank=pl.col("_rn").min().over(RANK_COLUMNS))
+    .drop("_rn")
+    .sort(["rank", "name"], nulls_last=True)
+    .collect()
 )
 
 # Done.
@@ -251,31 +316,43 @@ counts.shape
 counts.head(10)
 
 # %%
-counts.reset_index(col_level=1, names="bgg_id").to_csv("designers.csv", index=False)
+column_order = (
+    ["bgg_id", "name"]
+    + [f"{step}_{award}" for step in COLUMN_STEPS for award in (*AWARDS, "total")]
+    + ["best_rating", "total", "rank"]
+)
+counts.select(column_order).write_csv(f"designers{OUTPUT_SUFFIX}.csv")
 
 
 # %%
+# At least 2 wins (incl special awards) or at least 5 listed games
+HALL_OF_FAME = (pl.col("total") >= 5) | (
+    (pl.col("winner_total") + pl.col("sonderpreis_total")) >= 2
+)
+
+
 def designer_table(counts):
-    criterion = (counts["all", "total"] >= 5) | (
-        (counts["winner", "total"] + counts["sonderpreis", "total"]) >= 2
-    )
+    criterion = HALL_OF_FAME
     result = "| Designer | Spiel | Kennerspiel | Kinderspiel | Total |\n"
     result += "|:---------|:-----:|:-----------:|:-----------:|:-----:|\n"
-    for bgg_id, row in counts[criterion].iterrows():
+    for row in counts.filter(criterion).iter_rows(named=True):
+        bgg_id = row["bgg_id"]
         cells = [
             "",
-            f" [{row['designer', 'name']}](https://recommend.games/#/?designer={bgg_id:.0f}) ",
+            f" [{row['name']}](https://recommend.games/#/?designer={bgg_id:.0f}) ",
         ]
         for award in ("spiel", "kenner", "kinder"):
-            winner = row["winner", award]
-            sonderpreis = row["sonderpreis", award]
+            winner = row[f"winner_{award}"]
+            sonderpreis = row[f"sonderpreis_{award}"]
             sonderpreis_str = f" ({sonderpreis:.0f})" if sonderpreis > 0 else ""
-            nominated = row["nominated", award]
-            recommended = row["recommended", award]
+            # Cumulative, like the games table: wins and special awards count as
+            # shortlisted, and shortlisted games count as listed
+            shortlist = winner + sonderpreis + row[f"nominated_{award}"]
+            longlist = shortlist + row[f"recommended_{award}"]
             cells.append(
-                f" {winner:.0f}{sonderpreis_str} / {nominated:.0f} / {recommended:.0f} "
+                f" {winner:.0f}{sonderpreis_str} / {shortlist:.0f} / {longlist:.0f} "
             )
-        cells.append(f" {row['all', 'total']} ")
+        cells.append(f" {row['total']} ")
         cells.append("")
         result += "|".join(cells)
         result += "\n"
@@ -283,49 +360,38 @@ def designer_table(counts):
 
 
 # %%
-with open("table.md", "w") as f:
+with open(f"table{OUTPUT_SUFFIX}.md", "w") as f:
     f.write(designer_table(counts))
 
 # %% [markdown]
 # ## More statistics
 
+
 # %%
-awards = ("spiel", "kenner", "kinder")
+def has_any(award, steps):
+    return pl.any_horizontal([pl.col(f"{step}_{award}") > 0 for step in steps])
+
+
+def all_awards(award_set, steps):
+    return pl.all_horizontal([has_any(award, steps) for award in award_set])
+
+
 awards_full_names = dict(
     zip(
-        awards,
-        ("Spiel des Jahres", "Kennerspiel des Jahres", "Kinderspiel des Jahres"),
+        AWARDS,
+        ("Kennerspiel des Jahres", "Kinderspiel des Jahres", "Spiel des Jahres"),
     )
 )
 
-for award_set in powerset(awards):
+for award_set in powerset(("spiel", "kenner", "kinder")):
     award_set = list(award_set)
     if not award_set:
         # skip empty set
         continue
-    award_data = counts.swaplevel(axis=1)[award_set]
-    num_longlist = award_data.T.groupby(level=0).any().all().sum()
-    num_shortlist = (
-        award_data.drop(columns=["recommended"], level=1)
-        .T.groupby(level=0)
-        .any()
-        .all()
-        .sum()
-    )
-    num_winner_any = (
-        award_data.drop(columns=["recommended", "nominated"], level=1)
-        .T.groupby(level=0)
-        .any()
-        .all()
-        .sum()
-    )
-    num_winner = (
-        award_data.drop(columns=["recommended", "nominated", "sonderpreis"], level=1)
-        .T.groupby(level=0)
-        .any()
-        .all()
-        .sum()
-    )
+    num_longlist = counts.select(all_awards(award_set, STEPS)).to_series().sum()
+    num_shortlist = counts.select(all_awards(award_set, STEPS[:3])).to_series().sum()
+    num_winner_any = counts.select(all_awards(award_set, STEPS[:2])).to_series().sum()
+    num_winner = counts.select(all_awards(award_set, STEPS[:1])).to_series().sum()
     headline = " & ".join(awards_full_names[award] for award in award_set)
     print(f"### {headline}")
     print()
@@ -339,20 +405,21 @@ for award_set in powerset(awards):
     print()
     print()
 
+
 # %%
-steps = ["winner", "sonderpreis", "nominated", "recommended"]
-cat_count_longlist = (
-    counts.drop(columns="total", level=1)[steps].T.groupby(level=1).any().sum()
-)
-cat_count_shortlist = (
-    counts.drop(columns="total", level=1)[steps[:3]].T.groupby(level=1).any().sum()
-)
-cat_count_winner_any = (
-    counts.drop(columns="total", level=1)[steps[:2]].T.groupby(level=1).any().sum()
-)
-cat_count_winner = (
-    counts.drop(columns="total", level=1)[steps[:1]].T.groupby(level=1).any().sum()
-)
+def cat_count(steps):
+    return pl.sum_horizontal(
+        [
+            has_any(award, steps).cast(pl.Int64)
+            for award in ("spiel", "kenner", "kinder")
+        ]
+    )
+
+
+cat_count_longlist = counts.select(n=cat_count(STEPS)).to_series()
+cat_count_shortlist = counts.select(n=cat_count(STEPS[:3])).to_series()
+cat_count_winner_any = counts.select(n=cat_count(STEPS[:2])).to_series()
+cat_count_winner = counts.select(n=cat_count(STEPS[:1])).to_series()
 (
     cat_count_longlist.shape,
     cat_count_shortlist.shape,
@@ -371,9 +438,12 @@ count_lists = {
 for title, count_list in count_lists.items():
     print(f"### {title}")
     print()
-    for num, count in (
-        count_list.value_counts().sort_index(ascending=False).cumsum().items()
-    ):
+    value_counts = (
+        count_list.value_counts()
+        .sort("n", descending=True)
+        .with_columns(cum=pl.col("count").cum_sum())
+    )
+    for num, count in zip(value_counts["n"], value_counts["cum"]):
         if num > 0:
             print(
                 f"- {count} designer{'' if count == 1 else 's'} appear in {'all' if num == 3 else 'at least'} {num} categor{'y' if num == 1 else 'ies'}"
@@ -382,19 +452,13 @@ for title, count_list in count_lists.items():
     print()
 
 # %%
-awards = (
-    "total",
-    "spiel",
-    "kenner",
-    "kinder",
-)
+report_awards = ("total", "spiel", "kenner", "kinder")
 award_titles = (
     "Overall",
     "Spiel des Jahres",
     "Kennerspiel des Jahres",
     "Kinderspiel des Jahres",
 )
-steps = ("winner", "sonderpreis", "nominated", "recommended")
 step_titles = (
     "Most wins (main award)",
     "Most wins (incl special award)",
@@ -402,25 +466,313 @@ step_titles = (
     "Most games on the longlist",
 )
 print("## Designer records")
-for award, award_title in zip(awards, award_titles):
+for award, award_title in zip(report_awards, award_titles):
     print(f"\n\n### {award_title}\n")
 
-    for i in range(len(steps), 0, -1):
-        num_games = counts[pd.MultiIndex.from_product([steps[:i], [award]])].sum(axis=1)
-        most = num_games.max()
-        print(f"- {step_titles[i-1]}: {most}")
-        for bgg_id, name in counts.reindex(num_games[num_games == most].index)[
-            "designer", "name"
-        ].items():
+    for i in range(len(STEPS), 0, -1):
+        tmp = counts.with_columns(
+            _num_games=pl.sum_horizontal(
+                [pl.col(f"{step}_{award}") for step in STEPS[:i]]
+            )
+        )
+        most = tmp["_num_games"].max()
+        print(f"- {step_titles[i - 1]}: {most}")
+        for bgg_id, name in tmp.filter(pl.col("_num_games") == most)[
+            ["bgg_id", "name"]
+        ].iter_rows():
             print(f"  - [{name}](https://recommend.games/#/?designer={bgg_id:.0f})")
 
-    nominated = counts[counts["winner", award] == 0].sort_values(
-        ("nominated", award),
-        ascending=False,
+    # Special awards count as shortlisted, as everywhere else
+    no_win = counts.filter(pl.col(f"winner_{award}") == 0).with_columns(
+        _shortlist=pl.col(f"nominated_{award}") + pl.col(f"sonderpreis_{award}")
     )
-    nominated_num = nominated["nominated", award].max()
-    print(f"- Most games on the shortlist without win: {nominated_num}")
-    for bgg_id, name in nominated[nominated["nominated", award] == nominated_num][
-        "designer", "name"
-    ].items():
+    shortlist_num = no_win["_shortlist"].max()
+    print(f"- Most games on the shortlist without win: {shortlist_num}")
+    for bgg_id, name in no_win.filter(pl.col("_shortlist") == shortlist_num)[
+        ["bgg_id", "name"]
+    ].iter_rows():
         print(f"  - [{name}](https://recommend.games/#/?designer={bgg_id:.0f})")
+
+# %% [markdown]
+# ## Timelines
+
+# %%
+# Special award winners count as shortlisted
+SHORTLIST = pl.col("winner") | pl.col("sonderpreis").is_not_null() | pl.col("nominated")
+AWARD_SHORT_NAMES = {"spiel": "Spiel", "kenner": "Kennerspiel", "kinder": "Kinderspiel"}
+
+
+def designer_link(bgg_id, name):
+    return f"[{name}](https://recommend.games/#/?designer={bgg_id:.0f})"
+
+
+timeline = (
+    data.filter(pl.col("designer") != 3)
+    .join(
+        designers.rename({"bgg_id": "designer", "name": "designer_name"}),
+        on="designer",
+        how="left",
+    )
+    .with_columns(shortlist=SHORTLIST)
+    .select(
+        "designer",
+        "designer_name",
+        "bgg_id",
+        "name",
+        "award",
+        "jahrgang",
+        "first_jahrgang",
+        "winner",
+        "shortlist",
+    )
+    .sort("jahrgang", "award", "name", "designer")
+    .collect()
+)
+timeline.shape
+
+# %% [markdown]
+# ### Gaps between wins
+
+# %%
+wins = (
+    timeline.filter(pl.col("winner"))
+    .sort("designer", "jahrgang", "award")
+    .with_columns(
+        prev_jahrgang=pl.col("jahrgang").shift().over("designer"),
+        prev_name=pl.col("name").shift().over("designer"),
+        prev_award=pl.col("award").shift().over("designer"),
+    )
+    .filter(pl.col("prev_jahrgang").is_not_null())
+    .with_columns(gap=pl.col("jahrgang") - pl.col("prev_jahrgang"))
+)
+
+
+def print_wins(wins):
+    for row in wins.iter_rows(named=True):
+        print(
+            f"- {designer_link(row['designer'], row['designer_name'])}: "
+            f"{row['prev_name']} ({AWARD_SHORT_NAMES[row['prev_award']]} {row['prev_jahrgang']}) → "
+            f"{row['name']} ({AWARD_SHORT_NAMES[row['award']]} {row['jahrgang']})"
+        )
+
+
+print("### Longest gaps between two wins\n")
+print_wins(
+    wins.filter(pl.col("gap") >= 10).sort("gap", "jahrgang", descending=[True, False])
+)
+print("\n\n### Wins in the same or consecutive years\n")
+print_wins(wins.filter(pl.col("gap") <= 1).sort("jahrgang", "designer_name"))
+
+# %%
+win_spans = (
+    timeline.filter(pl.col("winner"))
+    .sort("jahrgang", "award")
+    .group_by("designer", "designer_name")
+    .agg(
+        num_wins=pl.len(),
+        first_win=pl.col("jahrgang").first(),
+        first_game=pl.col("name").first(),
+        first_award=pl.col("award").first(),
+        last_win=pl.col("jahrgang").last(),
+        last_game=pl.col("name").last(),
+        last_award=pl.col("award").last(),
+    )
+    .with_columns(span=pl.col("last_win") - pl.col("first_win"))
+    .filter(pl.col("span") >= 10)
+    .sort("span", "first_win", descending=[True, False])
+)
+print("### Longest spans from first to most recent win\n")
+for row in win_spans.iter_rows(named=True):
+    print(
+        f"- {designer_link(row['designer'], row['designer_name'])}: "
+        f"{row['first_game']} ({AWARD_SHORT_NAMES[row['first_award']]} {row['first_win']}) → "
+        f"{row['last_game']} ({AWARD_SHORT_NAMES[row['last_award']]} {row['last_win']}), "
+        f"{row['span']} years, {row['num_wins']} wins"
+    )
+
+# %% [markdown]
+# ### Several games on the shortlist in the same year
+
+# %%
+multi_shortlist = (
+    timeline.filter(pl.col("shortlist"))
+    .with_columns(
+        label=pl.format(
+            "{} ({}{})",
+            pl.col("name"),
+            pl.col("award").replace_strict(AWARD_SHORT_NAMES),
+            pl.when(pl.col("winner")).then(pl.lit(", winner")).otherwise(pl.lit("")),
+        )
+    )
+    .group_by("designer", "designer_name", "jahrgang")
+    .agg(num_games=pl.len(), games=pl.col("label"))
+    .filter(pl.col("num_games") >= 2)
+    .sort("jahrgang", "designer_name")
+)
+for row in multi_shortlist.iter_rows(named=True):
+    print(
+        f"- {row['jahrgang']}: {designer_link(row['designer'], row['designer_name'])} "
+        f"– {', '.join(row['games'])}"
+    )
+
+# %% [markdown]
+# ### Shots at the triple
+#
+# Shortlisted in one category while already holding wins in the other two.
+
+# %%
+first_wins = (
+    timeline.filter(pl.col("winner"))
+    .group_by("designer", "designer_name")
+    .agg(
+        [
+            pl.col("jahrgang")
+            .filter(pl.col("award") == award)
+            .min()
+            .alias(f"first_win_{award}")
+            for award in AWARDS
+        ]
+    )
+)
+
+shots = []
+for award in AWARDS:
+    others = [other for other in AWARDS if other != award]
+    shots.append(
+        timeline.filter(pl.col("shortlist") & (pl.col("award") == award))
+        .join(first_wins.drop("designer_name"), on="designer")
+        .filter(
+            pl.all_horizontal(
+                [pl.col(f"first_win_{other}") <= pl.col("jahrgang") for other in others]
+            )
+            & (
+                pl.col(f"first_win_{award}").is_null()
+                | (pl.col(f"first_win_{award}") >= pl.col("jahrgang"))
+            )
+        )
+    )
+shots = pl.concat(shots).sort("jahrgang", "designer_name")
+
+for row in shots.iter_rows(named=True):
+    held = ", ".join(
+        f"{AWARD_SHORT_NAMES[other]} {row[f'first_win_{other}']}"
+        for other in AWARDS
+        if other != row["award"]
+    )
+    result = "won" if row["winner"] else "missed"
+    print(
+        f"- {row['jahrgang']}: {designer_link(row['designer'], row['designer_name'])} "
+        f"– {row['name']} ({AWARD_SHORT_NAMES[row['award']]}), "
+        f"holding {held}: {result}"
+    )
+
+# %%
+print("### Wins in exactly two categories: record in the third\n")
+two_categories = first_wins.filter(
+    pl.sum_horizontal([pl.col(f"first_win_{award}").is_not_null() for award in AWARDS])
+    == 2
+).sort("designer_name")
+for row in two_categories.iter_rows(named=True):
+    missing = next(award for award in AWARDS if row[f"first_win_{award}"] is None)
+    won = ", ".join(
+        f"{AWARD_SHORT_NAMES[award]} {row[f'first_win_{award}']}"
+        for award in AWARDS
+        if award != missing
+    )
+    third = timeline.filter(
+        (pl.col("designer") == row["designer"]) & (pl.col("award") == missing)
+    )
+    listings = (
+        ", ".join(
+            f"{game['name']} ({'shortlist' if game['shortlist'] else 'longlist'} {game['jahrgang']})"
+            for game in third.iter_rows(named=True)
+        )
+        or "never listed"
+    )
+    print(
+        f"- {designer_link(row['designer'], row['designer_name'])} "
+        f"(first wins: {won}) – {AWARD_SHORT_NAMES[missing]}: {listings}"
+    )
+
+# %% [markdown]
+# ### Careers
+
+# %%
+first_win = pl.col("jahrgang").filter(pl.col("winner")).min()
+careers = (
+    timeline.group_by("designer", "designer_name")
+    .agg(
+        first=pl.col("first_jahrgang").min(),
+        last=pl.col("jahrgang").max(),
+        seasons=pl.col("jahrgang").append(pl.col("first_jahrgang")).n_unique(),
+        num_games=pl.col("bgg_id").n_unique(),
+        num_shortlist=pl.col("shortlist").sum(),
+        num_wins=pl.col("winner").sum(),
+        first_win=first_win,
+        games_before_first_win=(pl.col("first_jahrgang") < first_win).sum(),
+        first_win_debut=(
+            pl.col("first_jahrgang").filter(pl.col("winner")).min()
+            == pl.col("first_jahrgang").min()
+        ),
+    )
+    .with_columns(span=pl.col("last") - pl.col("first"))
+    .sort("seasons", "num_games", descending=True)
+)
+careers.head(15)
+
+# %%
+careers.sort("span", "num_games", descending=True).head(15)
+
+# %% [markdown]
+# ### Newcomers among the winners
+
+# %%
+winning_careers = careers.filter(pl.col("first_win").is_not_null())
+num_winners = winning_careers.height
+num_debut_wins = winning_careers["first_win_debut"].sum()
+num_one_and_done = winning_careers.filter(pl.col("num_games") == 1).height
+print(
+    f"- {num_debut_wins} of {num_winners} winning designers won with a game "
+    "first listed in their debut year on the lists"
+)
+print(
+    f"- {num_one_and_done} of {num_winners} winning designers never had another game listed"
+)
+
+# %%
+# Longest waits from first listing to first win
+winning_careers.with_columns(wait=pl.col("first_win") - pl.col("first")).filter(
+    pl.col("wait") >= 10
+).sort("wait", "first_win", descending=[True, False]).select(
+    "designer_name", "first", "first_win", "wait", "games_before_first_win", "num_games"
+)
+
+# %% [markdown]
+# ## Honourable mentions
+#
+# The best designers who never won the main award, ranked by games on the shortlist
+# (incl special awards), then by listed games.
+
+# %%
+honourable_mentions = (
+    counts.filter(pl.col("winner_total") == 0)
+    .with_columns(
+        shortlist_total=pl.col("sonderpreis_total") + pl.col("nominated_total")
+    )
+    .sort(
+        ["shortlist_total", "total", "best_rating"],
+        descending=True,
+        nulls_last=True,
+    )
+)
+honourable_mentions.select(
+    "bgg_id",
+    "name",
+    "sonderpreis_total",
+    "nominated_spiel",
+    "nominated_kenner",
+    "nominated_kinder",
+    "shortlist_total",
+    "total",
+    "best_rating",
+).head(20)
