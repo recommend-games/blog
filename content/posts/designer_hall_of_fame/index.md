@@ -19,6 +19,8 @@ tags:
   - Reiner Knizia
 ---
 
+*Update: Reiner Knizia has since become the first designer to win all three awards, and [part 2]({{<ref "posts/designer_hall_of_fame_2/index.md">}}) brings all the numbers up to date.*
+
 {{% sdj %}}Spiel des Jahres 2024{{% /sdj %}} nominations are just around the corner (watch this space for our [annual predictions]({{<ref "posts/sdj_2024/index.md">}})), but I wanted to take this opportunity for a look back over the history of the award. Specifically, I wanted to see which designers have been most successful at the {{% sdj %}}Spiel{{% /sdj %}}, {{% kdj %}}Kennerspiel{{% /kdj %}} and {{% kindersdj / %}} awards.
 
 {{< img src="sdj-all" size="x300" alt="Spiel des Jahres" >}}

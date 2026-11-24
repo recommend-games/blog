@@ -28,21 +28,21 @@ A milestone like that is a good reason to bring the numbers up to date: three mo
 
 ## The first triple
 
-Knizia's relationship with the jury is a long one. His first game made the lists in 1992, and since then he has been listed in 26 different seasons, the most recent being 2026. In total, the jury has listed 38 of his games, more than for any other designer, and 14 of those made the shortlist, also a record. Yet for the longest time the big prize eluded him: 20 of his games had already been listed before he won anything at all.
+Knizia's relationship with the jury is a long one. His first game made the lists in 1992, and since then he has been listed in 26 different seasons, the most recent being 2026. In total, the jury has listed 38 of his games, more than for any other designer, and 14 of those made the shortlist, also a record. Yet for the longest time the big prize eluded him: 20 of his games had already been listed before he won any of the three main awards.
 
 When the breakthrough finally came, it came twice. In 2008, {{% game 34585 %}}Keltis{{% /game %}} won the {{% sdj / %}} and {{% game 33643 %}}Whoowasit?{{% /game %}} won the {{% kindersdj / %}}. No other designer has ever won two categories in the same year.
 
 Then he had to wait 18 years for {{% game 417197 %}}Rebirth{{% /game %}}. That ties the longest gap between two wins: [Michael Kiesling](https://recommend.games/#/?designer=42) also waited 18 years, from {{% game 88 %}}Torres{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}} 2000) to {{% game 230802 %}}Azul{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}} 2018). In third place, [Andreas Seyfarth](https://recommend.games/#/?designer=117) needed 12 years to follow up {{% game 199 %}}Manhattan{{% /game %}} (1994) with {{% game 21790 %}}Thurn and Taxis{{% /game %}} (2006).
 
-Since Knizia's first two wins fell into the same year, the gap is also the span of his winning career, from first to latest win. Here, Kiesling edges him out by a single year, having won with {{% game 54 %}}Tikal{{% /game %}} in 1999 and with {{% game 230802 %}}Azul{{% /game %}} in 2018. The rest of the top five:
+Since Knizia's first two wins fell into the same year, the gap is also the span of his winning career, from first to latest win. Here, Kiesling edges him out by a single year, having won with {{% game 54 %}}Tikal{{% /game %}} in 1999 and with {{% game 230802 %}}Azul{{% /game %}} in 2018. The full top five:
 
 1. [Michael Kiesling](https://recommend.games/#/?designer=42): 19 years (1999–2018)
 2. [Reiner Knizia](https://recommend.games/#/?designer=2): 18 years (2008–2026)
-3. [Alex Randolph](https://recommend.games/#/?designer=24): 15 years, from {{% game 938 %}}Enchanted Forest{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}} 1982) to {{% game 10508 %}}Leinen los!{{% /game %}} ({{% kindersdj %}}Kinderspiel{{% /kindersdj %}} 1997)
-4. [Wolfgang Kramer](https://recommend.games/#/?designer=7): 14 years, from {{% game 382 %}}Heimlich & Co.{{% /game %}} (1986) to {{% game 88 %}}Torres{{% /game %}} (2000)
+3. [Alex Randolph](https://recommend.games/#/?designer=24): 15 years (1982–1997), from {{% game 938 %}}Enchanted Forest{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}}) to {{% game 10508 %}}Leinen los!{{% /game %}} ({{% kindersdj %}}Kinderspiel{{% /kindersdj %}})
+4. [Wolfgang Kramer](https://recommend.games/#/?designer=7): 14 years (1986–2000), from {{% game 382 %}}Heimlich & Co.{{% /game %}} to {{% game 88 %}}Torres{{% /game %}}
 5. [Andreas Seyfarth](https://recommend.games/#/?designer=117): 12 years (1994–2006)
 
-Knizia also regularly competed against himself. Three times he had two games on the shortlists of the same year, which nobody else has managed more than twice:
+Knizia also often had more than one iron in the fire. Three times he had two games on the shortlists of the same year, which nobody else has managed more than twice:
 
 - 2004: {{% game 9674 %}}Ingenious{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}}) and {{% game 7483 %}}Treasure of the Dragons{{% /game %}} ({{% kindersdj %}}Kinderspiel{{% /kindersdj %}})
 - 2005: {{% game 17235 %}}Mago Magino{{% /game %}} and {{% game 9441 %}}Ribbit{{% /game %}} (both {{% kindersdj %}}Kinderspiel{{% /kindersdj %}})
@@ -74,7 +74,7 @@ Several other designers have won in two categories, but none of them has had a s
 
 ## Back-to-back
 
-Knizia's 2008 double is the only time a designer won twice in the same year, but a few others won in consecutive years:
+Knizia's 2008 double is the only time a designer won twice in the same year, but a few others won in consecutive years. Here they all are, Knizia included:
 
 - [Wolfgang Kramer](https://recommend.games/#/?designer=7): {{% game 382 %}}Heimlich & Co.{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}} 1986) and {{% game 110 %}}Auf Achse{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}} 1987)
 - [Klaus Teuber](https://recommend.games/#/?designer=11): {{% game 120 %}}Hoity Toity{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}} 1990) and {{% game 19 %}}Wacky Wacky West{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}} 1991)
@@ -84,7 +84,7 @@ Knizia's 2008 double is the only time a designer won twice in the same year, but
 - [Alexander Pfister](https://recommend.games/#/?designer=11767) and [Andreas Pelikan](https://recommend.games/#/?designer=8397): {{% game 172308 %}}Broom Service{{% /game %}} ({{% kdj %}}Kennerspiel{{% /kdj %}} 2015) and {{% game 176494 %}}Isle of Skye{{% /game %}} ({{% kdj %}}Kennerspiel{{% /kdj %}} 2016)
 - [Markus Slawitscheck](https://recommend.games/#/?designer=110904): {{% game 359970 %}}Challengers!{{% /game %}} ({{% kdj %}}Kennerspiel{{% /kdj %}} 2023) and {{% game 368899 %}}Magic Keys{{% /game %}} ({{% kindersdj %}}Kinderspiel{{% /kindersdj %}} 2024)
 
-Having two games on the shortlists in the same year is a little more common. Besides Knizia's three times, [Wolfgang Warsch](https://recommend.games/#/?designer=80162) did it twice, and in 2018 he even had three games on the shortlists at once – something no one else has achieved:
+Having two games on the shortlists in the same year is a little more common. Besides Knizia's three times, [Wolfgang Warsch](https://recommend.games/#/?designer=80162) did it twice, and in 2018 he even had three games on the shortlists at once – something no one else has achieved. Here are all the cases besides Knizia's:
 
 - 2004: [Wolfgang Kramer](https://recommend.games/#/?designer=7) with {{% game 9440 %}}Maharaja{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}}) and {{% game 20544 %}}Macius{{% /game %}} ({{% kindersdj %}}Kinderspiel{{% /kindersdj %}})
 - 2006: [Jürgen P. Grunau](https://recommend.games/#/?designer=272) with {{% game 17534 %}}Just4Fun{{% /game %}} ({{% sdj %}}Spiel{{% /sdj %}}) and {{% game 21985 %}}Giro Galoppo{{% /game %}} ({{% kindersdj %}}Kinderspiel{{% /kindersdj %}})
@@ -104,23 +104,24 @@ My favourite story in this category belongs to [Carl de Visser](https://recommen
 
 Some other long waits from first listing to first win:
 
-- [Günter Burkhardt](https://recommend.games/#/?designer=173): 1997 to 2018
-- [Manfred Ludwig](https://recommend.games/#/?designer=500): 1983 to 2003
-- [Jens-Peter Schliemann](https://recommend.games/#/?designer=1288): 2005 to 2022
-- [Matt Leacock](https://recommend.games/#/?designer=378): 2009 to 2024
+- [Günter Burkhardt](https://recommend.games/#/?designer=173): 21 years (1997–2018)
+- [Manfred Ludwig](https://recommend.games/#/?designer=500): 20 years (1983–2003)
+- [Jens-Peter Schliemann](https://recommend.games/#/?designer=1288): 17 years (2005–2022)
+- [Bernhard Weber](https://recommend.games/#/?designer=129): 15 years (2007–2022)
+- [Matt Leacock](https://recommend.games/#/?designer=378): 15 years (2009–2024)
 
 
 ## Honourable mentions
 
 Some designers have had plenty of success with the jury without ever winning one of the three main awards. Ranked by the number of games on the shortlist (with special awards counted as shortlisted), then by the number of listed games, these are the best of them:
 
-- [Jürgen P. Grunau](https://recommend.games/#/?designer=272): Every one of his five listed games made the shortlist, two for the {{% sdj %}}Spiel{{% /sdj %}} and three for the {{% kindersdj %}}Kinderspiel{{% /kindersdj %}}. None of them won.
-- [Stefan Dorra](https://recommend.games/#/?designer=13): three shortlisted games (two {{% sdj %}}Spiel{{% /sdj %}}, one {{% kindersdj %}}Kinderspiel{{% /kindersdj %}}) out of ten on the lists.
-- [Stefan Feld](https://recommend.games/#/?designer=4958): three {{% kdj %}}Kennerspiel{{% /kdj %}} nominations out of nine listed games.
-- [Leo Colovini](https://recommend.games/#/?designer=138): three shortlisted games (two {{% sdj %}}Spiel{{% /sdj %}}, one {{% kindersdj %}}Kinderspiel{{% /kindersdj %}}) out of eight, in a career on the lists stretching from 1988 to 2023.
-- [Matthew Dunstan](https://recommend.games/#/?designer=69007): three of his four listed games made the shortlist (one {{% sdj %}}Spiel{{% /sdj %}}, two {{% kdj %}}Kennerspiel{{% /kdj %}}).
-- [Rob Daviau](https://recommend.games/#/?designer=442): two {{% kdj %}}Kennerspiel{{% /kdj %}} nominations plus a special award for {{% game 221107 %}}Pandemic Legacy: Season 2{{% /game %}} in 2018 – a perfect three out of three.
-- [Hans Raggan](https://recommend.games/#/?designer=2268): also three out of three on the shortlist (one {{% sdj %}}Spiel{{% /sdj %}}, two {{% kindersdj %}}Kinderspiel{{% /kindersdj %}}).
+- [Jürgen P. Grunau](https://recommend.games/#/?designer=272): five shortlisted games (two {{% sdj %}}Spiel{{% /sdj %}}, three {{% kindersdj %}}Kinderspiel{{% /kindersdj %}}), more than any other designer without a win.
+- [Stefan Dorra](https://recommend.games/#/?designer=13): three shortlisted games (two {{% sdj %}}Spiel{{% /sdj %}}, one {{% kindersdj %}}Kinderspiel{{% /kindersdj %}}) plus seven more on the longlist.
+- [Stefan Feld](https://recommend.games/#/?designer=4958): three {{% kdj %}}Kennerspiel{{% /kdj %}} nominations plus six more games on the longlist.
+- [Leo Colovini](https://recommend.games/#/?designer=138): three shortlisted games (two {{% sdj %}}Spiel{{% /sdj %}}, one {{% kindersdj %}}Kinderspiel{{% /kindersdj %}}) plus five more on the longlist, in a career on the lists spanning 35 years (1988–2023).
+- [Matthew Dunstan](https://recommend.games/#/?designer=69007): three shortlisted games (one {{% sdj %}}Spiel{{% /sdj %}}, two {{% kdj %}}Kennerspiel{{% /kdj %}}) plus one more on the longlist.
+- [Rob Daviau](https://recommend.games/#/?designer=442): two {{% kdj %}}Kennerspiel{{% /kdj %}} nominations plus a special award for {{% game 221107 %}}Pandemic Legacy: Season 2{{% /game %}} in 2018.
+- [Hans Raggan](https://recommend.games/#/?designer=2268): three shortlisted games (one {{% sdj %}}Spiel{{% /sdj %}}, two {{% kindersdj %}}Kinderspiel{{% /kindersdj %}}).
 - [Uwe Rosenberg](https://recommend.games/#/?designer=10): eight games on the lists, among them {{% game 11 %}}Bohnanza{{% /game %}} and {{% game 163412 %}}Patchwork{{% /game %}} (both recommended) and {{% game 284435 %}}Nova Luna{{% /game %}} (nominated). His only award is the 2008 special award for {{% game 31260 %}}Agricola{{% /game %}}.
 
 
@@ -141,13 +142,13 @@ All information about games and their designers comes from BoardGameGeek (BGG), 
 
 ## Designers by the numbers
 
-Over 48 seasons, the jury has listed games by 615 different designers. The most decorated of them all is still [Wolfgang Kramer](https://recommend.games/#/?designer=7) with six wins between 1986 and 2000: five {{% sdj %}}Spiel{{% /sdj %}} and one {{% kindersdj %}}Kinderspiel{{% /kindersdj %}}. In the same years, [Klaus Teuber](https://recommend.games/#/?designer=11) won four {{% sdj %}}Spiel{{% /sdj %}} awards, so between 1986 and 2000 the two of them collected nine {{% sdj %}}Spiel des Jahres{{% /sdj %}} awards between them.
+Over 48 seasons, the jury has listed games by 615 different designers. The most decorated of them is still [Wolfgang Kramer](https://recommend.games/#/?designer=7), with six wins (five {{% sdj %}}Spiel{{% /sdj %}}, one {{% kindersdj %}}Kinderspiel{{% /kindersdj %}}), all between 1986 and 2000. [Klaus Teuber](https://recommend.games/#/?designer=11) won four {{% sdj %}}Spiel{{% /sdj %}} awards in the same period, so the two of them collected nine {{% sdj %}}Spiel des Jahres{{% /sdj %}} in those 15 years.
 
-103 designers have won at least one of the three main awards, or 118 if we add the special awards. 23 of them have won more than once (25 with special awards), and 10 have won in at least two different categories: [Wolfgang Kramer](https://recommend.games/#/?designer=7), [Reiner Knizia](https://recommend.games/#/?designer=2), [Inka](https://recommend.games/#/?designer=6940) and [Markus Brand](https://recommend.games/#/?designer=6941), [Alex Randolph](https://recommend.games/#/?designer=24), [Bruno Cathala](https://recommend.games/#/?designer=1727), [Wolfgang Warsch](https://recommend.games/#/?designer=80162), [Antoine Bauza](https://recommend.games/#/?designer=9714), [Markus Slawitscheck](https://recommend.games/#/?designer=110904) and [Steffen Bogen](https://recommend.games/#/?designer=10067). Only Knizia has won all three.
+103 designers have won at least one of the three main awards (118 with special awards), and 23 of them have won more than once (25 with special awards). The ten who have won in more than one category all appeared in the section on [shots at the triple](#shots-at-the-triple).
 
-The shortlists (winners included) feature 239 different designers. 29 of them have been shortlisted in at least two categories, and six in all three: [Wolfgang Kramer](https://recommend.games/#/?designer=7), [Reiner Knizia](https://recommend.games/#/?designer=2), [Wolfgang Warsch](https://recommend.games/#/?designer=80162), [Antoine Bauza](https://recommend.games/#/?designer=9714), [Markus Slawitscheck](https://recommend.games/#/?designer=110904) and [Rüdiger Dorn](https://recommend.games/#/?designer=381).
+The shortlists (winners included) feature 239 designers, 29 of them in at least two categories. Six have been shortlisted in all three: the four who've had a shot at the triple, [Wolfgang Warsch](https://recommend.games/#/?designer=80162) and [Rüdiger Dorn](https://recommend.games/#/?designer=381).
 
-On the longlists, 81 of the 615 designers show up in at least two categories, and 15 in all three. Besides the six above, these are [Inka](https://recommend.games/#/?designer=6940) and [Markus Brand](https://recommend.games/#/?designer=6941), [Bruno Cathala](https://recommend.games/#/?designer=1727), [Roberto Fraga](https://recommend.games/#/?designer=285), [Michael Palm](https://recommend.games/#/?designer=461), [Lukas Zach](https://recommend.games/#/?designer=7808), [Corentin Lebrat](https://recommend.games/#/?designer=60151), [Laurent Escoffier](https://recommend.games/#/?designer=3327) and [Ludovic Maublanc](https://recommend.games/#/?designer=4337).
+On the longlists, 81 designers show up in at least two categories and 15 in all three. Besides those six, these are [Inka](https://recommend.games/#/?designer=6940) and [Markus Brand](https://recommend.games/#/?designer=6941), [Bruno Cathala](https://recommend.games/#/?designer=1727), [Roberto Fraga](https://recommend.games/#/?designer=285), [Michael Palm](https://recommend.games/#/?designer=461), [Lukas Zach](https://recommend.games/#/?designer=7808), [Corentin Lebrat](https://recommend.games/#/?designer=60151), [Laurent Escoffier](https://recommend.games/#/?designer=3327) and [Ludovic Maublanc](https://recommend.games/#/?designer=4337).
 
 The full details follow below. See you again for the {{% sdj %}}Spiel des Jahres 2027{{% /sdj %}}, when we'll find out who's next to make history! 🏆
 
@@ -204,6 +205,7 @@ The full details follow below. See you again for the {{% sdj %}}Spiel des Jahres
   - [Andreas Pelikan](https://recommend.games/#/?designer=8397)
   - [Alexander Pfister](https://recommend.games/#/?designer=11767)
 - Most games on the shortlist without win: 3
+  - [Rob Daviau](https://recommend.games/#/?designer=442)
   - [Stefan Feld](https://recommend.games/#/?designer=4958)
 
 
@@ -310,62 +312,62 @@ The full details follow below. See you again for the {{% sdj %}}Spiel des Jahres
 
 ## Designer Hall of Fame
 
-Who makes it into the Hall of Fame? Every designer with at least 2 wins (special awards included) or at least 5 listed games. Unlike the games table above, this table is exclusive: each cell reads wins / nominations / recommendations, and every game is counted only once, at the highest step it reached. A winning game doesn't also count as a nomination, and a nominated game doesn't also count as a recommendation. Special awards appear in parentheses next to the wins. The total is the number of listed games. Designers are ranked by wins first, then special awards, then nominations, then recommendations.
+Who makes it into the Hall of Fame? Every designer with at least 2 wins (special awards included) or at least 5 listed games. Like the games table above, this table is cumulative: each cell reads wins / shortlist / longlist, so a winning game also counts towards the shortlist and the longlist. Special awards appear in parentheses next to the wins and count as shortlisted. The total is the number of listed games. Designers are ranked by wins first, then special awards, then games on the shortlist, then games on the longlist.
 
 | Designer | Spiel | Kennerspiel | Kinderspiel | Total |
 |:---------|:-----:|:-----------:|:-----------:|:-----:|
-| [Wolfgang Kramer](https://recommend.games/#/?designer=7) | 5 / 4 / 12 | 0 / 1 / 0 | 1 / 2 / 3 | 28 |
-| [Klaus Teuber](https://recommend.games/#/?designer=11) | 4 / 0 / 3 | 0 / 0 / 0 | 0 / 1 / 1 | 9 |
-| [Reiner Knizia](https://recommend.games/#/?designer=2) | 1 (1) / 6 / 18 | 1 / 0 / 1 | 1 / 4 / 5 | 38 |
-| [Michael Kiesling](https://recommend.games/#/?designer=42) | 3 / 3 / 4 | 0 / 2 / 0 | 0 / 0 / 0 | 12 |
-| [Inka Brand](https://recommend.games/#/?designer=6940) | 0 / 0 / 2 | 2 / 0 / 0 | 1 / 2 / 0 | 7 |
-| [Markus Brand](https://recommend.games/#/?designer=6941) | 0 / 0 / 2 | 2 / 0 / 0 | 1 / 2 / 0 | 7 |
-| [Alex Randolph](https://recommend.games/#/?designer=24) | 1 / 0 / 13 | 0 / 0 / 0 | 2 / 1 / 0 | 17 |
-| [Marie Fort](https://recommend.games/#/?designer=79463) | 0 / 0 / 0 | 0 / 0 / 0 | 2 (1) / 1 / 0 | 4 |
-| [Wilfried Fort](https://recommend.games/#/?designer=79462) | 0 / 0 / 0 | 0 / 0 / 0 | 2 (1) / 1 / 0 | 4 |
-| [Bruno Cathala](https://recommend.games/#/?designer=1727) | 1 (1) / 0 / 7 | 0 / 0 / 2 | 1 / 0 / 0 | 12 |
-| [Wolfgang Warsch](https://recommend.games/#/?designer=80162) | 0 / 1 / 0 | 1 / 1 / 0 | 1 / 3 / 0 | 7 |
-| [Heinz Meister](https://recommend.games/#/?designer=256) | 0 / 1 / 2 | 0 / 0 / 0 | 2 / 3 / 5 | 13 |
-| [Alan R. Moon](https://recommend.games/#/?designer=9) | 2 / 2 / 5 | 0 / 1 / 0 | 0 / 0 / 0 | 10 |
-| [Manfred Ludwig](https://recommend.games/#/?designer=500) | 0 / 0 / 1 | 0 / 0 / 0 | 2 / 2 / 1 | 6 |
-| [Antoine Bauza](https://recommend.games/#/?designer=9714) | 1 / 0 / 2 | 1 / 0 / 1 | 0 / 1 / 0 | 6 |
-| [Andreas Seyfarth](https://recommend.games/#/?designer=117) | 2 / 1 / 1 | 0 / 0 / 0 | 0 / 0 / 0 | 4 |
-| [Klaus Zoch](https://recommend.games/#/?designer=267) | 0 / 1 / 1 | 0 / 0 / 0 | 2 / 0 / 0 | 4 |
-| [Donald X. Vaccarino](https://recommend.games/#/?designer=10525) | 2 / 0 / 0 | 0 / 1 / 0 | 0 / 0 / 0 | 3 |
-| [Andreas Pelikan](https://recommend.games/#/?designer=8397) | 0 / 1 / 0 | 2 / 0 / 0 | 0 / 0 / 0 | 3 |
-| [Markus Slawitscheck](https://recommend.games/#/?designer=110904) | 0 / 1 / 0 | 1 / 0 / 0 | 1 / 0 / 0 | 3 |
-| [Alexander Pfister](https://recommend.games/#/?designer=11767) | 0 / 0 / 0 | 2 / 0 / 2 | 0 / 0 / 0 | 4 |
-| [Steffen Bogen](https://recommend.games/#/?designer=10067) | 1 / 0 / 0 | 0 / 0 / 0 | 1 / 0 / 1 | 3 |
-| [Peter-Paul Joopen](https://recommend.games/#/?designer=1783) | 0 / 0 / 0 | 0 / 0 / 0 | 2 / 0 / 1 | 3 |
-| [Matt Leacock](https://recommend.games/#/?designer=378) | 0 / 3 / 0 | 1 (1) / 2 / 0 | 0 / 0 / 0 | 7 |
-| [Vlaada Chvátil](https://recommend.games/#/?designer=789) | 1 (1) / 0 / 2 | 0 / 0 / 0 | 0 / 0 / 0 | 4 |
-| [Rüdiger Dorn](https://recommend.games/#/?designer=381) | 0 / 5 / 3 | 1 / 0 / 0 | 0 / 1 / 0 | 10 |
-| [Kai Haferkamp](https://recommend.games/#/?designer=645) | 0 / 0 / 0 | 0 / 0 / 0 | 1 / 3 / 9 | 13 |
-| [Marco Teubner](https://recommend.games/#/?designer=4884) | 0 / 0 / 1 | 0 / 0 / 0 | 1 / 3 / 7 | 12 |
-| [Jens-Peter Schliemann](https://recommend.games/#/?designer=1288) | 0 / 0 / 2 | 0 / 0 / 0 | 1 / 2 / 3 | 8 |
-| [Roberto Fraga](https://recommend.games/#/?designer=285) | 0 / 0 / 1 | 0 / 0 / 1 | 1 / 2 / 1 | 6 |
-| [Bernhard Weber](https://recommend.games/#/?designer=129) | 0 / 0 / 1 | 0 / 0 / 0 | 1 / 1 / 2 | 5 |
-| [Michael Schacht](https://recommend.games/#/?designer=86) | 1 / 0 / 8 | 0 / 0 / 0 | 0 / 0 / 1 | 10 |
-| [Sid Sackson](https://recommend.games/#/?designer=4) | 1 / 0 / 7 | 0 / 0 / 0 | 0 / 0 / 0 | 8 |
-| [Rudi Hoffmann](https://recommend.games/#/?designer=154) | 1 / 0 / 6 | 0 / 0 / 0 | 0 / 0 / 0 | 7 |
-| [Günter Burkhardt](https://recommend.games/#/?designer=173) | 0 / 0 / 5 | 0 / 0 / 0 | 1 / 0 / 1 | 7 |
-| [Dirk Henn](https://recommend.games/#/?designer=60) | 1 / 0 / 5 | 0 / 0 / 0 | 0 / 0 / 0 | 6 |
-| [Uwe Rosenberg](https://recommend.games/#/?designer=10) | 0 (1) / 1 / 4 | 0 / 0 / 2 | 0 / 0 / 0 | 8 |
-| [Jürgen P. Grunau](https://recommend.games/#/?designer=272) | 0 / 2 / 0 | 0 / 0 / 0 | 0 / 3 / 0 | 5 |
-| [Stefan Dorra](https://recommend.games/#/?designer=13) | 0 / 2 / 6 | 0 / 0 / 0 | 0 / 1 / 1 | 10 |
-| [Stefan Feld](https://recommend.games/#/?designer=4958) | 0 / 0 / 5 | 0 / 3 / 1 | 0 / 0 / 0 | 9 |
-| [Leo Colovini](https://recommend.games/#/?designer=138) | 0 / 2 / 5 | 0 / 0 / 0 | 0 / 1 / 0 | 8 |
-| [Wolfgang Dirscherl](https://recommend.games/#/?designer=3990) | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 2 / 4 | 6 |
-| [Ralf zur Linde](https://recommend.games/#/?designer=314) | 0 / 2 / 3 | 0 / 0 / 0 | 0 / 0 / 0 | 5 |
-| [Corentin Lebrat](https://recommend.games/#/?designer=60151) | 0 / 0 / 2 | 0 / 1 / 1 | 0 / 1 / 0 | 5 |
-| [Reinhard Staupe](https://recommend.games/#/?designer=12) | 0 / 0 / 7 | 0 / 0 / 0 | 0 / 1 / 2 | 10 |
-| [Friedemann Friese](https://recommend.games/#/?designer=141) | 0 / 1 / 3 | 0 / 0 / 1 | 0 / 0 / 0 | 5 |
+| [Wolfgang Kramer](https://recommend.games/#/?designer=7) | 5 / 9 / 21 | 0 / 1 / 1 | 1 / 3 / 6 | 28 |
+| [Klaus Teuber](https://recommend.games/#/?designer=11) | 4 / 4 / 7 | 0 / 0 / 0 | 0 / 1 / 2 | 9 |
+| [Reiner Knizia](https://recommend.games/#/?designer=2) | 1 (1) / 8 / 26 | 1 / 1 / 2 | 1 / 5 / 10 | 38 |
+| [Michael Kiesling](https://recommend.games/#/?designer=42) | 3 / 6 / 10 | 0 / 2 / 2 | 0 / 0 / 0 | 12 |
+| [Inka Brand](https://recommend.games/#/?designer=6940) | 0 / 0 / 2 | 2 / 2 / 2 | 1 / 3 / 3 | 7 |
+| [Markus Brand](https://recommend.games/#/?designer=6941) | 0 / 0 / 2 | 2 / 2 / 2 | 1 / 3 / 3 | 7 |
+| [Alex Randolph](https://recommend.games/#/?designer=24) | 1 / 1 / 14 | 0 / 0 / 0 | 2 / 3 / 3 | 17 |
+| [Marie Fort](https://recommend.games/#/?designer=79463) | 0 / 0 / 0 | 0 / 0 / 0 | 2 (1) / 4 / 4 | 4 |
+| [Wilfried Fort](https://recommend.games/#/?designer=79462) | 0 / 0 / 0 | 0 / 0 / 0 | 2 (1) / 4 / 4 | 4 |
+| [Bruno Cathala](https://recommend.games/#/?designer=1727) | 1 (1) / 2 / 9 | 0 / 0 / 2 | 1 / 1 / 1 | 12 |
+| [Wolfgang Warsch](https://recommend.games/#/?designer=80162) | 0 / 1 / 1 | 1 / 2 / 2 | 1 / 4 / 4 | 7 |
+| [Heinz Meister](https://recommend.games/#/?designer=256) | 0 / 1 / 3 | 0 / 0 / 0 | 2 / 5 / 10 | 13 |
+| [Alan R. Moon](https://recommend.games/#/?designer=9) | 2 / 4 / 9 | 0 / 1 / 1 | 0 / 0 / 0 | 10 |
+| [Manfred Ludwig](https://recommend.games/#/?designer=500) | 0 / 0 / 1 | 0 / 0 / 0 | 2 / 4 / 5 | 6 |
+| [Antoine Bauza](https://recommend.games/#/?designer=9714) | 1 / 1 / 3 | 1 / 1 / 2 | 0 / 1 / 1 | 6 |
+| [Andreas Seyfarth](https://recommend.games/#/?designer=117) | 2 / 3 / 4 | 0 / 0 / 0 | 0 / 0 / 0 | 4 |
+| [Klaus Zoch](https://recommend.games/#/?designer=267) | 0 / 1 / 2 | 0 / 0 / 0 | 2 / 2 / 2 | 4 |
+| [Donald X. Vaccarino](https://recommend.games/#/?designer=10525) | 2 / 2 / 2 | 0 / 1 / 1 | 0 / 0 / 0 | 3 |
+| [Andreas Pelikan](https://recommend.games/#/?designer=8397) | 0 / 1 / 1 | 2 / 2 / 2 | 0 / 0 / 0 | 3 |
+| [Markus Slawitscheck](https://recommend.games/#/?designer=110904) | 0 / 1 / 1 | 1 / 1 / 1 | 1 / 1 / 1 | 3 |
+| [Alexander Pfister](https://recommend.games/#/?designer=11767) | 0 / 0 / 0 | 2 / 2 / 4 | 0 / 0 / 0 | 4 |
+| [Steffen Bogen](https://recommend.games/#/?designer=10067) | 1 / 1 / 1 | 0 / 0 / 0 | 1 / 1 / 2 | 3 |
+| [Peter-Paul Joopen](https://recommend.games/#/?designer=1783) | 0 / 0 / 0 | 0 / 0 / 0 | 2 / 2 / 3 | 3 |
+| [Matt Leacock](https://recommend.games/#/?designer=378) | 0 / 3 / 3 | 1 (1) / 4 / 4 | 0 / 0 / 0 | 7 |
+| [Vlaada Chvátil](https://recommend.games/#/?designer=789) | 1 (1) / 2 / 4 | 0 / 0 / 0 | 0 / 0 / 0 | 4 |
+| [Rüdiger Dorn](https://recommend.games/#/?designer=381) | 0 / 5 / 8 | 1 / 1 / 1 | 0 / 1 / 1 | 10 |
+| [Kai Haferkamp](https://recommend.games/#/?designer=645) | 0 / 0 / 0 | 0 / 0 / 0 | 1 / 4 / 13 | 13 |
+| [Marco Teubner](https://recommend.games/#/?designer=4884) | 0 / 0 / 1 | 0 / 0 / 0 | 1 / 4 / 11 | 12 |
+| [Jens-Peter Schliemann](https://recommend.games/#/?designer=1288) | 0 / 0 / 2 | 0 / 0 / 0 | 1 / 3 / 6 | 8 |
+| [Roberto Fraga](https://recommend.games/#/?designer=285) | 0 / 0 / 1 | 0 / 0 / 1 | 1 / 3 / 4 | 6 |
+| [Bernhard Weber](https://recommend.games/#/?designer=129) | 0 / 0 / 1 | 0 / 0 / 0 | 1 / 2 / 4 | 5 |
+| [Michael Schacht](https://recommend.games/#/?designer=86) | 1 / 1 / 9 | 0 / 0 / 0 | 0 / 0 / 1 | 10 |
+| [Sid Sackson](https://recommend.games/#/?designer=4) | 1 / 1 / 8 | 0 / 0 / 0 | 0 / 0 / 0 | 8 |
+| [Rudi Hoffmann](https://recommend.games/#/?designer=154) | 1 / 1 / 7 | 0 / 0 / 0 | 0 / 0 / 0 | 7 |
+| [Günter Burkhardt](https://recommend.games/#/?designer=173) | 0 / 0 / 5 | 0 / 0 / 0 | 1 / 1 / 2 | 7 |
+| [Dirk Henn](https://recommend.games/#/?designer=60) | 1 / 1 / 6 | 0 / 0 / 0 | 0 / 0 / 0 | 6 |
+| [Uwe Rosenberg](https://recommend.games/#/?designer=10) | 0 (1) / 2 / 6 | 0 / 0 / 2 | 0 / 0 / 0 | 8 |
+| [Jürgen P. Grunau](https://recommend.games/#/?designer=272) | 0 / 2 / 2 | 0 / 0 / 0 | 0 / 3 / 3 | 5 |
+| [Stefan Dorra](https://recommend.games/#/?designer=13) | 0 / 2 / 8 | 0 / 0 / 0 | 0 / 1 / 2 | 10 |
+| [Stefan Feld](https://recommend.games/#/?designer=4958) | 0 / 0 / 5 | 0 / 3 / 4 | 0 / 0 / 0 | 9 |
+| [Leo Colovini](https://recommend.games/#/?designer=138) | 0 / 2 / 7 | 0 / 0 / 0 | 0 / 1 / 1 | 8 |
+| [Wolfgang Dirscherl](https://recommend.games/#/?designer=3990) | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 2 / 6 | 6 |
+| [Ralf zur Linde](https://recommend.games/#/?designer=314) | 0 / 2 / 5 | 0 / 0 / 0 | 0 / 0 / 0 | 5 |
+| [Corentin Lebrat](https://recommend.games/#/?designer=60151) | 0 / 0 / 2 | 0 / 1 / 2 | 0 / 1 / 1 | 5 |
+| [Reinhard Staupe](https://recommend.games/#/?designer=12) | 0 / 0 / 7 | 0 / 0 / 0 | 0 / 1 / 3 | 10 |
+| [Friedemann Friese](https://recommend.games/#/?designer=141) | 0 / 1 / 4 | 0 / 0 / 1 | 0 / 0 / 0 | 5 |
 | [Reinhold Wittig](https://recommend.games/#/?designer=94) | 0 / 0 / 10 | 0 / 0 / 0 | 0 / 0 / 1 | 11 |
 | [Kris Burm](https://recommend.games/#/?designer=244) | 0 / 0 / 6 | 0 / 0 / 0 | 0 / 0 / 0 | 6 |
 | [Roland Siegers](https://recommend.games/#/?designer=365) | 0 / 0 / 6 | 0 / 0 / 0 | 0 / 0 / 0 | 6 |
 | [Haim Shafir](https://recommend.games/#/?designer=1210) | 0 / 0 / 0 | 0 / 0 / 0 | 0 / 0 / 6 | 6 |
 | [Jacques Zeimet](https://recommend.games/#/?designer=144) | 0 / 0 / 5 | 0 / 0 / 0 | 0 / 0 / 0 | 5 |
 
-If you'd like to dig through the numbers yourself, here are the complete results for all [designers](designers.csv) and [games](games.csv). The analysis code is on [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/sdj_designers).
+If you'd like to dig through the numbers yourself, here are the complete results for all [designers](designers.csv) and [games](games.csv). Unlike the table above, the designer file counts each game only once, at the highest step it reached. The analysis code is on [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/sdj_designers).
 
 [^series]: Strictly speaking, the jury handed out 18 {{% kdj %}}Kennerspiel{{% /kdj %}} awards, because the 2017 award went to three Exit games at once. I count them as one game, and the same goes for the three Sherlock cases that were recommended together in 2019.

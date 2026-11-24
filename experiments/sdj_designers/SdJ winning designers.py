@@ -345,10 +345,12 @@ def designer_table(counts):
             winner = row[f"winner_{award}"]
             sonderpreis = row[f"sonderpreis_{award}"]
             sonderpreis_str = f" ({sonderpreis:.0f})" if sonderpreis > 0 else ""
-            nominated = row[f"nominated_{award}"]
-            recommended = row[f"recommended_{award}"]
+            # Cumulative, like the games table: wins and special awards count as
+            # shortlisted, and shortlisted games count as listed
+            shortlist = winner + sonderpreis + row[f"nominated_{award}"]
+            longlist = shortlist + row[f"recommended_{award}"]
             cells.append(
-                f" {winner:.0f}{sonderpreis_str} / {nominated:.0f} / {recommended:.0f} "
+                f" {winner:.0f}{sonderpreis_str} / {shortlist:.0f} / {longlist:.0f} "
             )
         cells.append(f" {row['total']} ")
         cells.append("")
@@ -480,14 +482,13 @@ for award, award_title in zip(report_awards, award_titles):
         ].iter_rows():
             print(f"  - [{name}](https://recommend.games/#/?designer={bgg_id:.0f})")
 
-    nominated = counts.filter(pl.col(f"winner_{award}") == 0).sort(
-        f"nominated_{award}",
-        descending=True,
-        maintain_order=True,
+    # Special awards count as shortlisted, as everywhere else
+    no_win = counts.filter(pl.col(f"winner_{award}") == 0).with_columns(
+        _shortlist=pl.col(f"nominated_{award}") + pl.col(f"sonderpreis_{award}")
     )
-    nominated_num = nominated[f"nominated_{award}"].max()
-    print(f"- Most games on the shortlist without win: {nominated_num}")
-    for bgg_id, name in nominated.filter(pl.col(f"nominated_{award}") == nominated_num)[
+    shortlist_num = no_win["_shortlist"].max()
+    print(f"- Most games on the shortlist without win: {shortlist_num}")
+    for bgg_id, name in no_win.filter(pl.col("_shortlist") == shortlist_num)[
         ["bgg_id", "name"]
     ].iter_rows():
         print(f"  - [{name}](https://recommend.games/#/?designer={bgg_id:.0f})")
