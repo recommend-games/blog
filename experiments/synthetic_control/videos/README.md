@@ -1,0 +1,47 @@
+# SU&SD video tables
+
+Data for the follow-up to the SU&SD effect article ([#220](https://gitlab.com/recommend.games/blog/-/work_items/220)).
+
+* `shutupandsitdown.csv`: every upload on the [SU&SD YouTube channel](https://www.youtube.com/@shutupandsitdown), one row per video. The columns `bgg_ids` to `notes` are filled in by hand. Every other column comes from the YouTube Data API and the SU&SD website and is overwritten on each rebuild.
+* `shutupandsitdown_website.csv`: every post and video page on [shutupandsitdown.com](https://www.shutupandsitdown.com/).
+
+Cells with several values separate them with `; `.
+
+## Refreshing the data
+
+From `experiments/synthetic_control`:
+
+```bash
+python -m synthetic_control.youtube    # needs YOUTUBE_API_KEY in the environment or a .env file
+python -m synthetic_control.wordpress  # fetches each new video page once, 1 request per second
+python -m synthetic_control.videos     # rebuilds both tables, keeps the hand-filled columns
+```
+
+The raw responses go to `data/`, which isn't tracked. The website blocks its REST API (`/wp-json/` returns 403), so `wordpress.py` reads the public RSS feeds instead.
+
+## Columns to fill in by hand
+
+| Column | Meaning |
+| :----- | :------ |
+| `bgg_ids` | BGG ID(s) of the game(s) the video is about |
+| `presenters` | Who presents the video |
+| `video_type` | E.g. `review`, `preview`, `lets-play`, `top-100`, `list`, `special`, `how-to-play`, `short` |
+| `include` | `true` if the video counts as a treatment in the analysis, else `false` |
+| `notes` | Anything else, e.g. an SU&SD Presents game |
+
+Rows of videos that disappear from the channel are kept, so nothing filled in gets lost.
+
+## Other columns
+
+| Column | Source | Caveats |
+| :----- | :----- | :------ |
+| `published_at` | YouTube API | UTC |
+| `duration_s` | YouTube API | |
+| `is_short`, `is_livestream` | The channel's hidden Shorts (`UUSH…`) and live (`UULV…`) playlists | Undocumented: blank if YouTube stops providing them |
+| `has_paid_promotion` | YouTube API | The creator's "includes paid promotion" declaration |
+| `view_count`, `like_count`, `comment_count` | YouTube API | Lifetime totals as of `fetched_at`, not at a fixed time after publication |
+| `playlists` | The channel's public playlists | Includes "Board Game Reviews" and "SU&SD Recommends" |
+| `tags` | YouTube API | Many videos carry the whole team's names as boilerplate, so this isn't a reliable list of presenters |
+| `description` | YouTube API | First paragraph of prose in the description |
+| `chapters` | YouTube API | Timestamped chapter titles: the games covered in list videos |
+| `website_*` | The video's page on shutupandsitdown.com | Only set if that page embeds the video as its main video, or if a post embeds this video and no other |
