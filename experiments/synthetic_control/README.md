@@ -24,6 +24,8 @@ uv run python -m synthetic_control.data
 
 Turns the inputs into one column per game and one row per day: `data/num_ratings.csv` from the ranking snapshots and `data/num_collections.csv` from the collection items. Inputs that don't exist are skipped. Use `--rankings-dir` and `--ratings-file` for other locations (e.g. when working in a git worktree), `--min-date` and `--max-games` to process less data.
 
+The ranking snapshots come from the top level of the rankings directory and its `partial/` subdirectory, which holds incomplete snapshots: their rows are valid, but games are missing (usually all below some rank). `--subdirs` sets which subdirectories to read. A game's count on a day without a value is interpolated linearly between the surrounding days, by date.
+
 ## 2. Run the synthetic control
 
 ```bash

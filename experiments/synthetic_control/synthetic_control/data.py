@@ -4,6 +4,7 @@ import os
 import sys
 from collections.abc import Iterable
 from datetime import date
+from itertools import batched
 from pathlib import Path
 
 import polars as pl
@@ -12,29 +13,65 @@ from tqdm import tqdm
 LOGGER = logging.getLogger(__name__)
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 BASE_DIR = PROJECT_DIR.parent.parent
+INTERPOLATION_BATCH_SIZE = 1000
 
 
-def process_rankings_counts(
+def load_counts(path: os.PathLike) -> pl.DataFrame:
+    """Read num_ratings.csv or num_collections.csv into memory, ready for the model.
+
+    Returns a timestamp column and one integer column per game.
+    """
+
+    return pl.read_csv(Path(path)).select(
+        pl.col("day").str.to_datetime().alias("timestamp"),
+        pl.exclude("day").cast(pl.Int64),
+    )
+
+
+def rankings_files(
     rankings_dir: os.PathLike,
     *,
-    max_games: int | None = None,
+    subdirs: Iterable[str] = ("partial",),
     min_date: date | None = None,
-    progress_bar: bool = False,
-) -> pl.DataFrame:
-    """Process the rankings counts from the rankings files."""
+) -> list[Path]:
+    """Snapshot files in the rankings directory and its given subdirectories.
+
+    Subdirectories hold snapshots in the same format that don't belong at the top
+    level, e.g. partial/ for incomplete ones: their rows are valid, but some games
+    are missing.
+    """
 
     rankings_dir = Path(rankings_dir).resolve()
-    LOGGER.info("Processing rankings files from <%s>", rankings_dir)
+    files = []
+    for directory in (rankings_dir, *(rankings_dir / subdir for subdir in subdirs)):
+        dir_files = sorted(directory.glob("*.csv"))
+        LOGGER.info("Found %d rankings files in <%s>", len(dir_files), directory)
+        files.extend(dir_files)
 
-    all_files = rankings_dir.glob("*.csv")
     if min_date:
         LOGGER.info("Filtering rankings files by min date <%s>", min_date)
         files = [
-            file for file in all_files if date.fromisoformat(file.stem[:10]) >= min_date
+            file for file in files if date.fromisoformat(file.stem[:10]) >= min_date
         ]
-    else:
-        files = list(all_files)
-    LOGGER.info("Found %d rankings files", len(files))
+
+    return files
+
+
+def process_rankings_counts(
+    files: Iterable[Path],
+    *,
+    max_games: int | None = None,
+    progress_bar: bool = False,
+) -> pl.DataFrame:
+    """Number of ratings per game (columns) and day (rows) from the snapshot files.
+
+    Takes the highest count per game and day. Values missing between two days
+    (e.g. a game missing from a partial snapshot) are interpolated linearly by
+    date, and missing values at the end carried forward.
+    """
+
+    files = list(files)
+    LOGGER.info("Processing %d rankings files", len(files))
 
     rankings_dfs: Iterable[pl.LazyFrame] = (
         pl.scan_csv(file).select(
@@ -75,17 +112,22 @@ def process_rankings_counts(
     top_games = top_games.sort().cast(pl.String)
     LOGGER.info("Using the %d top games", len(top_games))
 
-    rankings_counts = (
-        pivoted.lazy()
-        .sort("day")
-        .select(
-            "day",
-            pl.col(*top_games)
-            .interpolate()
-            .fill_null(strategy="forward")
-            .cast(pl.Int64),
-        )
-        .collect()
+    pivoted = pivoted.with_columns(pl.col("day").str.to_date()).sort("day")
+    # In batches of columns: all columns at once exceed polars' memory budget
+    rankings_counts = pl.concat(
+        [
+            pivoted.select("day"),
+            *(
+                pivoted.select(
+                    pl.col(*batch)
+                    .interpolate_by("day")
+                    .fill_null(strategy="forward")
+                    .cast(pl.Int64)
+                )
+                for batch in batched(top_games, INTERPOLATION_BATCH_SIZE)
+            ),
+        ],
+        how="horizontal",
     )
     LOGGER.info("Processed rankings data has shape %dx%d", *rankings_counts.shape)
 
@@ -167,6 +209,12 @@ def _parse_args():
         help="Directory containing the rankings files",
     )
     parser.add_argument(
+        "--subdirs",
+        nargs="*",
+        default=["partial"],
+        help="Subdirectories of the rankings directory with more snapshots (default: partial)",
+    )
+    parser.add_argument(
         "--ratings-file",
         type=Path,
         default=BASE_DIR.parent / "board-game-data" / "scraped" / "bgg_RatingItem.jl",
@@ -217,10 +265,15 @@ def _main():
 
     rankings_dir = Path(args.rankings_dir).resolve()
     if rankings_dir.is_dir():
-        rankings_counts = process_rankings_counts(
-            rankings_dir=rankings_dir,
-            max_games=args.max_games,
+        files = rankings_files(
+            rankings_dir,
+            subdirs=args.subdirs,
             min_date=args.min_date,
+        )
+
+        rankings_counts = process_rankings_counts(
+            files,
+            max_games=args.max_games,
             progress_bar=args.progress_bar,
         )
         rankings_file = output_dir / "num_ratings.csv"

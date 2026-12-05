@@ -173,14 +173,16 @@ def process_game(
     y_label: str = "Num Ratings",
     rng: np.random.Generator | None = None,
 ) -> GameResult:
+    """Fit the synthetic control for one review.
+
+    rating_data has a timestamp column and one column of counts per game, as
+    returned by data.load_counts().
+    """
+
     rng = np.random.default_rng() if rng is None else rng
 
     data = (
         rating_data.lazy()
-        .select(
-            pl.col("day").str.to_datetime().alias("timestamp"),
-            pl.exclude("day").cast(int),
-        )
         .filter(pl.col(str(game.bgg_id)).is_not_null())
         .filter(
             pl.col("timestamp").is_between(

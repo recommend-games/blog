@@ -9,8 +9,8 @@ from datetime import date, datetime
 from pathlib import Path
 
 import numpy as np
-import polars as pl
 
+from synthetic_control.data import load_counts
 from synthetic_control.plots import process_game
 from synthetic_control.reviews import REVIEWS
 
@@ -126,7 +126,8 @@ def _main():
     )
     data_path = data_dir / data_file
     LOGGER.info("Reading data from <%s>", data_path)
-    data = pl.scan_csv(data_path)
+    data = load_counts(data_path)
+    LOGGER.info("Loaded data with shape %dx%d", *data.shape)
 
     output_dir = Path(args.output_dir)
     plot_dir = Path(args.plot_dir or output_dir).resolve()
