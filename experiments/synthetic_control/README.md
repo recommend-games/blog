@@ -22,9 +22,11 @@ uv sync
 uv run python -m synthetic_control.data
 ```
 
-Turns the inputs into one column per game and one row per day: `data/num_ratings.csv` from the ranking snapshots and `data/num_collections.csv` from the collection items. Inputs that don't exist are skipped. Use `--rankings-dir` and `--ratings-file` for other locations (e.g. when working in a git worktree), `--min-date` and `--max-games` to process less data.
+Turns the inputs into one row per game and day with a count: `data/num_ratings.parquet` from the ranking snapshots and `data/num_collections.parquet` from the collection items. Inputs that don't exist are skipped. Use `--rankings-dir` and `--ratings-file` for other locations (e.g. when working in a git worktree), `--min-date` to process less data.
 
-The ranking snapshots come from the top level of the rankings directory and two subdirectories: `partial/` holds incomplete snapshots (their rows are valid, but games are missing, usually all below some rank), `dumps/` BGG's official data dumps (different column names, and unranked games too; expansions and rows without any ratings are skipped). `--subdirs` sets which subdirectories to read. Only games with at least `--min-ratings` ratings (default 1) on some day are kept. If there are several snapshots on one day, a game's highest count is used. A game's count on a day without a value is interpolated linearly between the surrounding days, by date.
+The ranking snapshots come from the top level of the rankings directory and two subdirectories: `partial/` holds incomplete snapshots (their rows are valid, but games are missing, usually all below some rank), `dumps/` BGG's official data dumps (different column names, and unranked games too; expansions and rows without any ratings are skipped). `--subdirs` sets which subdirectories to read. Only games with at least `--min-ratings` ratings (default 1) on some day are kept. If there are several snapshots on one day, a game's highest count is used.
+
+Missing values are only filled in when the model reads the days around a review: a game's count on a day without a value is interpolated linearly between the surrounding days, by date, and carried forward after its last value.
 
 ## 2. Run the synthetic control
 

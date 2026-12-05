@@ -121,13 +121,10 @@ def _main():
     LOGGER.info(args)
 
     data_dir = Path(args.data_dir).resolve()
-    data_file = (
-        "num_collections.csv" if args.mode == "collections" else "num_ratings.csv"
-    )
-    data_path = data_dir / data_file
+    values = "num_collections" if args.mode == "collections" else "num_ratings"
+    data_path = data_dir / f"{values}.parquet"
     LOGGER.info("Reading data from <%s>", data_path)
     data = load_counts(data_path)
-    LOGGER.info("Loaded data with shape %dx%d", *data.shape)
 
     output_dir = Path(args.output_dir)
     plot_dir = Path(args.plot_dir or output_dir).resolve()
@@ -156,6 +153,7 @@ def _main():
         result = process_game(
             rating_data=data,
             game=game,
+            values=values,
             plot_dir=plot_dir,
             threshold_rmse_slsqp=args.threshold_rmse_slsqp,
             placebo_games=args.placebo_games if game.bgg_id in args.placebo else 0,

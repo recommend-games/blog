@@ -2,7 +2,7 @@ import logging
 import math
 import os
 import warnings
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
 
 import numpy as np
@@ -12,6 +12,7 @@ from matplotlib import dates as mdates
 from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
 
+from synthetic_control.data import window_counts
 from synthetic_control.models import (
     PlaceboResult,
     placebo_test,
@@ -163,9 +164,10 @@ def plot_placebo(
 
 
 def process_game(
-    rating_data: pl.DataFrame | pl.LazyFrame,
+    rating_data: pl.LazyFrame,
     game: GameData,
     *,
+    values: str = "num_ratings",
     plot_dir: os.PathLike | None = None,
     threshold_rmse_slsqp: float = 0.03,
     placebo_games: int = 0,
@@ -175,23 +177,23 @@ def process_game(
 ) -> GameResult:
     """Fit the synthetic control for one review.
 
-    rating_data has a timestamp column and one column of counts per game, as
-    returned by data.load_counts().
+    rating_data has one row per game and day with the count in the values column,
+    as returned by data.load_counts().
     """
 
     rng = np.random.default_rng() if rng is None else rng
 
-    data = (
-        rating_data.lazy()
-        .filter(pl.col(str(game.bgg_id)).is_not_null())
-        .filter(
-            pl.col("timestamp").is_between(
-                game.date_review - timedelta(days=game.days_before),
-                game.date_review + timedelta(days=game.days_after),
-            )
-        )
-        .collect()
+    review_day = (
+        game.date_review.date()
+        if isinstance(game.date_review, datetime)
+        else game.date_review
     )
+    data = window_counts(
+        rating_data,
+        start=review_day - timedelta(days=game.days_before),
+        end=review_day + timedelta(days=game.days_after),
+        values=values,
+    ).filter(pl.col(str(game.bgg_id)).is_not_null())
 
     data_train, data_test = train_test_split(
         data=data,
