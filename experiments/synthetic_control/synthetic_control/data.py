@@ -1,12 +1,13 @@
-from datetime import date
+import argparse
 import logging
 import os
-from pathlib import Path
 import sys
-from typing import Iterable
+from collections.abc import Iterable
+from datetime import date
+from pathlib import Path
+
 import polars as pl
 from tqdm import tqdm
-import argparse
 
 LOGGER = logging.getLogger(__name__)
 PROJECT_DIR = Path(__file__).resolve().parent.parent

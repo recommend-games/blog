@@ -40,6 +40,10 @@ module-root = ""
 [tool.ruff]
 target-version = "py315"
 
+[tool.ruff.lint.per-file-ignores]
+# Bare expressions display cell output in the jupytext notebook
+"model.py" = ["B018"]
+
 [tool.mypy]
 python_version = "3.15"
 

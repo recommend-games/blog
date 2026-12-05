@@ -1,14 +1,14 @@
 import logging
 import math
 import os
+import warnings
 from datetime import timedelta
 from pathlib import Path
-from typing import Optional
-import warnings
 
 import numpy as np
 import polars as pl
 import seaborn as sns
+from matplotlib import dates as mdates
 from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
 
@@ -27,10 +27,10 @@ LOGGER = logging.getLogger(__name__)
 def plot_ratings(
     data: pl.DataFrame,
     game: GameData,
-    y_pred: Optional[np.ndarray] = None,
+    y_pred: np.ndarray | None = None,
     *,
     y_label: str = "Num Ratings",
-    ax: Optional[Axes] = None,
+    ax: Axes | None = None,
 ) -> Axes:
     if ax is None:
         _, ax = plt.subplots()
@@ -60,10 +60,11 @@ def plot_ratings(
         y_pred_min = math.inf
         y_pred_max = -math.inf
 
+    values = data[str(game.bgg_id)].to_numpy()
     ax.vlines(
-        x=game.date_review,
-        ymin=min(data[str(game.bgg_id)].min(), y_pred_min),
-        ymax=max(data[str(game.bgg_id)].max(), y_pred_max),
+        x=mdates.date2num(game.date_review),
+        ymin=min(values.min(), y_pred_min),
+        ymax=max(values.max(), y_pred_max),
         label="SU&SD video",
         linestyle=":",
         color="purple",
@@ -73,9 +74,9 @@ def plot_ratings(
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")
         ax.set_xticklabels(ax.get_xticklabels(), rotation=45)
-    ax.set_xlabel(None)
+    ax.set_xlabel("")
     ax.set_ylabel(y_label)
-    ax.set_title(None)
+    ax.set_title("")
     ax.legend()
 
     return ax
@@ -87,18 +88,18 @@ def plot_effect(
     y_pred: np.ndarray,
     *,
     y_label: str = "Additional Ratings",
-    ax: Optional[Axes] = None,
+    ax: Axes | None = None,
 ) -> Axes:
     if ax is None:
         _, ax = plt.subplots()
 
     effect = data[str(game.bgg_id)] - y_pred
 
+    timestamps = mdates.date2num(data["timestamp"].to_numpy())
     ax.hlines(
         y=0,
-        xmin=data["timestamp"].min(),
-        xmax=data["timestamp"].max(),
-        label=None,
+        xmin=timestamps.min(),
+        xmax=timestamps.max(),
         color="purple",
         lw=2,
     )
@@ -113,9 +114,9 @@ def plot_effect(
     )
 
     plt.vlines(
-        x=game.date_review,
-        ymin=effect.min(),
-        ymax=effect.max(),
+        x=mdates.date2num(game.date_review),
+        ymin=effect.to_numpy().min(),
+        ymax=effect.to_numpy().max(),
         label="SU&SD video",
         linestyle=":",
         color="purple",
@@ -124,9 +125,9 @@ def plot_effect(
 
     ax.set_xticklabels(ax.get_xticklabels(), rotation=45)
 
-    ax.set_xlabel(None)
+    ax.set_xlabel("")
     ax.set_ylabel(y_label)
-    ax.set_title(None)
+    ax.set_title("")
     ax.legend()
 
     return ax
@@ -136,7 +137,7 @@ def process_game(
     rating_data: pl.DataFrame | pl.LazyFrame,
     game: GameData,
     *,
-    plot_dir: Optional[os.PathLike] = None,
+    plot_dir: os.PathLike | None = None,
     threshold_rmse_slsqp: float = 0.03,
     y_label: str = "Num Ratings",
     rng: np.random.Generator | None = None,

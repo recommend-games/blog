@@ -1,6 +1,7 @@
-from pathlib import Path
-import polars as pl
 import json
+from pathlib import Path
+
+import polars as pl
 
 
 def markdown_function(

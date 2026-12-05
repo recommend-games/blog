@@ -18,7 +18,7 @@ import logging
 import os
 import sys
 from collections.abc import Iterable, Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 from urllib.error import HTTPError
@@ -99,7 +99,7 @@ def _api_error(exc: HTTPError) -> YouTubeApiError:
         error = json.load(exc)["error"]
         reason = (error.get("errors") or [{}])[0].get("reason")
         message = error.get("message")
-    except (ValueError, KeyError):
+    except ValueError, KeyError:
         reason, message = None, exc.reason
     return YouTubeApiError(exc.code, reason, message)
 
@@ -212,7 +212,7 @@ def _write_jsonl(path: Path, items: Iterable[dict[str, Any]]) -> int:
 
 
 def pull_channel(channel: str, api_key: str, output_dir: Path) -> Path:
-    fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    fetched_at = datetime.now(UTC).isoformat(timespec="seconds")
 
     channel_data = fetch_channel(channel, api_key)
     channel_id = channel_data["id"]

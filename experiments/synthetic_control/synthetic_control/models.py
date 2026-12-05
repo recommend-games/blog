@@ -1,5 +1,3 @@
-from typing import Optional
-
 import numpy as np
 import polars as pl
 from scipy.optimize import fmin_slsqp
@@ -52,7 +50,7 @@ def sample_control_group(
 def train_weights_lr(
     X_train: np.ndarray,
     y_train: np.ndarray,
-    model: Optional[BaseEstimator] = None,
+    model: BaseEstimator | None = None,
 ) -> np.ndarray:
     if model is None:
         model = LinearRegression(fit_intercept=False)

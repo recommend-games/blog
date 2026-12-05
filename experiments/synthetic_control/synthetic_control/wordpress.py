@@ -23,7 +23,7 @@ import sys
 import time
 import xml.etree.ElementTree as ET
 from collections.abc import Iterable, Iterator
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from email.utils import parsedate_to_datetime
 from html import unescape
 from pathlib import Path
@@ -143,9 +143,7 @@ def parse_item(
         "post_type": post_type,
         "post_id": post_id,
         "url": (item.findtext("link") or "").strip(),
-        "published_at": published_at.astimezone(timezone.utc).strftime(
-            "%Y-%m-%dT%H:%M:%SZ"
-        ),
+        "published_at": published_at.astimezone(UTC).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "title": unescape(item.findtext("title") or "").strip(),
         "author": unescape(
             item.findtext("dc:creator", default="", namespaces=NAMESPACES)
@@ -168,8 +166,7 @@ def parse_feed(
     if channel is None:
         return []
     return [
-        parse_item(item, post_type, category_slugs)
-        for item in channel.findall("item")
+        parse_item(item, post_type, category_slugs) for item in channel.findall("item")
     ]
 
 
@@ -234,7 +231,7 @@ def pull_site(
             )
             time.sleep(delay)
 
-    fetched_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    fetched_at = datetime.now(UTC).isoformat(timespec="seconds")
     with output_path.open("w") as file:
         for item in items:
             item = {**item, "fetched_at": fetched_at}

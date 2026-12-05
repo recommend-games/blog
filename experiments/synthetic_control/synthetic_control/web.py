@@ -28,7 +28,7 @@ def _read_body(response: HTTPResponse) -> bytes:
             raise
         try:
             return gzip.decompress(exc.partial)
-        except (EOFError, gzip.BadGzipFile, zlib.error):
+        except EOFError, gzip.BadGzipFile, zlib.error:
             raise exc from None
     return gzip.decompress(body) if compressed else body
 
