@@ -31,4 +31,13 @@ def result_table(result_path: str | Path) -> str:
 
 
 if __name__ == "__main__":
-    print(result_table("results/results.json"))
+    import argparse
+
+    parser = argparse.ArgumentParser(description="Print the results table in Markdown")
+    parser.add_argument(
+        "results_path",
+        nargs="?",
+        default="results-2026/results.json",
+        help="Results file (default: results-2026/results.json)",
+    )
+    print(result_table(parser.parse_args().results_path))

@@ -30,10 +30,12 @@ Turns the inputs into one column per game and one row per day: `data/num_ratings
 uv run python -m synthetic_control --mode ratings --random-seed 11 --placebo 332686
 ```
 
-Fits a synthetic control for every review in `synthetic_control/reviews.py` and writes:
+Fits a synthetic control for every review in `synthetic_control/reviews.py` and writes to `results-2026/`:
 
-* `results/results.json`: effect, fit and model weights per review;
-* `results/<bgg_id>_ratings.svg` and `results/<bgg_id>_synthetic_control.svg` per review.
+* `results.json`: effect, fit and model weights per review;
+* `<bgg_id>_ratings.svg` and `<bgg_id>_synthetic_control.svg` per review.
+
+`results/` holds the outputs of the 2024 article and is left as it is.
 
 Main options:
 
@@ -46,7 +48,8 @@ Main options:
 | `--placebo BGG_ID` | none | Run the placebo test for this review (repeat for several) |
 | `--placebo-games` | 128 | Number of control games in the placebo test |
 | `--placebo-max-error` | 0.01 | Ignore placebo games with a normalised fit error above this |
-| `--plot-dir`, `--results-path` | `results/` | Where to write plots and results |
+| `--output-dir` | `results-2026` | Where to write plots and results |
+| `--plot-dir`, `--results-path` | the output directory | Override where plots and results go |
 
 ### Placebo test
 
@@ -59,4 +62,4 @@ uv run python -m synthetic_control.table     # results table in Markdown
 uv run python -m synthetic_control.markdown  # model weights of John Company, needs bgg_GameItem.jl
 ```
 
-Both read `results/results.json`. The plots and results get into the article via [`asset-links.yaml`](../../asset-links.yaml) and [`sync_assets.py`](../../sync_assets.py) at the root of the repository.
+Both read `results-2026/results.json` by default; pass another results file (e.g. `results/results.json` for the 2024 article) as an argument to `table` or with `--results-file` to `markdown`. The plots and results get into the article via [`asset-links.yaml`](../../asset-links.yaml) and [`sync_assets.py`](../../sync_assets.py) at the root of the repository.

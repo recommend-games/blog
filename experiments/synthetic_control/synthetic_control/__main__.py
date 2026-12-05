@@ -15,6 +15,7 @@ from synthetic_control.plots import process_game
 from synthetic_control.reviews import REVIEWS
 
 LOGGER = logging.getLogger(__name__)
+DEFAULT_OUTPUT_DIR = "./results-2026"
 
 
 def _arg_parse():
@@ -74,15 +75,20 @@ def _arg_parse():
         help="Ignore placebo games whose normalised RMSE before the review is above this",
     )
     parser.add_argument(
+        "--output-dir",
+        type=str,
+        default=DEFAULT_OUTPUT_DIR,
+        help="Directory for plots and results (results/ holds the 2024 article's)",
+    )
+    parser.add_argument(
         "--plot-dir",
         type=str,
-        default="./results",
+        help="Directory to save the plots to (default: the output directory)",
     )
     parser.add_argument(
         "--results-path",
         type=str,
-        default="./results/results.json",
-        help="Path to save the results to",
+        help="Path to save the results to (default: results.json in the output directory)",
     )
     parser.add_argument(
         "--verbose",
@@ -122,11 +128,12 @@ def _main():
     LOGGER.info("Reading data from <%s>", data_path)
     data = pl.scan_csv(data_path)
 
-    plot_dir = Path(args.plot_dir).resolve()
+    output_dir = Path(args.output_dir)
+    plot_dir = Path(args.plot_dir or output_dir).resolve()
     plot_dir.mkdir(parents=True, exist_ok=True)
     LOGGER.info("Saving plots to <%s>", plot_dir)
 
-    results_path = Path(args.results_path).resolve()
+    results_path = Path(args.results_path or output_dir / "results.json").resolve()
     results_path.parent.mkdir(parents=True, exist_ok=True)
     LOGGER.info("Saving results to <%s>", results_path)
 

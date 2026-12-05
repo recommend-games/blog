@@ -48,10 +48,29 @@ def markdown_function(
 
 
 if __name__ == "__main__":
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Print a game's synthetic control model in Markdown"
+    )
+    parser.add_argument(
+        "--bgg-id", type=int, default=332686, help="Game (default: John Company)"
+    )
+    parser.add_argument(
+        "--results-file",
+        default="results-2026/results.json",
+        help="Results file (default: results-2026/results.json)",
+    )
+    parser.add_argument(
+        "--games-file",
+        default="../../../board-game-data/scraped/bgg_GameItem.jl",
+        help="Scraped BGG games, for the names",
+    )
+    args = parser.parse_args()
     print(
         markdown_function(
-            bgg_id=332686,
-            results_file="results/results.json",
-            games_file="../../../board-game-data/scraped/bgg_GameItem.jl",
+            bgg_id=args.bgg_id,
+            results_file=args.results_file,
+            games_file=args.games_file,
         )
     )
