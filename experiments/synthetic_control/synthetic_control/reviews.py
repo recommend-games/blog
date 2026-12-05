@@ -1,6 +1,9 @@
 import os
 from dataclasses import dataclass
 from datetime import date, datetime
+from pathlib import Path
+
+import polars as pl
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -8,12 +11,47 @@ class GameData:
     bgg_id: int
     name: str
     date_review: date | datetime
+    video_id: str | None = None
     days_before: int = 60
     days_after: int = 30
     max_control_games: int = 300
 
+    @property
+    def key(self) -> str:
+        """Unique name for the review's files: a game can have several reviews."""
+        return f"{self.bgg_id}_{self.video_id}" if self.video_id else str(self.bgg_id)
 
-REVIEWS = (
+
+def load_reviews(videos_file: os.PathLike) -> tuple[GameData, ...]:
+    """The reviews selected in the video table (include is true), oldest first.
+
+    The review date is the date of the YouTube upload (UTC), the name the video's
+    title. See videos/README.md for which videos count as reviews.
+    """
+
+    videos = (
+        pl.read_csv(
+            Path(videos_file),
+            columns=["video_id", "published_at", "title", "bgg_ids", "include"],
+            schema_overrides={"bgg_ids": pl.String, "include": pl.String},
+        )
+        .filter(pl.col("include") == "true")
+        .with_columns(pl.col("published_at").str.to_datetime(time_zone="UTC").dt.date())
+        .sort("published_at", "video_id")
+    )
+    return tuple(
+        GameData(
+            bgg_id=int(row["bgg_ids"]),
+            name=row["title"],
+            date_review=row["published_at"],
+            video_id=row["video_id"],
+        )
+        for row in videos.iter_rows(named=True)
+    )
+
+
+# The reviews of the 2024 article
+REVIEWS_2023 = (
     GameData(
         bgg_id=332686,
         name="John Company",

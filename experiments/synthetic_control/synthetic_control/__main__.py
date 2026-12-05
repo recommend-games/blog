@@ -3,19 +3,21 @@ import dataclasses
 import json
 import logging
 import sys
-import time
 from dataclasses import replace
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from pathlib import Path
 
 import numpy as np
+import polars as pl
 
 from synthetic_control.data import load_counts
 from synthetic_control.plots import process_game
-from synthetic_control.reviews import REVIEWS
+from synthetic_control.reviews import REVIEWS_2023, load_reviews
 
 LOGGER = logging.getLogger(__name__)
+PROJECT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT_DIR = "./results-2026"
+DEFAULT_RANDOM_SEED = 11
 
 
 def _arg_parse():
@@ -24,13 +26,25 @@ def _arg_parse():
         "--mode",
         type=str,
         choices=("collections", "ratings"),
-        default="collections",
-        help="Mode to run the experiment in",
+        default="ratings",
+        help="Mode to run the experiment in (default: ratings)",
+    )
+    parser.add_argument(
+        "--videos-file",
+        type=Path,
+        default=PROJECT_DIR / "videos" / "shutupandsitdown.csv",
+        help="Video table with the selected reviews (include is true)",
+    )
+    parser.add_argument(
+        "--reviews-2023",
+        action="store_true",
+        help="Only run the 22 reviews from the 2024 article instead of the video table",
     )
     parser.add_argument(
         "--random-seed",
         type=int,
-        help="Random seed for reproducibility",
+        default=DEFAULT_RANDOM_SEED,
+        help=f"Random seed for reproducibility (default: {DEFAULT_RANDOM_SEED})",
     )
     parser.add_argument(
         "--data-dir",
@@ -135,19 +149,42 @@ def _main():
     results_path.parent.mkdir(parents=True, exist_ok=True)
     LOGGER.info("Saving results to <%s>", results_path)
 
-    unknown_placebo_ids = set(args.placebo) - {game.bgg_id for game in REVIEWS}
+    if args.reviews_2023:
+        reviews = REVIEWS_2023
+        LOGGER.info("Using the %d reviews from the 2024 article", len(reviews))
+    else:
+        reviews = load_reviews(args.videos_file)
+        LOGGER.info("Using %d reviews from <%s>", len(reviews), args.videos_file)
+
+    unknown_placebo_ids = set(args.placebo) - {game.bgg_id for game in reviews}
     if unknown_placebo_ids:
         raise ValueError(f"Not a reviewed game: {sorted(unknown_placebo_ids)}")
 
-    results = []
-    main_seed = args.random_seed or time.time_ns()
+    first_day, last_day = (
+        data.select(
+            pl.col("day").min().alias("first_day"),
+            pl.col("day").max().alias("last_day"),
+        )
+        .collect()
+        .row(0)
+    )
+    LOGGER.info("Data covers %s to %s", first_day, last_day)
 
-    for random_seed, game in enumerate(REVIEWS, start=main_seed):
+    results = []
+
+    # Seeds by position in the list of all reviews, so they don't depend on the data
+    for random_seed, game in enumerate(reviews, start=args.random_seed):
         game = replace(
             game,
             days_before=args.days_before,
             days_after=args.days_after,
         )
+        if (
+            game.date_review - timedelta(days=game.days_before) < first_day
+            or game.date_review + timedelta(days=game.days_after) > last_day
+        ):
+            LOGGER.info("Window outside the data, skipping game %s", game)
+            continue
         LOGGER.info("Processing game %s", game)
 
         result = process_game(
@@ -161,6 +198,8 @@ def _main():
             # y_label="Num Collections" if args.mode == "collections" else "Num Ratings",
             rng=np.random.default_rng(random_seed),
         )
+        if result is None:
+            continue
         results.append(
             replace(
                 result,
@@ -177,7 +216,12 @@ def _main():
             )
         )
 
-    LOGGER.info("Saving results for %d games to <%s>", len(results), results_path)
+    LOGGER.info(
+        "Saving results for %d of %d reviews to <%s>",
+        len(results),
+        len(reviews),
+        results_path,
+    )
     results_dict = [dataclasses.asdict(result) for result in results]
     with results_path.open("w") as file:
         json.dump(

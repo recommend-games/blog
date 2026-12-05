@@ -174,11 +174,12 @@ def process_game(
     placebo_max_error: float = 0.01,
     y_label: str = "Num Ratings",
     rng: np.random.Generator | None = None,
-) -> GameResult:
+) -> GameResult | None:
     """Fit the synthetic control for one review.
 
     rating_data has one row per game and day with the count in the values column,
-    as returned by data.load_counts().
+    as returned by data.load_counts(). Returns None if the game has no count
+    before the review.
     """
 
     rng = np.random.default_rng() if rng is None else rng
@@ -188,12 +189,19 @@ def process_game(
         if isinstance(game.date_review, datetime)
         else game.date_review
     )
-    data = window_counts(
+    window = window_counts(
         rating_data,
         start=review_day - timedelta(days=game.days_before),
         end=review_day + timedelta(days=game.days_after),
         values=values,
-    ).filter(pl.col(str(game.bgg_id)).is_not_null())
+    )
+    if str(game.bgg_id) not in window.columns:
+        LOGGER.warning("No counts for %s, skipping", game)
+        return None
+    data = window.filter(pl.col(str(game.bgg_id)).is_not_null())
+    if data.filter(pl.col("timestamp") < game.date_review).is_empty():
+        LOGGER.warning("No counts before the review for %s, skipping", game)
+        return None
 
     data_train, data_test = train_test_split(
         data=data,
@@ -292,26 +300,26 @@ def process_game(
     else:
         plot_dir = Path(plot_dir).resolve()
 
-        plot_path_ratings = plot_dir / f"{game.bgg_id}_ratings.svg"
+        plot_path_ratings = plot_dir / f"{game.key}_ratings.svg"
         plot_ratings(data, game, y_label=y_label)
         plt.tight_layout()
         plt.savefig(plot_path_ratings)
         plt.close()
 
-        plot_path_synthetic_control = plot_dir / f"{game.bgg_id}_synthetic_control.svg"
+        plot_path_synthetic_control = plot_dir / f"{game.key}_synthetic_control.svg"
         plot_ratings(data, game, y_pred, y_label=y_label)
         plt.tight_layout()
         plt.savefig(plot_path_synthetic_control)
         plt.close()
 
         if placebo_games > 0:
-            plot_path_effect = plot_dir / f"{game.bgg_id}_susd_effect.svg"
+            plot_path_effect = plot_dir / f"{game.key}_susd_effect.svg"
             plot_effect(data, game, y_pred)
             plt.tight_layout()
             plt.savefig(plot_path_effect)
             plt.close()
 
-            plot_path_placebo = plot_dir / f"{game.bgg_id}_susd_effect_placebo.svg"
+            plot_path_placebo = plot_dir / f"{game.key}_susd_effect_placebo.svg"
             plot_placebo(data, game, y_pred, placebo_results)
             plt.tight_layout()
             plt.savefig(plot_path_placebo)

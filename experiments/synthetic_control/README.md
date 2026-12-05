@@ -31,13 +31,15 @@ Missing values are only filled in when the model reads the days around a review:
 ## 2. Run the synthetic control
 
 ```bash
-uv run python -m synthetic_control --mode ratings --random-seed 11 --placebo 332686
+uv run python -m synthetic_control --placebo 332686
 ```
 
-Fits a synthetic control for every review in `synthetic_control/reviews.py` and writes to `results-2026/`:
+Fits a synthetic control for every review selected in the video table (`include` is true, see [`videos/README.md`](videos/README.md)) and writes to `results-2026/`:
 
 * `results.json`: effect, fit and model weights per review;
-* `<bgg_id>_ratings.svg` and `<bgg_id>_synthetic_control.svg` per review.
+* `<bgg_id>_<video_id>_ratings.svg` and `<bgg_id>_<video_id>_synthetic_control.svg` per review (without `_<video_id>` for the 2024 article's reviews).
+
+The review date is the date of the YouTube upload (UTC). Reviews whose window isn't fully covered by the data are skipped, as are games without any count before the review. With `--reviews-2023`, it runs the 22 reviews from the 2024 article instead (hard-coded in `synthetic_control/reviews.py`), e.g. to compare with that article's numbers.
 
 `results/` holds the outputs of the 2024 article and is left as it is.
 
@@ -45,8 +47,10 @@ Main options:
 
 | Option | Default | Meaning |
 | :----- | :------ | :------ |
-| `--mode` | `collections` | `ratings` (BGG ratings) or `collections` (collection items, as in the 2024 article) |
-| `--random-seed` | time-based | Seed for sampling the control games; set it for reproducible results |
+| `--mode` | `ratings` | `ratings` (BGG ratings) or `collections` (collection items, as in the 2024 article) |
+| `--videos-file` | `videos/shutupandsitdown.csv` | Video table with the selected reviews |
+| `--reviews-2023` | off | Only run the 22 reviews from the 2024 article |
+| `--random-seed` | 11 | Seed for sampling the control games |
 | `--days-before`, `--days-after` | 90, 60 | Window around the review |
 | `--threshold-rmse-slsqp` | 0.03 | Above this normalised fit error, fall back from the convex combination (SLSQP) to ridge regression |
 | `--placebo BGG_ID` | none | Run the placebo test for this review (repeat for several) |
