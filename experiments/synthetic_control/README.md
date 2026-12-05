@@ -14,7 +14,7 @@ uv sync
 
 * **BGG ranking snapshots** from [bgg-ranking-historicals](https://github.com/beefsack/bgg-ranking-historicals): one CSV per snapshot, with the number of ratings ("Users rated") of every ranked game. Expected next to this repository, i.e. at `../../../bgg-ranking-historicals`.
 * **BGG collection items** (`bgg_RatingItem.jl`) from the Recommend.Games scraper, expected at `../../../board-game-data/scraped/bgg_RatingItem.jl`. Only used for the "collections" mode of the 2024 article.
-* **SU&SD videos**: see [`videos/README.md`](videos/README.md) for how the video tables are pulled from YouTube and the SU&SD website.
+* **SU&SD videos**: see [`videos/README.md`](videos/README.md) for how the video tables are pulled from YouTube and the SU&SD website, and which videos count as reviews.
 
 ## 1. Prepare the time series
 

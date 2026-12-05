@@ -4,7 +4,8 @@ Combines the raw YouTube data (see ``youtube.py``) and the raw WordPress data
 (see ``wordpress.py``) into two CSV files:
 
 * ``videos/<channel>.csv``: one row per YouTube upload with the API data, the
-  video's page on the website (if any) and empty columns to fill in by hand.
+  video's page on the website (if any), columns to fill in by hand, and whether
+  the video counts as a review in the analysis (see ``exclude_reason``).
   Hand-filled columns survive rebuilds, as do rows of videos that have since
   disappeared from the channel.
 * ``videos/<channel>_website.csv``: one row per post or video page on the website.
@@ -20,6 +21,7 @@ import re
 import sys
 from collections import defaultdict
 from collections.abc import Iterable
+from datetime import date
 from pathlib import Path
 from typing import Any
 
@@ -28,12 +30,15 @@ PROJECT_DIR = Path(__file__).resolve().parent.parent
 
 SEPARATOR = "; "
 MAX_TEXT_LENGTH = 500
-MANUAL_COLUMNS = ("bgg_ids", "presenters", "video_type", "include", "notes")
+MANUAL_COLUMNS = ("bgg_ids", "notes")
 VIDEO_COLUMNS = (
     "video_id",
     "published_at",
     "title",
-    *MANUAL_COLUMNS,
+    "bgg_ids",
+    "include",
+    "exclude_reason",
+    "notes",
     "duration_s",
     "is_short",
     "is_livestream",
@@ -46,6 +51,7 @@ VIDEO_COLUMNS = (
     "description",
     "chapters",
     "website_url",
+    "website_published_at",
     "website_author",
     "website_categories",
     "website_tags",
@@ -76,6 +82,19 @@ CHAPTER_RE = re.compile(
     re.MULTILINE,
 )
 MIN_SUMMARY_CHARS = 40
+
+# Which videos count as reviews in the analysis
+REVIEW_CATEGORIES = {"Reviews", "The Opener", "Card Games that Don't Suck"}
+NON_REVIEW_CATEGORIES = {"Let's Play", "Learn to Play", "Top 100", "News", "Misc"}
+NON_REVIEW_PLAYLISTS = {"Let's Play", "How to Play"}
+REVIEW_PLAYLIST = "Board Game Reviews"
+REVIEW_TITLE_RE = re.compile(r"\breview\b", re.IGNORECASE)
+# A video uploaded more than this many days after its website page is a re-upload
+MAX_REUPLOAD_DELAY_DAYS = 7
+# Re-uploads the date rule can't catch because they have no website page
+KNOWN_REUPLOADS = {
+    "EK5BoHSmi5A",  # Skull (2018), old-style title "<Game> - Shut Up & Sit Down Review"
+}
 
 
 def _read_jsonl(path: Path) -> list[dict[str, Any]]:
@@ -201,6 +220,7 @@ def video_rows(
                 "description": summary(snippet.get("description")),
                 "chapters": chapters(snippet.get("description")),
                 "website_url": page.get("url"),
+                "website_published_at": page.get("published_at"),
                 "website_author": page.get("author"),
                 "website_categories": page.get("categories") or [],
                 "website_tags": page.get("tags") or [],
@@ -209,6 +229,65 @@ def video_rows(
                 "fetched_at": channel_data["fetched_at"],
             }
         )
+    return rows
+
+
+def _as_list(value: Any) -> list[str]:
+    """Values of a list cell, fresh from the API (list) or read from the CSV (str)."""
+
+    if isinstance(value, (list, tuple)):
+        return [str(v) for v in value]
+    return [v.strip() for v in (value or "").split(SEPARATOR.strip()) if v.strip()]
+
+
+def _as_bool(value: Any) -> bool:
+    return value is True or value == "true"
+
+
+def _days_between(earlier: str, later: str) -> int:
+    return (date.fromisoformat(later[:10]) - date.fromisoformat(earlier[:10])).days
+
+
+def exclude_reason(row: dict[str, Any]) -> str | None:
+    """Why a video doesn't count as a review in the analysis, None if it does.
+
+    Rules, in order: no Shorts, livestreams or paid content; exactly one game;
+    no re-uploads (uploaded more than a week after the website page, or known);
+    then a review by the website's category, else by playlist or title.
+    """
+
+    if _as_bool(row.get("is_short")):
+        return "short"
+    if _as_bool(row.get("is_livestream")):
+        return "livestream"
+    if _as_bool(row.get("has_paid_promotion")):
+        return "paid"
+    if len(_as_list(row.get("bgg_ids"))) != 1:
+        return "not-one-game"
+    if row["video_id"] in KNOWN_REUPLOADS or (
+        row.get("website_published_at")
+        and _days_between(row["website_published_at"], row["published_at"])
+        > MAX_REUPLOAD_DELAY_DAYS
+    ):
+        return "re-upload"
+
+    categories = set(_as_list(row.get("website_categories")))
+    playlists = set(_as_list(row.get("playlists")))
+    if categories & NON_REVIEW_CATEGORIES or playlists & NON_REVIEW_PLAYLISTS:
+        return "not-a-review"
+    if categories & REVIEW_CATEGORIES:
+        return None
+    if not categories and (
+        REVIEW_PLAYLIST in playlists or REVIEW_TITLE_RE.search(row.get("title") or "")
+    ):
+        return None
+    return "not-a-review"
+
+
+def add_selection(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    for row in rows:
+        row["exclude_reason"] = exclude_reason(row)
+        row["include"] = row["exclude_reason"] is None
     return rows
 
 
@@ -355,7 +434,12 @@ def _main():
 
     output = args.output.resolve()
     rows = video_rows(channel_data, videos, playlists, website_items)
-    rows = keep_manual_columns(rows, output)
+    rows = add_selection(keep_manual_columns(rows, output))
+    LOGGER.info(
+        "%d of %d videos count as reviews",
+        sum(row["include"] for row in rows),
+        len(rows),
+    )
     write_csv(output, rows, VIDEO_COLUMNS, sort_by=("published_at", "video_id"))
 
     if website_items:
