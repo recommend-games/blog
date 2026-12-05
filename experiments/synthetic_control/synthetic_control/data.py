@@ -31,14 +31,14 @@ def load_counts(path: os.PathLike) -> pl.DataFrame:
 def rankings_files(
     rankings_dir: os.PathLike,
     *,
-    subdirs: Iterable[str] = ("partial",),
+    subdirs: Iterable[str] = ("partial", "dumps"),
     min_date: date | None = None,
 ) -> list[Path]:
     """Snapshot files in the rankings directory and its given subdirectories.
 
-    Subdirectories hold snapshots in the same format that don't belong at the top
-    level, e.g. partial/ for incomplete ones: their rows are valid, but some games
-    are missing.
+    Subdirectories hold snapshots that don't belong at the top level: partial/ for
+    incomplete ones (their rows are valid, but some games are missing), dumps/ for
+    BGG's official data dumps (in their own format, see scan_rankings_file()).
     """
 
     rankings_dir = Path(rankings_dir).resolve()
@@ -57,43 +57,66 @@ def rankings_files(
     return files
 
 
+def scan_rankings_file(file: Path) -> pl.LazyFrame:
+    """Number of ratings per game from one snapshot file, in either format.
+
+    Snapshots have the columns "ID" and "Users rated". BGG's data dumps have "id"
+    and "usersrated", and also list unranked games and expansions; expansions and
+    rows without any ratings are skipped.
+    """
+
+    rankings = pl.scan_csv(file)
+    if "ID" not in rankings.collect_schema().names():
+        rankings = rankings.filter(
+            pl.col("is_expansion") == 0,
+            pl.col("usersrated") > 0,
+        ).rename({"id": "ID", "usersrated": "Users rated"})
+    return rankings.select(
+        pl.col("ID").alias("bgg_id"),
+        pl.col("Users rated").alias("num_ratings"),
+        pl.lit(file.stem[:10]).alias("day"),
+    )
+
+
 def process_rankings_counts(
     files: Iterable[Path],
     *,
     max_games: int | None = None,
+    min_ratings: int = 1,
     progress_bar: bool = False,
 ) -> pl.DataFrame:
     """Number of ratings per game (columns) and day (rows) from the snapshot files.
 
-    Takes the highest count per game and day. Values missing between two days
-    (e.g. a game missing from a partial snapshot) are interpolated linearly by
-    date, and missing values at the end carried forward.
+    Only games that reach at least min_ratings ratings on some day are kept. Takes
+    the highest count per game and day. Values missing between two days (e.g. a
+    game missing from a partial snapshot) are interpolated linearly by date, and
+    missing values at the end carried forward.
     """
 
     files = list(files)
     LOGGER.info("Processing %d rankings files", len(files))
 
-    rankings_dfs: Iterable[pl.LazyFrame] = (
-        pl.scan_csv(file).select(
-            pl.col("ID").alias("bgg_id"),
-            pl.col("Users rated").alias("num_ratings"),
-            pl.lit(file.stem[:10]).alias("day"),
-        )
-        for file in files
-    )
+    rankings_dfs: Iterable[pl.LazyFrame] = (scan_rankings_file(file) for file in files)
 
     if progress_bar:
         rankings_dfs = tqdm(rankings_dfs, total=len(files))
 
-    pivoted = (
+    rankings = (
         pl.concat(rankings_dfs)
         .collect()
-        .pivot(
-            values="num_ratings",
-            index="day",
-            on="bgg_id",
-            aggregate_function="max",
-        )
+        .filter(pl.col("num_ratings").max().over("bgg_id") >= min_ratings)
+    )
+    LOGGER.info(
+        "Keeping %d games with at least %d ratings",
+        rankings["bgg_id"].n_unique(),
+        min_ratings,
+    )
+
+    pivoted = rankings.pivot(
+        values="num_ratings",
+        index="day",
+        on="bgg_id",
+        aggregate_function="max",
     )
     LOGGER.info("Pivoted rankings data has shape %dx%d", *pivoted.shape)
 
@@ -211,8 +234,8 @@ def _parse_args():
     parser.add_argument(
         "--subdirs",
         nargs="*",
-        default=["partial"],
-        help="Subdirectories of the rankings directory with more snapshots (default: partial)",
+        default=["partial", "dumps"],
+        help="Subdirectories of the rankings directory with more snapshots (default: partial dumps)",
     )
     parser.add_argument(
         "--ratings-file",
@@ -225,6 +248,12 @@ def _parse_args():
         type=Path,
         default=PROJECT_DIR / "data",
         help="Directory to save the results to",
+    )
+    parser.add_argument(
+        "--min-ratings",
+        type=int,
+        default=1,
+        help="Only keep games with at least this many ratings on some day (default: 1)",
     )
     parser.add_argument(
         "--max-games",
@@ -274,6 +303,7 @@ def _main():
         rankings_counts = process_rankings_counts(
             files,
             max_games=args.max_games,
+            min_ratings=args.min_ratings,
             progress_bar=args.progress_bar,
         )
         rankings_file = output_dir / "num_ratings.csv"
