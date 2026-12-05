@@ -53,7 +53,7 @@ def process_rankings_counts(
         .pivot(
             values="num_ratings",
             index="day",
-            columns="bgg_id",
+            on="bgg_id",
             aggregate_function="max",
         )
     )
@@ -111,7 +111,7 @@ def process_collection_counts(
         pl.scan_ndjson(ratings_file, schema=schema)
         .drop_nulls()
         .sort("bgg_id", "updated_at")
-        .group_by_dynamic("updated_at", every="1d", by="bgg_id", check_sorted=False)
+        .group_by_dynamic("updated_at", every="1d", group_by="bgg_id")
         .agg(pl.len().alias("num_collections"))
         .with_columns(
             pl.col("updated_at").dt.date().alias("day"),
@@ -124,7 +124,7 @@ def process_collection_counts(
     pivoted = collection_counts_by_day.pivot(
         values="num_collections",
         index="day",
-        columns="bgg_id",
+        on="bgg_id",
     ).sort("day")
     LOGGER.info("Pivoted collection data has shape %dx%d", *pivoted.shape)
 

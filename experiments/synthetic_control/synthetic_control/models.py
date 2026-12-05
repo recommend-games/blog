@@ -21,8 +21,8 @@ def train_test_split(
     ).partition_by("train_test", as_dict=True)
 
     return (
-        data_train_test["train"].sort("timestamp"),
-        data_train_test["test"].sort("timestamp"),
+        data_train_test[("train",)].sort("timestamp"),
+        data_train_test[("test",)].sort("timestamp"),
     )
 
 
