@@ -13,6 +13,8 @@ from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
 
 from synthetic_control.models import (
+    PlaceboResult,
+    placebo_test,
     sample_control_group,
     train_test_split,
     weights_and_predictions,
@@ -133,12 +135,41 @@ def plot_effect(
     return ax
 
 
+def plot_placebo(
+    data: pl.DataFrame,
+    game: GameData,
+    y_pred: np.ndarray,
+    placebo_results: list[PlaceboResult],
+    *,
+    y_label: str = "Additional Ratings",
+    ax: Axes | None = None,
+) -> Axes:
+    """Plot the placebo effects as faint lines behind the actual effect."""
+
+    if ax is None:
+        _, ax = plt.subplots()
+
+    for placebo_result in placebo_results:
+        sns.lineplot(
+            x=data["timestamp"],
+            y=placebo_result.effect,
+            color="pink",
+            lw=2,
+            alpha=0.4,
+            ax=ax,
+        )
+
+    return plot_effect(data, game, y_pred, y_label=y_label, ax=ax)
+
+
 def process_game(
     rating_data: pl.DataFrame | pl.LazyFrame,
     game: GameData,
     *,
     plot_dir: os.PathLike | None = None,
     threshold_rmse_slsqp: float = 0.03,
+    placebo_games: int = 0,
+    placebo_max_error: float = 0.01,
     y_label: str = "Num Ratings",
     rng: np.random.Generator | None = None,
 ) -> GameResult:
@@ -220,6 +251,37 @@ def process_game(
     new_ratings = ratings_test - ratings_train
     pct_new_ratings = susd_effect / new_ratings
 
+    placebo_results = []
+    placebo_larger_effect = None
+    if placebo_games > 0:
+        all_placebo_results = placebo_test(
+            game=game,
+            data_train=data_train,
+            data_test=data_test,
+            control_ids=control_ids,
+            num_games=placebo_games,
+            rng=rng,
+        )
+        placebo_results = [
+            placebo_result
+            for placebo_result in all_placebo_results
+            if placebo_result.train_error <= placebo_max_error
+        ]
+        placebo_larger_effect = sum(
+            placebo_result.effect[-1] >= susd_effect
+            for placebo_result in placebo_results
+        )
+        LOGGER.info(
+            "%d out of %d placebo games have a larger effect "
+            "(%d ignored for a normalised RMSE above %.3f)",
+            placebo_larger_effect,
+            len(placebo_results),
+            len(all_placebo_results) - len(placebo_results),
+            placebo_max_error,
+        )
+
+    plot_path_effect = None
+    plot_path_placebo = None
     if plot_dir is None:
         plot_path_ratings = None
         plot_path_synthetic_control = None
@@ -238,6 +300,19 @@ def process_game(
         plt.savefig(plot_path_synthetic_control)
         plt.close()
 
+        if placebo_games > 0:
+            plot_path_effect = plot_dir / f"{game.bgg_id}_susd_effect.svg"
+            plot_effect(data, game, y_pred)
+            plt.tight_layout()
+            plt.savefig(plot_path_effect)
+            plt.close()
+
+            plot_path_placebo = plot_dir / f"{game.bgg_id}_susd_effect_placebo.svg"
+            plot_placebo(data, game, y_pred, placebo_results)
+            plt.tight_layout()
+            plt.savefig(plot_path_placebo)
+            plt.close()
+
     return GameResult(
         game_data=game,
         num_ratings_before_review=ratings_train,
@@ -251,4 +326,8 @@ def process_game(
         model_str=model_str,
         plot_path_ratings=plot_path_ratings,
         plot_path_synthetic_control=plot_path_synthetic_control,
+        placebo_games=len(placebo_results) if placebo_games > 0 else None,
+        placebo_larger_effect=placebo_larger_effect,
+        plot_path_effect=plot_path_effect,
+        plot_path_placebo=plot_path_placebo,
     )

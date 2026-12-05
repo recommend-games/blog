@@ -54,6 +54,26 @@ def _arg_parse():
         help="Threshold of normalised RMSE to use SLSQP model, else use ridge regression",
     )
     parser.add_argument(
+        "--placebo",
+        type=int,
+        action="append",
+        default=[],
+        metavar="BGG_ID",
+        help="Run the placebo test for this reviewed game (repeat for several games)",
+    )
+    parser.add_argument(
+        "--placebo-games",
+        type=int,
+        default=128,
+        help="Number of control games to run the placebo test for",
+    )
+    parser.add_argument(
+        "--placebo-max-error",
+        type=float,
+        default=0.01,
+        help="Ignore placebo games whose normalised RMSE before the review is above this",
+    )
+    parser.add_argument(
         "--plot-dir",
         type=str,
         default="./results",
@@ -110,6 +130,10 @@ def _main():
     results_path.parent.mkdir(parents=True, exist_ok=True)
     LOGGER.info("Saving results to <%s>", results_path)
 
+    unknown_placebo_ids = set(args.placebo) - {game.bgg_id for game in REVIEWS}
+    if unknown_placebo_ids:
+        raise ValueError(f"Not a reviewed game: {sorted(unknown_placebo_ids)}")
+
     results = []
     main_seed = args.random_seed or time.time_ns()
 
@@ -126,24 +150,24 @@ def _main():
             game=game,
             plot_dir=plot_dir,
             threshold_rmse_slsqp=args.threshold_rmse_slsqp,
+            placebo_games=args.placebo_games if game.bgg_id in args.placebo else 0,
+            placebo_max_error=args.placebo_max_error,
             # y_label="Num Collections" if args.mode == "collections" else "Num Ratings",
             rng=np.random.default_rng(random_seed),
-        )
-        relative_plot_path_ratings = Path(result.plot_path_ratings).relative_to(
-            results_path.parent,
-            walk_up=True,
-        )
-        relative_plot_path_synthetic_control = Path(
-            result.plot_path_synthetic_control
-        ).relative_to(
-            results_path.parent,
-            walk_up=True,
         )
         results.append(
             replace(
                 result,
-                plot_path_ratings=relative_plot_path_ratings,
-                plot_path_synthetic_control=relative_plot_path_synthetic_control,
+                **{
+                    field: Path(path).relative_to(results_path.parent, walk_up=True)
+                    for field in (
+                        "plot_path_ratings",
+                        "plot_path_synthetic_control",
+                        "plot_path_effect",
+                        "plot_path_placebo",
+                    )
+                    if (path := getattr(result, field)) is not None
+                },
             )
         )
 

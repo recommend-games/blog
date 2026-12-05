@@ -1,3 +1,5 @@
+from dataclasses import dataclass, replace
+
 import numpy as np
 import polars as pl
 from scipy.optimize import fmin_slsqp
@@ -127,3 +129,63 @@ def sample_control_and_predict(
     )
 
     return y_pred_train, y_pred_test
+
+
+@dataclass(frozen=True, kw_only=True)
+class PlaceboResult:
+    bgg_id: str
+    effect: np.ndarray
+    train_error: float
+
+
+def placebo_test(
+    game: GameData,
+    data_train: pl.DataFrame,
+    data_test: pl.DataFrame,
+    control_ids: np.ndarray,
+    *,
+    num_games: int = 128,
+    rng: np.random.Generator | None = None,
+) -> list[PlaceboResult]:
+    """Placebo test: pretend games from the control group got the treatment.
+
+    Fits the same synthetic control (SLSQP) for a random sample of the treated
+    game's control group, as if each of them had been reviewed on the same day.
+    If the treated game's effect is large compared to these placebo effects, it
+    is unlikely to be down to chance. See Abadie, Diamond & Hainmueller (2010),
+    https://doi.org/10.1198/jasa.2009.ap08746, and the "Making Inference"
+    section of https://matheusfacure.github.io/python-causality-handbook/15-Synthetic-Control.html
+    (which calls it "Fisher's Exact Test").
+    """
+
+    rng = np.random.default_rng() if rng is None else rng
+
+    placebo_ids = rng.choice(
+        control_ids,
+        min(num_games, len(control_ids)),
+        replace=False,
+    )
+
+    results = []
+    for bgg_id in placebo_ids:
+        placebo_game = replace(game, bgg_id=int(bgg_id), name=str(bgg_id))
+        y_pred_train, y_pred_test = sample_control_and_predict(
+            "slsqp",
+            placebo_game,
+            data_train,
+            data_test,
+            rng=rng,
+        )
+        y_train = data_train[str(bgg_id)].to_numpy()
+        y_test = data_test[str(bgg_id)].to_numpy()
+        effect_train = y_train - y_pred_train
+        effect_test = y_test - y_pred_test
+        results.append(
+            PlaceboResult(
+                bgg_id=str(bgg_id),
+                effect=np.concatenate((effect_train, effect_test)),
+                train_error=float(np.sqrt((effect_train**2).mean()) / y_train.mean()),
+            )
+        )
+
+    return results

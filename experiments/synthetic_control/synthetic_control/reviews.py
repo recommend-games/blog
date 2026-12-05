@@ -141,3 +141,8 @@ class GameResult:
     model_str: str
     plot_path_ratings: os.PathLike | None
     plot_path_synthetic_control: os.PathLike | None
+    # Placebo test, only for the games it was run for
+    placebo_games: int | None = None
+    placebo_larger_effect: int | None = None
+    plot_path_effect: os.PathLike | None = None
+    plot_path_placebo: os.PathLike | None = None
