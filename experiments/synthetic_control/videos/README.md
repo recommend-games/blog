@@ -17,6 +17,8 @@ python -m synthetic_control.wordpress  # fetches each new video page once, 1 req
 python -m synthetic_control.videos     # rebuilds both tables, keeps the hand-filled columns
 ```
 
+`videos.py` also reads the latest of BGG's data dumps to tell which games are expansions, from `bgg-ranking-historicals/dumps/` next to this repository; pass `--dumps-dir` for another location (e.g. when working in a git worktree).
+
 The raw responses go to `data/`, which isn't tracked. The website blocks its REST API (`/wp-json/` returns 403), so `wordpress.py` reads the public RSS feeds instead.
 
 ## Columns to fill in by hand
@@ -38,6 +40,7 @@ Rows of videos that disappear from the channel are kept, so nothing filled in ge
 | `livestream` | Livestreams |
 | `paid` | Videos with the "includes paid promotion" declaration |
 | `not-one-game` | `bgg_ids` doesn't name exactly one game |
+| `expansion` | The game is an expansion on BGG (expansions aren't in the ranking data) |
 | `re-upload` | Uploaded more than 7 days after the video's page on the website, or a known re-upload without a website page (Skull) |
 | `not-a-review` | The website category is "Let's Play", "Learn to Play", "Top 100", "News" or "Misc", or the video is in the "Let's Play" or "How to Play" playlist; otherwise, a video counts as a review if its website category is "Reviews", "The Opener" or "Card Games that Don't Suck", or, without any website category, if it's in the "Board Game Reviews" playlist or has "review" in its title |
 

@@ -248,12 +248,25 @@ def _days_between(earlier: str, later: str) -> int:
     return (date.fromisoformat(later[:10]) - date.fromisoformat(earlier[:10])).days
 
 
-def exclude_reason(row: dict[str, Any]) -> str | None:
+def expansion_ids(dumps_dir: Path) -> set[int]:
+    """BGG IDs of all expansions, from the latest BGG data dump in dumps_dir."""
+
+    dump_file = max(dumps_dir.glob("*.csv"))
+    with dump_file.open(newline="") as file:
+        ids = {
+            int(row["id"]) for row in csv.DictReader(file) if row["is_expansion"] == "1"
+        }
+    LOGGER.info("Loaded %d expansion IDs from <%s>", len(ids), dump_file)
+    return ids
+
+
+def exclude_reason(row: dict[str, Any], expansions: set[int]) -> str | None:
     """Why a video doesn't count as a review in the analysis, None if it does.
 
-    Rules, in order: no Shorts, livestreams or paid content; exactly one game;
-    no re-uploads (uploaded more than a week after the website page, or known);
-    then a review by the website's category, else by playlist or title.
+    Rules, in order: no Shorts, livestreams or paid content; exactly one game,
+    which isn't an expansion; no re-uploads (uploaded more than a week after the
+    website page, or known); then a review by the website's category, else by
+    playlist or title.
     """
 
     if _as_bool(row.get("is_short")):
@@ -262,8 +275,11 @@ def exclude_reason(row: dict[str, Any]) -> str | None:
         return "livestream"
     if _as_bool(row.get("has_paid_promotion")):
         return "paid"
-    if len(_as_list(row.get("bgg_ids"))) != 1:
+    bgg_ids = _as_list(row.get("bgg_ids"))
+    if len(bgg_ids) != 1:
         return "not-one-game"
+    if int(bgg_ids[0]) in expansions:
+        return "expansion"
     if row["video_id"] in KNOWN_REUPLOADS or (
         row.get("website_published_at")
         and _days_between(row["website_published_at"], row["published_at"])
@@ -284,9 +300,12 @@ def exclude_reason(row: dict[str, Any]) -> str | None:
     return "not-a-review"
 
 
-def add_selection(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+def add_selection(
+    rows: list[dict[str, Any]],
+    expansions: set[int],
+) -> list[dict[str, Any]]:
     for row in rows:
-        row["exclude_reason"] = exclude_reason(row)
+        row["exclude_reason"] = exclude_reason(row, expansions)
         row["include"] = row["exclude_reason"] is None
     return rows
 
@@ -401,6 +420,12 @@ def _parse_args():
         help="Website table to create or overwrite",
     )
     parser.add_argument(
+        "--dumps-dir",
+        type=Path,
+        default=PROJECT_DIR.parent.parent.parent / "bgg-ranking-historicals" / "dumps",
+        help="Directory with BGG's data dumps; the latest one tells which games are expansions",
+    )
+    parser.add_argument(
         "--verbose",
         action="count",
         default=0,
@@ -432,9 +457,11 @@ def _main():
         LOGGER.warning("No website data at <%s>", wordpress_file)
         website_items = []
 
+    expansions = expansion_ids(args.dumps_dir.resolve())
+
     output = args.output.resolve()
     rows = video_rows(channel_data, videos, playlists, website_items)
-    rows = add_selection(keep_manual_columns(rows, output))
+    rows = add_selection(keep_manual_columns(rows, output), expansions)
     LOGGER.info(
         "%d of %d videos count as reviews",
         sum(row["include"] for row in rows),
