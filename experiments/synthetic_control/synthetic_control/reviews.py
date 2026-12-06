@@ -173,7 +173,7 @@ class GameResult:
     new_ratings_predicted: int
     susd_effect: int
     susd_effect_rel: float
-    # RMSE before the review relative to the game's increase over that time
+    # RMSE of the daily rates before the review relative to the game's mean rate
     fit_error: float
     poor_fit: bool
     # Days with a count before the review (at most the window's days before it)

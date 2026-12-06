@@ -82,33 +82,53 @@ def train_weights_slsqp(X_train: np.ndarray, y_train: np.ndarray) -> np.ndarray:
     )
 
 
+SMOOTHING_DAYS = 7
+
+
+def daily_rates(counts: np.ndarray, *, days: int = SMOOTHING_DAYS) -> np.ndarray:
+    """New counts per day, averaged over the last days (fewer at the start).
+
+    counts has one row per day. The result has one row less: the rate on each
+    day but the first.
+    """
+
+    end = np.arange(1, len(counts))
+    start = np.maximum(end - days, 0)
+    num_days = (end - start).reshape(-1, *([1] * (counts.ndim - 1)))
+    return (counts[end] - counts[start]) / num_days
+
+
 def weights_and_predictions(
     X_train: np.ndarray,
     y_train: np.ndarray,
     X_test: np.ndarray,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Fit the synthetic control to the increase since the first training day.
+    """Fit the synthetic control to the game's new ratings per day before the review.
 
-    The weights are a convex combination (SLSQP) of the control games' increases.
-    The predictions are counts again: the game's first count plus the synthetic
-    increase.
+    The weights are a convex combination (SLSQP) of the control games' daily
+    rates (see daily_rates), so the synthetic game has to match the game's trend
+    up to the review, not just its total increase. The predictions are counts
+    again, anchored at the game's last count before the review: the synthetic
+    count on each day is that count plus the weighted change of the control
+    games' counts since then.
     """
 
-    X_start = X_train[0]
-    y_start = y_train[0]
-    weights = train_weights_slsqp(X_train - X_start, y_train - y_start)
+    weights = train_weights_slsqp(daily_rates(X_train), daily_rates(y_train))
+    X_last = X_train[-1]
+    y_last = y_train[-1]
     return (
         weights,
-        y_start + (X_train - X_start).dot(weights),
-        y_start + (X_test - X_start).dot(weights),
+        y_last + (X_train - X_last).dot(weights),
+        y_last + (X_test - X_last).dot(weights),
     )
 
 
 def fit_error(y_train: np.ndarray, y_pred_train: np.ndarray) -> float:
-    """RMSE before the review, relative to the game's increase over that time."""
+    """RMSE of the daily rates before the review, relative to the game's mean rate."""
 
-    rmse = np.sqrt(np.mean((y_train - y_pred_train) ** 2))
-    return float(rmse / (y_train[-1] - y_train[0]))
+    rates = daily_rates(y_train)
+    rmse = np.sqrt(np.mean((rates - daily_rates(y_pred_train)) ** 2))
+    return float(rmse / rates.mean())
 
 
 def sample_control_and_predict(

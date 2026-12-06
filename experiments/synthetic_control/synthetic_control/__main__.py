@@ -65,9 +65,9 @@ def _arg_parse():
     parser.add_argument(
         "--max-fit-error",
         type=float,
-        default=0.05,
-        help="Flag a poor fit if the RMSE before the review is more than this share "
-        "of the game's increase over that time",
+        default=0.25,
+        help="Flag a poor fit above this fit error (RMSE of the daily rates before the "
+        "review, relative to the game's mean daily rate)",
     )
     parser.add_argument(
         "--min-history-days",
@@ -92,7 +92,7 @@ def _arg_parse():
     parser.add_argument(
         "--placebo-max-error",
         type=float,
-        default=0.05,
+        default=0.25,
         help="Ignore placebo games whose fit error is above this",
     )
     parser.add_argument(

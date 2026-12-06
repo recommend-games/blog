@@ -172,10 +172,10 @@ def process_game(
     values: str = "num_ratings",
     plot_dir: os.PathLike | None = None,
     exclude_ids: Collection[int] = (),
-    max_fit_error: float = 0.05,
+    max_fit_error: float = 0.25,
     min_history_days: int = 30,
     placebo_games: int = 0,
-    placebo_max_error: float = 0.05,
+    placebo_max_error: float = 0.25,
     y_label: str = "Num Ratings",
     rng: np.random.Generator | None = None,
 ) -> GameResult | None:
