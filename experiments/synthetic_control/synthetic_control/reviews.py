@@ -173,8 +173,12 @@ class GameResult:
     new_ratings_predicted: int
     susd_effect: int
     susd_effect_rel: float
-    nrmse_slsqp: float
-    method: str
+    # RMSE before the review relative to the game's increase over that time
+    fit_error: float
+    poor_fit: bool
+    # Days with a count before the review (at most the window's days before it)
+    history_days: int
+    short_history: bool
     model: dict[int, float]
     model_str: str
     plot_path_ratings: os.PathLike | None

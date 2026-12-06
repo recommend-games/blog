@@ -12,7 +12,6 @@ dependencies = [
     "matplotlib",
     "numpy",
     "polars[pandas]",
-    "scikit-learn",
     "scipy",
     "seaborn",
     "tqdm",
@@ -43,6 +42,5 @@ python_version = "3.15"
 [[tool.mypy.overrides]]
 module = [
     "scipy.*",
-    "sklearn.*",
 ]
 ignore_missing_imports = true

@@ -39,7 +39,15 @@ Fits a synthetic control for every review selected in the video table (`include`
 * `results.json`: effect, fit and model weights per review;
 * `<bgg_id>_<video_id>_ratings.svg` and `<bgg_id>_<video_id>_synthetic_control.svg` per review (without `_<video_id>` for the 2024 article's reviews).
 
-The review date is the date of the YouTube upload (UTC). Reviews whose window isn't fully covered by the data are skipped, as are games without any count before the review. With `--reviews-2023`, it runs the 22 reviews from the 2024 article instead (hard-coded in `synthetic_control/reviews.py`), e.g. to compare with that article's numbers.
+The review date is the date of the YouTube upload (UTC). Reviews whose window isn't fully covered by the data are skipped, as are games without any count before the review.
+
+The model fits the game's increase in ratings since the start of the window (or since its first count, if that's later), not the count itself, so a game with many ratings doesn't need control games of the same size:
+
+* **Control games:** up to 300 games, drawn at random from those with a count on every day before the review whose increase over that time is more than zero, but less than twice the game's. The closer a game's increase to the reviewed game's, the more likely it's drawn. Games reviewed by SU&SD (anywhere in the video table) are never control games.
+* **Fit:** the synthetic increase is a convex combination of the control games' increases (non-negative weights that sum to one, fitted with SLSQP). The prediction after the review is the game's count at the start plus the synthetic increase.
+* **Flags:** `results.json` stores the fit error (the RMSE before the review divided by the game's increase over that time) and flags a poor fit (`poor_fit`, above `--max-fit-error`) and a short history (`short_history`, counts on fewer than `--min-history-days` days before the review). Flagged results are kept, the log warns about them.
+
+Games that didn't grow before the review, or have no control games, are skipped. With `--reviews-2023`, it runs the 22 reviews from the 2024 article instead (hard-coded in `synthetic_control/reviews.py`), e.g. to compare with that article's numbers.
 
 `results/` holds the outputs of the 2024 article and is left as it is.
 
@@ -52,10 +60,11 @@ Main options:
 | `--reviews-2023` | off | Only run the 22 reviews from the 2024 article |
 | `--random-seed` | 11 | Seed for sampling the control games |
 | `--days-before`, `--days-after` | 90, 60 | Window around the review |
-| `--threshold-rmse-slsqp` | 0.03 | Above this normalised fit error, fall back from the convex combination (SLSQP) to ridge regression |
+| `--max-fit-error` | 0.05 | Flag a poor fit above this fit error |
+| `--min-history-days` | 30 | Flag a short history if the game has counts on fewer days before the review |
 | `--placebo BGG_ID` | none | Run the placebo test for this review (repeat for several) |
 | `--placebo-games` | 128 | Number of control games in the placebo test |
-| `--placebo-max-error` | 0.01 | Ignore placebo games with a normalised fit error above this |
+| `--placebo-max-error` | 0.05 | Ignore placebo games with a fit error above this |
 | `--output-dir` | `results-2026` | Where to write plots and results |
 | `--plot-dir`, `--results-path` | the output directory | Override where plots and results go |
 

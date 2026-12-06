@@ -2,6 +2,7 @@ import logging
 import math
 import os
 import warnings
+from collections.abc import Collection
 from datetime import datetime, timedelta
 from pathlib import Path
 
@@ -15,6 +16,7 @@ from matplotlib.axes import Axes
 from synthetic_control.data import window_counts
 from synthetic_control.models import (
     PlaceboResult,
+    fit_error,
     placebo_test,
     sample_control_group,
     train_test_split,
@@ -169,17 +171,25 @@ def process_game(
     *,
     values: str = "num_ratings",
     plot_dir: os.PathLike | None = None,
-    threshold_rmse_slsqp: float = 0.03,
+    exclude_ids: Collection[int] = (),
+    max_fit_error: float = 0.05,
+    min_history_days: int = 30,
     placebo_games: int = 0,
-    placebo_max_error: float = 0.01,
+    placebo_max_error: float = 0.05,
     y_label: str = "Num Ratings",
     rng: np.random.Generator | None = None,
 ) -> GameResult | None:
     """Fit the synthetic control for one review.
 
     rating_data has one row per game and day with the count in the values column,
-    as returned by data.load_counts(). Returns None if the game has no count
-    before the review.
+    as returned by data.load_counts(). Control games come from the other games,
+    except those in exclude_ids (e.g. other reviewed games). Returns None if the
+    game has no count before the review, didn't grow before the review or there
+    are no control games.
+
+    The result flags a poor fit (fit error above max_fit_error, see
+    models.fit_error) and a short history (fewer than min_history_days days with
+    a count before the review).
     """
 
     rng = np.random.default_rng() if rng is None else rng
@@ -211,8 +221,15 @@ def process_game(
     control_ids = sample_control_group(
         data=data_train,
         game=game,
+        exclude_ids=exclude_ids,
         rng=rng,
     )
+    if len(control_ids) == 0:
+        LOGGER.warning(
+            "No growth before the review or no control games for %s, skipping",
+            game,
+        )
+        return None
 
     X_train = data_train.select(*control_ids).to_numpy()
     y_train = data_train.select(str(game.bgg_id)).to_numpy().reshape(-1)
@@ -220,29 +237,27 @@ def process_game(
     y_test = data_test.select(str(game.bgg_id)).to_numpy().reshape(-1)
 
     weights, y_pred_train, y_pred_test = weights_and_predictions(
-        model="slsqp",
         X_train=X_train,
         y_train=y_train,
         X_test=X_test,
     )
 
-    effect_train = y_train - y_pred_train
-    train_error = np.sqrt((effect_train**2).mean()) / y_train.mean()
-
-    if train_error > threshold_rmse_slsqp:
-        LOGGER.info(
-            "RMSE for train data is %.3f, using ridge regression instead",
-            train_error,
+    train_error = fit_error(y_train, y_pred_train)
+    poor_fit = train_error > max_fit_error
+    if poor_fit:
+        LOGGER.warning(
+            "Poor fit: fit error %.3f above %.3f", train_error, max_fit_error
         )
-        weights, y_pred_train, y_pred_test = weights_and_predictions(
-            model="ridge",
-            X_train=X_train,
-            y_train=y_train,
-            X_test=X_test,
+    # Days with a count before the review, at most the days before the review
+    # in the window
+    history_days = len(data_train)
+    short_history = history_days < min_history_days
+    if short_history:
+        LOGGER.warning(
+            "Short history: counts on %d days before the review, fewer than %d",
+            history_days,
+            min_history_days,
         )
-        method = "ridge"
-    else:
-        method = "slsqp"
 
     y_pred = np.concatenate((y_pred_train, y_pred_test))
 
@@ -272,6 +287,7 @@ def process_game(
             data_test=data_test,
             control_ids=control_ids,
             num_games=placebo_games,
+            exclude_ids=exclude_ids,
             rng=rng,
         )
         placebo_results = [
@@ -285,7 +301,7 @@ def process_game(
         )
         LOGGER.info(
             "%d out of %d placebo games have a larger effect "
-            "(%d ignored for a normalised RMSE above %.3f)",
+            "(%d ignored for a fit error above %.3f)",
             placebo_larger_effect,
             len(placebo_results),
             len(all_placebo_results) - len(placebo_results),
@@ -332,8 +348,10 @@ def process_game(
         new_ratings_predicted=int(y_pred[-1] - ratings_train),
         susd_effect=int(susd_effect),
         susd_effect_rel=pct_new_ratings,
-        nrmse_slsqp=train_error,
-        method=method,
+        fit_error=train_error,
+        poor_fit=poor_fit,
+        history_days=history_days,
+        short_history=short_history,
         model=model,
         model_str=model_str,
         plot_path_ratings=plot_path_ratings,

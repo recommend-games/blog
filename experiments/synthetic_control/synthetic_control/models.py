@@ -1,10 +1,9 @@
+from collections.abc import Collection
 from dataclasses import dataclass, replace
 
 import numpy as np
 import polars as pl
 from scipy.optimize import fmin_slsqp
-from sklearn.base import BaseEstimator
-from sklearn.linear_model import LinearRegression, Ridge
 
 from synthetic_control.reviews import GameData
 
@@ -30,34 +29,42 @@ def sample_control_group(
     data: pl.DataFrame,
     game: GameData,
     *,
+    exclude_ids: Collection[int] = (),
     rng: np.random.Generator | None = None,
 ) -> np.ndarray:
+    """Sample control games that grew about as much as the game before the review.
+
+    Candidates have a count on every day of the training data, aren't in
+    exclude_ids, and gained more than zero, but less than twice as many ratings
+    as the game over the training data. The closer a candidate's increase is to
+    the game's, the more likely it's drawn. Returns an empty array if the game
+    didn't grow or there are no candidates.
+    """
+
     rng = np.random.default_rng() if rng is None else rng
 
-    num_ratings_last = data[str(game.bgg_id)][-1]
-    candidates = [
-        s
-        for s in data.select(pl.exclude("train_test", "timestamp", str(game.bgg_id)))
-        if s.null_count() == 0 and 0 < s[-1] < 2 * num_ratings_last
-    ]
-    weights = np.array([1 - abs(1 - s[-1] / num_ratings_last) for s in candidates])
+    excluded = {"train_test", "timestamp", str(game.bgg_id), *map(str, exclude_ids)}
+    counts = data.select(column for column in data.columns if column not in excluded)
+
+    target = data[str(game.bgg_id)][-1] - data[str(game.bgg_id)][0]
+    if not target > 0:
+        return np.array([], dtype=str)
+
+    complete = counts.null_count().to_numpy()[0] == 0
+    # Nulls turn into NaN, but those columns aren't complete anyway
+    increase = counts[-1].to_numpy()[0] - counts[0].to_numpy()[0]
+    is_candidate = complete & (increase > 0) & (increase < 2 * target)
+    if not is_candidate.any():
+        return np.array([], dtype=str)
+
+    candidates = np.array(counts.columns)[is_candidate]
+    weights = 1 - np.abs(1 - increase[is_candidate] / target)
     return rng.choice(
-        a=[s.name for s in candidates],
+        a=candidates,
         size=min(game.max_control_games, len(candidates)),
         replace=False,
         p=weights / weights.sum(),
-    )  # type: ignore
-
-
-def train_weights_lr(
-    X_train: np.ndarray,
-    y_train: np.ndarray,
-    model: BaseEstimator | None = None,
-) -> np.ndarray:
-    if model is None:
-        model = LinearRegression(fit_intercept=False)
-
-    return model.fit(X_train, y_train).coef_
+    )
 
 
 def train_weights_slsqp(X_train: np.ndarray, y_train: np.ndarray) -> np.ndarray:
@@ -76,57 +83,60 @@ def train_weights_slsqp(X_train: np.ndarray, y_train: np.ndarray) -> np.ndarray:
 
 
 def weights_and_predictions(
-    model: str,
     X_train: np.ndarray,
     y_train: np.ndarray,
     X_test: np.ndarray,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    if model == "linear":
-        weights = train_weights_lr(
-            X_train,
-            y_train,
-            model=LinearRegression(fit_intercept=False),
-        )
-    elif model == "ridge":
-        weights = train_weights_lr(
-            X_train,
-            y_train,
-            model=Ridge(fit_intercept=False, alpha=100.0),
-        )
-    elif model == "slsqp":
-        weights = train_weights_slsqp(X_train, y_train)
-    else:
-        raise ValueError(f"Unknown model: {model}")
+    """Fit the synthetic control to the increase since the first training day.
 
-    return weights, X_train.dot(weights), X_test.dot(weights)
+    The weights are a convex combination (SLSQP) of the control games' increases.
+    The predictions are counts again: the game's first count plus the synthetic
+    increase.
+    """
+
+    X_start = X_train[0]
+    y_start = y_train[0]
+    weights = train_weights_slsqp(X_train - X_start, y_train - y_start)
+    return (
+        weights,
+        y_start + (X_train - X_start).dot(weights),
+        y_start + (X_test - X_start).dot(weights),
+    )
+
+
+def fit_error(y_train: np.ndarray, y_pred_train: np.ndarray) -> float:
+    """RMSE before the review, relative to the game's increase over that time."""
+
+    rmse = np.sqrt(np.mean((y_train - y_pred_train) ** 2))
+    return float(rmse / (y_train[-1] - y_train[0]))
 
 
 def sample_control_and_predict(
-    model: str,
     game: GameData,
     data_train: pl.DataFrame,
     data_test: pl.DataFrame,
     *,
+    exclude_ids: Collection[int] = (),
     rng: np.random.Generator | None = None,
-) -> tuple[np.ndarray, np.ndarray]:
+) -> tuple[np.ndarray, np.ndarray] | None:
+    """Predictions before and after the review, None without control games."""
+
     rng = np.random.default_rng() if rng is None else rng
 
     control_ids = sample_control_group(
         data=data_train,
         game=game,
+        exclude_ids=exclude_ids,
         rng=rng,
     )
+    if len(control_ids) == 0:
+        return None
 
     X_train = data_train.select(*control_ids).to_numpy()
     y_train = data_train[str(game.bgg_id)].to_numpy()
     X_test = data_test.select(*control_ids).to_numpy()
 
-    _, y_pred_train, y_pred_test = weights_and_predictions(
-        model,
-        X_train,
-        y_train,
-        X_test,
-    )
+    _, y_pred_train, y_pred_test = weights_and_predictions(X_train, y_train, X_test)
 
     return y_pred_train, y_pred_test
 
@@ -145,14 +155,15 @@ def placebo_test(
     control_ids: np.ndarray,
     *,
     num_games: int = 128,
+    exclude_ids: Collection[int] = (),
     rng: np.random.Generator | None = None,
 ) -> list[PlaceboResult]:
     """Placebo test: pretend games from the control group got the treatment.
 
-    Fits the same synthetic control (SLSQP) for a random sample of the treated
-    game's control group, as if each of them had been reviewed on the same day.
-    If the treated game's effect is large compared to these placebo effects, it
-    is unlikely to be down to chance. See Abadie, Diamond & Hainmueller (2010),
+    Fits the same synthetic control for a random sample of the treated game's
+    control group, as if each of them had been reviewed on the same day. If the
+    treated game's effect is large compared to these placebo effects, it is
+    unlikely to be down to chance. See Abadie, Diamond & Hainmueller (2010),
     https://doi.org/10.1198/jasa.2009.ap08746, and the "Making Inference"
     section of https://matheusfacure.github.io/python-causality-handbook/15-Synthetic-Control.html
     (which calls it "Fisher's Exact Test").
@@ -169,22 +180,23 @@ def placebo_test(
     results = []
     for bgg_id in placebo_ids:
         placebo_game = replace(game, bgg_id=int(bgg_id), name=str(bgg_id))
-        y_pred_train, y_pred_test = sample_control_and_predict(
-            "slsqp",
+        predictions = sample_control_and_predict(
             placebo_game,
             data_train,
             data_test,
+            exclude_ids=exclude_ids,
             rng=rng,
         )
+        if predictions is None:
+            continue
+        y_pred_train, y_pred_test = predictions
         y_train = data_train[str(bgg_id)].to_numpy()
         y_test = data_test[str(bgg_id)].to_numpy()
-        effect_train = y_train - y_pred_train
-        effect_test = y_test - y_pred_test
         results.append(
             PlaceboResult(
                 bgg_id=str(bgg_id),
-                effect=np.concatenate((effect_train, effect_test)),
-                train_error=float(np.sqrt((effect_train**2).mean()) / y_train.mean()),
+                effect=np.concatenate((y_train - y_pred_train, y_test - y_pred_test)),
+                train_error=fit_error(y_train, y_pred_train),
             )
         )
 

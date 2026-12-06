@@ -63,10 +63,17 @@ def _arg_parse():
         default=60,
     )
     parser.add_argument(
-        "--threshold-rmse-slsqp",
+        "--max-fit-error",
         type=float,
-        default=0.03,
-        help="Threshold of normalised RMSE to use SLSQP model, else use ridge regression",
+        default=0.05,
+        help="Flag a poor fit if the RMSE before the review is more than this share "
+        "of the game's increase over that time",
+    )
+    parser.add_argument(
+        "--min-history-days",
+        type=int,
+        default=30,
+        help="Flag a short history if the game has counts on fewer days before the review",
     )
     parser.add_argument(
         "--placebo",
@@ -85,8 +92,8 @@ def _arg_parse():
     parser.add_argument(
         "--placebo-max-error",
         type=float,
-        default=0.01,
-        help="Ignore placebo games whose normalised RMSE before the review is above this",
+        default=0.05,
+        help="Ignore placebo games whose fit error is above this",
     )
     parser.add_argument(
         "--output-dir",
@@ -160,6 +167,12 @@ def _main():
     if unknown_placebo_ids:
         raise ValueError(f"Not a reviewed game: {sorted(unknown_placebo_ids)}")
 
+    # Reviewed games got the treatment themselves, so they aren't control games
+    reviewed_ids = {game.bgg_id for game in reviews} | {
+        game.bgg_id for game in load_reviews(args.videos_file)
+    }
+    LOGGER.info("Excluding %d reviewed games from the controls", len(reviewed_ids))
+
     first_day, last_day = (
         data.select(
             pl.col("day").min().alias("first_day"),
@@ -192,7 +205,9 @@ def _main():
             game=game,
             values=values,
             plot_dir=plot_dir,
-            threshold_rmse_slsqp=args.threshold_rmse_slsqp,
+            exclude_ids=reviewed_ids,
+            max_fit_error=args.max_fit_error,
+            min_history_days=args.min_history_days,
             placebo_games=args.placebo_games if game.bgg_id in args.placebo else 0,
             placebo_max_error=args.placebo_max_error,
             # y_label="Num Collections" if args.mode == "collections" else "Num Ratings",
