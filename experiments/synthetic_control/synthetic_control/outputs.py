@@ -10,7 +10,7 @@ import logging
 import os
 import sys
 from dataclasses import dataclass
-from datetime import date, timedelta
+from datetime import date
 from pathlib import Path
 
 import numpy as np
@@ -324,7 +324,8 @@ def plot_trend(
         label="12-month median",
     )
 
-    # The first era starts before the data: label it at the first review
+    # Era labels above the plot area, at the start of each era. The first era
+    # starts before the data: label it at the first review.
     first_review = summary["review_date"].min()
     assert isinstance(first_review, date)
     starts = [first_review, *(era.end for era in ERAS[:-1])]
@@ -333,26 +334,32 @@ def plot_trend(
         if era is not ERAS[0]:
             ax.axvline(mdates.date2num(start), color="purple", linestyle="--", lw=1.5)
         ax.annotate(
-            era.name + (" (preliminary)" if era.preliminary else ""),
-            xy=(start + timedelta(days=30), 1),
+            era.name + ("\n(preliminary)" if era.preliminary else ""),
+            xy=(start, 1),
             xycoords=("data", "axes fraction"),
-            va="top",
+            xytext=(3, 3),
+            textcoords="offset points",
+            va="bottom",
             fontsize=9,
-            rotation=90,
         )
+    # Staff changes within an era at the bottom of the plot area, where there
+    # are hardly any reviews
     for day, label in STAFF_CHANGES:
         ax.axvline(mdates.date2num(day), color="purple", linestyle=":", lw=1.5)
         ax.annotate(
             label,
-            xy=(day + timedelta(days=30), 1),
+            xy=(day, 0),
             xycoords=("data", "axes fraction"),
-            va="top",
+            xytext=(3, 3),
+            textcoords="offset points",
+            va="bottom",
             fontsize=9,
             rotation=90,
         )
 
     ax.yaxis.set_major_formatter(PercentFormatter(1.0))
     ax.set_ylabel("SU&SD effect (share of new ratings)")
+    ax.set_title("The SU&SD effect over time", pad=32)
     ax.legend(loc="lower left")
     plt.tight_layout()
     for path in paths:
