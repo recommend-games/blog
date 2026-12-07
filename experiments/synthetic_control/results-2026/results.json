@@ -14,7 +14,7 @@
         "new_ratings": 411,
         "new_ratings_predicted": 256,
         "susd_effect": 154,
-        "susd_effect_rel": 0.37497255309994515,
+        "susd_effect_rel": 0.5999297390213734,
         "fit_error": 0.19872761465562686,
         "poor_fit": false,
         "effective_controls": 5.247156869016621,
@@ -42,7 +42,8 @@
         "count_gap": 0.038094606930849234,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 12.571220287180248
     },
     {
         "game_data": {
@@ -59,7 +60,7 @@
         "new_ratings": 761,
         "new_ratings_predicted": 1247,
         "susd_effect": -486,
-        "susd_effect_rel": -0.639873967805526,
+        "susd_effect_rel": -0.39019703975288006,
         "fit_error": 0.2174949376015079,
         "poor_fit": false,
         "effective_controls": 2.0400416447330434,
@@ -82,7 +83,8 @@
         "count_gap": 0.05290146772361112,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 110.98727928413614
     },
     {
         "game_data": {
@@ -99,7 +101,7 @@
         "new_ratings": 1479,
         "new_ratings_predicted": 1596,
         "susd_effect": -117,
-        "susd_effect_rel": -0.07947265111247752,
+        "susd_effect_rel": -0.07362173653086532,
         "fit_error": 0.26636337298269214,
         "poor_fit": false,
         "effective_controls": 1.655418742142617,
@@ -121,7 +123,8 @@
         "count_gap": 0.03571873100692031,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 100.04816555038379
     },
     {
         "game_data": {
@@ -138,7 +141,7 @@
         "new_ratings": 2486,
         "new_ratings_predicted": 2213,
         "susd_effect": 272,
-        "susd_effect_rel": 0.10945873118518139,
+        "susd_effect_rel": 0.1229125870054906,
         "fit_error": 0.09384560187490985,
         "poor_fit": false,
         "effective_controls": 1.7672366386773326,
@@ -160,7 +163,8 @@
         "count_gap": 0.012662876524295858,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 50.99340376333942
     },
     {
         "game_data": {
@@ -177,7 +181,7 @@
         "new_ratings": 152,
         "new_ratings_predicted": 39,
         "susd_effect": 112,
-        "susd_effect_rel": 0.7417928395935643,
+        "susd_effect_rel": 2.872859290292073,
         "fit_error": 0.20779149574122893,
         "poor_fit": false,
         "effective_controls": 8.249467946326572,
@@ -207,7 +211,8 @@
         "count_gap": 0.010936137727455802,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.7983380541042736
     },
     {
         "game_data": {
@@ -224,7 +229,7 @@
         "new_ratings": 224,
         "new_ratings_predicted": 201,
         "susd_effect": 22,
-        "susd_effect_rel": 0.09864643254272819,
+        "susd_effect_rel": 0.10944254963233889,
         "fit_error": 0.15479429683109325,
         "poor_fit": false,
         "effective_controls": 8.36226905380228,
@@ -254,7 +259,8 @@
         "count_gap": 0.011194410796504255,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.3770146214331636
     },
     {
         "game_data": {
@@ -271,7 +277,7 @@
         "new_ratings": 68,
         "new_ratings_predicted": 101,
         "susd_effect": -33,
-        "susd_effect_rel": -0.49834597493959704,
+        "susd_effect_rel": -0.33259739958235407,
         "fit_error": 0.1607775729570642,
         "poor_fit": false,
         "effective_controls": 7.670377848925393,
@@ -301,7 +307,8 @@
         "count_gap": 0.015480882768812255,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.0899191737896543
     },
     {
         "game_data": {
@@ -318,7 +325,7 @@
         "new_ratings": 1515,
         "new_ratings_predicted": 1067,
         "susd_effect": 447,
-        "susd_effect_rel": 0.2950505241854987,
+        "susd_effect_rel": 0.4185413768051905,
         "fit_error": 0.0830077592460893,
         "poor_fit": false,
         "effective_controls": 4.847321638644363,
@@ -345,7 +352,8 @@
         "count_gap": 0.01289729092547255,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 24.4790581765469
     },
     {
         "game_data": {
@@ -362,7 +370,7 @@
         "new_ratings": 1123,
         "new_ratings_predicted": 260,
         "susd_effect": 862,
-        "susd_effect_rel": 0.7676765684573505,
+        "susd_effect_rel": 3.304344135070259,
         "fit_error": 0.02639452359238847,
         "poor_fit": false,
         "effective_controls": 3.7748231474332736,
@@ -390,7 +398,8 @@
         "count_gap": 0.014160491949381404,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.0761973881529867
     },
     {
         "game_data": {
@@ -407,7 +416,7 @@
         "new_ratings": 98,
         "new_ratings_predicted": 60,
         "susd_effect": 37,
-        "susd_effect_rel": 0.37867296099946135,
+        "susd_effect_rel": 0.6094583644848153,
         "fit_error": 0.21170895865001385,
         "poor_fit": false,
         "effective_controls": 3.870466504678408,
@@ -433,7 +442,8 @@
         "count_gap": 0.018185851784127037,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.2914173248000065
     },
     {
         "game_data": {
@@ -450,7 +460,7 @@
         "new_ratings": 290,
         "new_ratings_predicted": 210,
         "susd_effect": 79,
-        "susd_effect_rel": 0.2735022913270549,
+        "susd_effect_rel": 0.3764668326712923,
         "fit_error": 0.11308854574919981,
         "poor_fit": false,
         "effective_controls": 6.973799769240733,
@@ -480,7 +490,8 @@
         "count_gap": 0.00830367350618329,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.706997563015753
     },
     {
         "game_data": {
@@ -497,7 +508,7 @@
         "new_ratings": 682,
         "new_ratings_predicted": 358,
         "susd_effect": 323,
-        "susd_effect_rel": 0.47360703812319516,
+        "susd_effect_rel": 0.8997214484680677,
         "fit_error": 0.8643998661123218,
         "poor_fit": true,
         "effective_controls": 1.0000000000001072,
@@ -518,7 +529,8 @@
         "count_gap": 0.4808439180018472,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 281.29369203108064
     },
     {
         "game_data": {
@@ -535,7 +547,7 @@
         "new_ratings": 2745,
         "new_ratings_predicted": 1820,
         "susd_effect": 924,
-        "susd_effect_rel": 0.3369763205366173,
+        "susd_effect_rel": 0.5082417581365248,
         "fit_error": 0.3734683555238517,
         "poor_fit": false,
         "effective_controls": 1.0,
@@ -556,7 +568,8 @@
         "count_gap": 0.22722707317493288,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 885.2766770895385
     },
     {
         "game_data": {
@@ -573,7 +586,7 @@
         "new_ratings": 533,
         "new_ratings_predicted": 566,
         "susd_effect": -33,
-        "susd_effect_rel": -0.06306640267849603,
+        "susd_effect_rel": -0.05932498903134769,
         "fit_error": 0.3079241435306443,
         "poor_fit": false,
         "effective_controls": 1.3478352026125635,
@@ -595,7 +608,8 @@
         "count_gap": 0.07761973262848816,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 85.30408615870849
     },
     {
         "game_data": {
@@ -612,7 +626,7 @@
         "new_ratings": 234,
         "new_ratings_predicted": 284,
         "susd_effect": -50,
-        "susd_effect_rel": -0.2175342049935713,
+        "susd_effect_rel": -0.17866783873617734,
         "fit_error": 0.9729223026229955,
         "poor_fit": true,
         "effective_controls": 1.9753959201345155,
@@ -634,7 +648,8 @@
         "count_gap": 0.15635457630967642,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 73.6430054418576
     },
     {
         "game_data": {
@@ -651,7 +666,7 @@
         "new_ratings": 745,
         "new_ratings_predicted": 660,
         "susd_effect": 84,
-        "susd_effect_rel": 0.11406360700969058,
+        "susd_effect_rel": 0.12874920582581625,
         "fit_error": 0.10470972014576124,
         "poor_fit": false,
         "effective_controls": 6.1735807480353975,
@@ -681,7 +696,8 @@
         "count_gap": 0.01733995342048414,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 12.935605251681167
     },
     {
         "game_data": {
@@ -698,7 +714,7 @@
         "new_ratings": 1467,
         "new_ratings_predicted": 1121,
         "susd_effect": 346,
-        "susd_effect_rel": 0.23585548738922973,
+        "susd_effect_rel": 0.3086529884032114,
         "fit_error": 1.424328496326006,
         "poor_fit": true,
         "effective_controls": 1.0,
@@ -719,7 +735,8 @@
         "count_gap": 0.18970050648200346,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 40.59590838714874
     },
     {
         "game_data": {
@@ -736,7 +753,7 @@
         "new_ratings": 1251,
         "new_ratings_predicted": 128,
         "susd_effect": 1122,
-        "susd_effect_rel": 0.8973120695557265,
+        "susd_effect_rel": 8.738242806857212,
         "fit_error": 0.24585371239799617,
         "poor_fit": false,
         "effective_controls": 2.1723612534150196,
@@ -762,7 +779,8 @@
         "count_gap": 0.02805109793589581,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.834628370666328
     },
     {
         "game_data": {
@@ -779,7 +797,7 @@
         "new_ratings": 3425,
         "new_ratings_predicted": 1681,
         "susd_effect": 1743,
-        "susd_effect_rel": 0.5089951252026107,
+        "susd_effect_rel": 1.03663965742223,
         "fit_error": 0.2649265608606327,
         "poor_fit": false,
         "effective_controls": 1.6103674599573194,
@@ -801,7 +819,8 @@
         "count_gap": 0.08194265455126437,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 96.52844706138943
     },
     {
         "game_data": {
@@ -818,7 +837,7 @@
         "new_ratings": 4099,
         "new_ratings_predicted": 1294,
         "susd_effect": 2804,
-        "susd_effect_rel": 0.6841205031185756,
+        "susd_effect_rel": 2.1657641913219283,
         "fit_error": 0.49014126934122393,
         "poor_fit": false,
         "effective_controls": 1.1915597264836524,
@@ -840,7 +859,8 @@
         "count_gap": 0.15108525228396086,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 410.0453746986698
     },
     {
         "game_data": {
@@ -857,7 +877,7 @@
         "new_ratings": 61,
         "new_ratings_predicted": 26,
         "susd_effect": 34,
-        "susd_effect_rel": 0.5692406567752586,
+        "susd_effect_rel": 1.3214818569315787,
         "fit_error": 0.332050426486794,
         "poor_fit": false,
         "effective_controls": 7.765812988649683,
@@ -887,7 +907,8 @@
         "count_gap": 0.02654591861361998,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.327295930680999
     },
     {
         "game_data": {
@@ -904,7 +925,7 @@
         "new_ratings": 415,
         "new_ratings_predicted": 410,
         "susd_effect": 4,
-        "susd_effect_rel": 0.009791754306960608,
+        "susd_effect_rel": 0.00988858086119797,
         "fit_error": 0.08727830739055371,
         "poor_fit": false,
         "effective_controls": 5.518286983053975,
@@ -933,7 +954,8 @@
         "count_gap": 0.008166756083639315,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 6.018899233642175
     },
     {
         "game_data": {
@@ -950,7 +972,7 @@
         "new_ratings": 205,
         "new_ratings_predicted": 150,
         "susd_effect": 54,
-        "susd_effect_rel": 0.2674888411783663,
+        "susd_effect_rel": 0.3651669165131446,
         "fit_error": 0.16652914914842734,
         "poor_fit": false,
         "effective_controls": 6.751151480113749,
@@ -980,7 +1002,8 @@
         "count_gap": 0.01958627253238005,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.386224946404514
     },
     {
         "game_data": {
@@ -997,7 +1020,7 @@
         "new_ratings": 207,
         "new_ratings_predicted": 123,
         "susd_effect": 83,
-        "susd_effect_rel": 0.4019896657494577,
+        "susd_effect_rel": 0.6722119045873215,
         "fit_error": 0.1016075880749328,
         "poor_fit": false,
         "effective_controls": 6.298616049078878,
@@ -1027,7 +1050,8 @@
         "count_gap": 0.010423570974810257,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.397421324206359
     },
     {
         "game_data": {
@@ -1044,7 +1068,7 @@
         "new_ratings": 337,
         "new_ratings_predicted": 249,
         "susd_effect": 87,
-        "susd_effect_rel": 0.2606098597357751,
+        "susd_effect_rel": 0.3524659655897559,
         "fit_error": 0.1688599187642106,
         "poor_fit": false,
         "effective_controls": 4.837460531237423,
@@ -1070,7 +1094,8 @@
         "count_gap": 0.010212527598409446,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 6.219429307431353
     },
     {
         "game_data": {
@@ -1087,7 +1112,7 @@
         "new_ratings": 327,
         "new_ratings_predicted": 329,
         "susd_effect": -2,
-        "susd_effect_rel": -0.007283703984142696,
+        "susd_effect_rel": -0.007231035263782408,
         "fit_error": 0.09818083340839795,
         "poor_fit": false,
         "effective_controls": 6.216774794316814,
@@ -1117,7 +1142,8 @@
         "count_gap": 0.006209223292183157,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.9863213535815865
     },
     {
         "game_data": {
@@ -1134,7 +1160,7 @@
         "new_ratings": 774,
         "new_ratings_predicted": 733,
         "susd_effect": 40,
-        "susd_effect_rel": 0.05187849533135128,
+        "susd_effect_rel": 0.05471713812617496,
         "fit_error": 0.0598217567809881,
         "poor_fit": false,
         "effective_controls": 6.021702449808949,
@@ -1164,7 +1190,8 @@
         "count_gap": 0.004478298971219977,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 6.247227064851868
     },
     {
         "game_data": {
@@ -1181,7 +1208,7 @@
         "new_ratings": 177,
         "new_ratings_predicted": 205,
         "susd_effect": -28,
-        "susd_effect_rel": -0.16325224361342813,
+        "susd_effect_rel": -0.1403412239346431,
         "fit_error": 0.18881861487362753,
         "poor_fit": false,
         "effective_controls": 4.854032822306004,
@@ -1211,7 +1238,8 @@
         "count_gap": 0.01910410289091572,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.489464179365195
     },
     {
         "game_data": {
@@ -1228,7 +1256,7 @@
         "new_ratings": 68,
         "new_ratings_predicted": 14,
         "susd_effect": 53,
-        "susd_effect_rel": 0.7866794199742726,
+        "susd_effect_rel": 3.687780240797188,
         "fit_error": 0.4644605467626362,
         "poor_fit": false,
         "effective_controls": 5.64614690122372,
@@ -1257,7 +1285,8 @@
         "count_gap": 0.04078170358028968,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.019542589507242
     },
     {
         "game_data": {
@@ -1274,7 +1303,7 @@
         "new_ratings": 239,
         "new_ratings_predicted": 243,
         "susd_effect": -4,
-        "susd_effect_rel": -0.018192936154686718,
+        "susd_effect_rel": -0.017867867187720102,
         "fit_error": 0.13478605763372253,
         "poor_fit": false,
         "effective_controls": 5.0305235345779185,
@@ -1302,7 +1331,8 @@
         "count_gap": 0.012234153781137925,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.676647354447997
     },
     {
         "game_data": {
@@ -1319,7 +1349,7 @@
         "new_ratings": 75,
         "new_ratings_predicted": 43,
         "susd_effect": 31,
-        "susd_effect_rel": 0.4140248745692073,
+        "susd_effect_rel": 0.7065570816932334,
         "fit_error": 0.2955750365262537,
         "poor_fit": false,
         "effective_controls": 7.204133327841502,
@@ -1347,9 +1377,10 @@
         "growth_ratio": 1.0674460431654675,
         "launch_phase": false,
         "count_gap": 0.057413409122346395,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.30600568417598
     },
     {
         "game_data": {
@@ -1366,7 +1397,7 @@
         "new_ratings": 62,
         "new_ratings_predicted": 20,
         "susd_effect": 41,
-        "susd_effect_rel": 0.6698542821314409,
+        "susd_effect_rel": 2.028965532117336,
         "fit_error": 0.47399152981338655,
         "poor_fit": false,
         "effective_controls": 7.8194621590429625,
@@ -1396,7 +1427,8 @@
         "count_gap": 0.03651483337926255,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.3145340016534517
     },
     {
         "game_data": {
@@ -1413,7 +1445,7 @@
         "new_ratings": 401,
         "new_ratings_predicted": 233,
         "susd_effect": 167,
-        "susd_effect_rel": 0.41782726818265314,
+        "susd_effect_rel": 0.71770326115814,
         "fit_error": 0.09323275242531333,
         "poor_fit": false,
         "effective_controls": 6.678616694582128,
@@ -1443,7 +1475,8 @@
         "count_gap": 0.009241089174054905,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.160452497526778
     },
     {
         "game_data": {
@@ -1460,7 +1493,7 @@
         "new_ratings": 290,
         "new_ratings_predicted": 139,
         "susd_effect": 150,
-        "susd_effect_rel": 0.5206896551724126,
+        "susd_effect_rel": 1.0863309352517934,
         "fit_error": 0.46304417315152757,
         "poor_fit": false,
         "effective_controls": 1.0000000000000056,
@@ -1481,7 +1514,8 @@
         "count_gap": 0.18548563757967637,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 48.41175140829553
     },
     {
         "game_data": {
@@ -1498,7 +1532,7 @@
         "new_ratings": 375,
         "new_ratings_predicted": 407,
         "susd_effect": -32,
-        "susd_effect_rel": -0.0873906638566647,
+        "susd_effect_rel": -0.08036731118024772,
         "fit_error": 0.05857899276217204,
         "poor_fit": false,
         "effective_controls": 6.682539316937411,
@@ -1528,7 +1562,8 @@
         "count_gap": 0.004129363528074876,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.225726941632358
     },
     {
         "game_data": {
@@ -1545,7 +1580,7 @@
         "new_ratings": 1232,
         "new_ratings_predicted": 585,
         "susd_effect": 646,
-        "susd_effect_rel": 0.5246789165567752,
+        "susd_effect_rel": 1.1038410346875476,
         "fit_error": 0.27726096035525666,
         "poor_fit": false,
         "effective_controls": 1.9450120145507026,
@@ -1568,7 +1603,8 @@
         "count_gap": 0.039752559123150184,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 34.78348923275641
     },
     {
         "game_data": {
@@ -1585,7 +1621,7 @@
         "new_ratings": 1411,
         "new_ratings_predicted": 877,
         "susd_effect": 533,
-        "susd_effect_rel": 0.37795076536435196,
+        "susd_effect_rel": 0.6075897924474234,
         "fit_error": 0.15208844081123601,
         "poor_fit": false,
         "effective_controls": 1.4678082483366204,
@@ -1607,7 +1643,8 @@
         "count_gap": 0.018987172527094767,
         "poor_count_fit": false,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 28.575694653277626
     },
     {
         "game_data": {
@@ -1624,7 +1661,7 @@
         "new_ratings": 20,
         "new_ratings_predicted": 29,
         "susd_effect": -9,
-        "susd_effect_rel": -0.4576666666666675,
+        "susd_effect_rel": -0.31397210153212934,
         "fit_error": 3.552713678800501e-15,
         "poor_fit": false,
         "effective_controls": 299.99999999999994,
@@ -1654,7 +1691,8 @@
         "count_gap": 2.5121479338940403e-15,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.5121479338940403e-15
     },
     {
         "game_data": {
@@ -1671,7 +1709,7 @@
         "new_ratings": 1865,
         "new_ratings_predicted": 2204,
         "susd_effect": -339,
-        "susd_effect_rel": -0.18230563001285463,
+        "susd_effect_rel": -0.15419501132788527,
         "fit_error": 1.099374301845309,
         "poor_fit": true,
         "effective_controls": 1.0000000000236844,
@@ -1692,7 +1730,8 @@
         "count_gap": 0.39102551241773026,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 935.7240512156285
     },
     {
         "game_data": {
@@ -1709,7 +1748,7 @@
         "new_ratings": 403,
         "new_ratings_predicted": 211,
         "susd_effect": 191,
-        "susd_effect_rel": 0.47482875964141597,
+        "susd_effect_rel": 0.9041408271275584,
         "fit_error": 0.12344649169728739,
         "poor_fit": false,
         "effective_controls": 5.804328116398634,
@@ -1738,7 +1777,8 @@
         "count_gap": 0.009671940490915108,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.294341577966308
     },
     {
         "game_data": {
@@ -1755,7 +1795,7 @@
         "new_ratings": 1519,
         "new_ratings_predicted": 457,
         "susd_effect": 1061,
-        "susd_effect_rel": 0.6987927371866327,
+        "susd_effect_rel": 2.3199730665844394,
         "fit_error": 0.4333561627374465,
         "poor_fit": false,
         "effective_controls": 2.2003172112624454,
@@ -1778,7 +1818,8 @@
         "count_gap": 0.19990986481539505,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 241.890936426628
     },
     {
         "game_data": {
@@ -1795,7 +1836,7 @@
         "new_ratings": 12,
         "new_ratings_predicted": 5,
         "susd_effect": 6,
-        "susd_effect_rel": 0.5117749290621229,
+        "susd_effect_rel": 1.048235659178679,
         "fit_error": 0.4858275436653332,
         "poor_fit": false,
         "effective_controls": 6.4206467694430795,
@@ -1825,7 +1866,8 @@
         "count_gap": 0.03448143860421947,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.4827401404590726
     },
     {
         "game_data": {
@@ -1842,7 +1884,7 @@
         "new_ratings": 17,
         "new_ratings_predicted": 6,
         "susd_effect": 10,
-        "susd_effect_rel": 0.5957583081007388,
+        "susd_effect_rel": 1.4737676000257898,
         "fit_error": 0.6150260949912967,
         "poor_fit": true,
         "effective_controls": 9.318879867801241,
@@ -1870,9 +1912,10 @@
         "growth_ratio": 1.014070351758794,
         "launch_phase": false,
         "count_gap": 0.06380697815740514,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.893297694203672
     },
     {
         "game_data": {
@@ -1889,7 +1932,7 @@
         "new_ratings": 97,
         "new_ratings_predicted": 17,
         "susd_effect": 79,
-        "susd_effect_rel": 0.8202120138732358,
+        "susd_effect_rel": 4.562106910163198,
         "fit_error": 0.5686772594755869,
         "poor_fit": true,
         "effective_controls": 9.029780011726318,
@@ -1917,9 +1960,10 @@
         "growth_ratio": 1.152046783625731,
         "launch_phase": false,
         "count_gap": 0.0538173313937449,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.3992506162373675
     },
     {
         "game_data": {
@@ -1936,7 +1980,7 @@
         "new_ratings": 423,
         "new_ratings_predicted": 373,
         "susd_effect": 49,
-        "susd_effect_rel": 0.11770238004322865,
+        "susd_effect_rel": 0.13340439482200525,
         "fit_error": 0.10240244281056844,
         "poor_fit": false,
         "effective_controls": 5.796787969968209,
@@ -1966,7 +2010,8 @@
         "count_gap": 0.011681331083164432,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 7.4059639067262495
     },
     {
         "game_data": {
@@ -1983,7 +2028,7 @@
         "new_ratings": 402,
         "new_ratings_predicted": 525,
         "susd_effect": -123,
-        "susd_effect_rel": -0.3061066459356708,
+        "susd_effect_rel": -0.2343657364337057,
         "fit_error": 0.1285170313833715,
         "poor_fit": false,
         "effective_controls": 3.991522342753745,
@@ -2011,7 +2056,8 @@
         "count_gap": 0.02299355387462684,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 19.958404763176098
     },
     {
         "game_data": {
@@ -2028,7 +2074,7 @@
         "new_ratings": 1017,
         "new_ratings_predicted": 832,
         "susd_effect": 184,
-        "susd_effect_rel": 0.18149589958462606,
+        "susd_effect_rel": 0.22174097783080213,
         "fit_error": 0.08529677133375306,
         "poor_fit": false,
         "effective_controls": 4.3034624776783525,
@@ -2054,7 +2100,8 @@
         "count_gap": 0.008906806580272287,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 11.988561657046498
     },
     {
         "game_data": {
@@ -2071,7 +2118,7 @@
         "new_ratings": 380,
         "new_ratings_predicted": 538,
         "susd_effect": -158,
-        "susd_effect_rel": -0.417131354462512,
+        "susd_effect_rel": -0.29434911107497236,
         "fit_error": 0.1497411392159818,
         "poor_fit": false,
         "effective_controls": 1.5400969253334547,
@@ -2094,7 +2141,8 @@
         "count_gap": 0.02133934898889616,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 15.727100204816471
     },
     {
         "game_data": {
@@ -2111,7 +2159,7 @@
         "new_ratings": 242,
         "new_ratings_predicted": 128,
         "susd_effect": 113,
-        "susd_effect_rel": 0.4686451009085491,
+        "susd_effect_rel": 0.8819813305756142,
         "fit_error": 0.2260274593493988,
         "poor_fit": false,
         "effective_controls": 4.503675451894496,
@@ -2140,7 +2188,8 @@
         "count_gap": 0.02483081065352922,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.9729297045646748
     },
     {
         "game_data": {
@@ -2157,7 +2206,7 @@
         "new_ratings": 643,
         "new_ratings_predicted": 389,
         "susd_effect": 253,
-        "susd_effect_rel": 0.39358920621133947,
+        "susd_effect_rel": 0.6490471644680335,
         "fit_error": 0.47011576984712905,
         "poor_fit": false,
         "effective_controls": 1.633336878004737,
@@ -2179,7 +2228,8 @@
         "count_gap": 0.18399795119259557,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 51.88742223631195
     },
     {
         "game_data": {
@@ -2196,7 +2246,7 @@
         "new_ratings": 395,
         "new_ratings_predicted": 254,
         "susd_effect": 140,
-        "susd_effect_rel": 0.35692784409406897,
+        "susd_effect_rel": 0.5550354510237582,
         "fit_error": 0.17184091341410104,
         "poor_fit": false,
         "effective_controls": 6.010428714136257,
@@ -2225,7 +2275,8 @@
         "count_gap": 0.01903969799168251,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 6.682933995080561
     },
     {
         "game_data": {
@@ -2242,7 +2293,7 @@
         "new_ratings": 126,
         "new_ratings_predicted": 82,
         "susd_effect": 43,
-        "susd_effect_rel": 0.34128647470121604,
+        "susd_effect_rel": 0.5181106225903178,
         "fit_error": 0.16550425638458735,
         "poor_fit": false,
         "effective_controls": 11.29603747407672,
@@ -2272,7 +2323,8 @@
         "count_gap": 0.01002569760536771,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.0426725509582417
     },
     {
         "game_data": {
@@ -2289,7 +2341,7 @@
         "new_ratings": 512,
         "new_ratings_predicted": 303,
         "susd_effect": 208,
-        "susd_effect_rel": 0.40749101779680075,
+        "susd_effect_rel": 0.687738127245897,
         "fit_error": 0.09003863559989514,
         "poor_fit": false,
         "effective_controls": 6.334867701439414,
@@ -2319,7 +2371,8 @@
         "count_gap": 0.005888666885733901,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.5439040946370453
     },
     {
         "game_data": {
@@ -2336,7 +2389,7 @@
         "new_ratings": 339,
         "new_ratings_predicted": 297,
         "susd_effect": 41,
-        "susd_effect_rel": 0.12171698502785566,
+        "susd_effect_rel": 0.13858515188491496,
         "fit_error": 0.15467328817136713,
         "poor_fit": false,
         "effective_controls": 6.2977631396748786,
@@ -2365,7 +2418,8 @@
         "count_gap": 0.010777603233435736,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.742145422711724
     },
     {
         "game_data": {
@@ -2382,7 +2436,7 @@
         "new_ratings": 18,
         "new_ratings_predicted": 1,
         "susd_effect": 16,
-        "susd_effect_rel": 0.9425817083630537,
+        "susd_effect_rel": 16.416052820292226,
         "fit_error": 0.4172010024404587,
         "poor_fit": false,
         "effective_controls": 4.258772513016476,
@@ -2411,7 +2465,8 @@
         "count_gap": 0.03168907183080437,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.06337814366160874
     },
     {
         "game_data": {
@@ -2428,7 +2483,7 @@
         "new_ratings": 67,
         "new_ratings_predicted": 46,
         "susd_effect": 20,
-        "susd_effect_rel": 0.30719904715228286,
+        "susd_effect_rel": 0.44341602864366664,
         "fit_error": 0.3854371048164947,
         "poor_fit": false,
         "effective_controls": 7.304565384610138,
@@ -2458,7 +2513,8 @@
         "count_gap": 0.031075275341392553,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.8955917958249457
     },
     {
         "game_data": {
@@ -2475,7 +2531,7 @@
         "new_ratings": 209,
         "new_ratings_predicted": 242,
         "susd_effect": -33,
-        "susd_effect_rel": -0.16169372225099585,
+        "susd_effect_rel": -0.13918791085285753,
         "fit_error": 0.2477787703748816,
         "poor_fit": false,
         "effective_controls": 3.854039413900384,
@@ -2497,9 +2553,10 @@
         "growth_ratio": 1.78125,
         "launch_phase": false,
         "count_gap": 0.09476128342902092,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.369032085725523
     },
     {
         "game_data": {
@@ -2516,7 +2573,7 @@
         "new_ratings": 8,
         "new_ratings_predicted": 1,
         "susd_effect": 6,
-        "susd_effect_rel": 0.7945429078062816,
+        "susd_effect_rel": 3.8671963051883083,
         "fit_error": 1.4321694606820843,
         "poor_fit": true,
         "effective_controls": 3.0430327745437458,
@@ -2542,9 +2599,10 @@
         "growth_ratio": 1.0070175438596491,
         "launch_phase": false,
         "count_gap": 0.09825564812243354,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.19651129624486707
     },
     {
         "game_data": {
@@ -2561,7 +2619,7 @@
         "new_ratings": 61,
         "new_ratings_predicted": 7,
         "susd_effect": 53,
-        "susd_effect_rel": 0.8706901975466783,
+        "susd_effect_rel": 6.733365769860952,
         "fit_error": 0.5367553307512245,
         "poor_fit": true,
         "effective_controls": 6.165488251290978,
@@ -2589,9 +2647,10 @@
         "growth_ratio": 1.1573033707865168,
         "launch_phase": false,
         "count_gap": 0.0560799088405466,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.7851187237676525
     },
     {
         "game_data": {
@@ -2608,7 +2667,7 @@
         "new_ratings": 332,
         "new_ratings_predicted": 369,
         "susd_effect": -37,
-        "susd_effect_rel": -0.1115348593265568,
+        "susd_effect_rel": -0.10034310520331516,
         "fit_error": 0.0763491957254761,
         "poor_fit": false,
         "effective_controls": 6.261912650309286,
@@ -2638,7 +2697,8 @@
         "count_gap": 0.005685046084867933,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.961909010216193
     },
     {
         "game_data": {
@@ -2655,7 +2715,7 @@
         "new_ratings": 102,
         "new_ratings_predicted": 108,
         "susd_effect": -6,
-        "susd_effect_rel": -0.061596067780573874,
+        "susd_effect_rel": -0.05802213257001763,
         "fit_error": 0.18325325332847353,
         "poor_fit": false,
         "effective_controls": 10.813352909332941,
@@ -2685,7 +2745,8 @@
         "count_gap": 0.013997723958667569,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.9596813542134597
     },
     {
         "game_data": {
@@ -2702,7 +2763,7 @@
         "new_ratings": 130,
         "new_ratings_predicted": 8,
         "susd_effect": 121,
-        "susd_effect_rel": 0.9376739772967961,
+        "susd_effect_rel": 15.044662512190035,
         "fit_error": 0.41010977878767024,
         "poor_fit": false,
         "effective_controls": 5.592166875316944,
@@ -2732,7 +2793,8 @@
         "count_gap": 0.04622130268206509,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.5546556321847811
     },
     {
         "game_data": {
@@ -2749,7 +2811,7 @@
         "new_ratings": 1026,
         "new_ratings_predicted": 709,
         "susd_effect": 316,
-        "susd_effect_rel": 0.3086907718973499,
+        "susd_effect_rel": 0.4465306686915996,
         "fit_error": 0.4299601559480706,
         "poor_fit": false,
         "effective_controls": 3.1732528754998324,
@@ -2773,7 +2835,8 @@
         "count_gap": 0.08826514486073986,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 78.11465320175478
     },
     {
         "game_data": {
@@ -2790,7 +2853,7 @@
         "new_ratings": 465,
         "new_ratings_predicted": 273,
         "susd_effect": 191,
-        "susd_effect_rel": 0.41146725346304547,
+        "susd_effect_rel": 0.69914079698063,
         "fit_error": 0.15926591399479137,
         "poor_fit": false,
         "effective_controls": 7.253753946707753,
@@ -2820,7 +2883,8 @@
         "count_gap": 0.011521713819935922,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.733035277659239
     },
     {
         "game_data": {
@@ -2837,7 +2901,7 @@
         "new_ratings": 172,
         "new_ratings_predicted": 123,
         "susd_effect": 48,
-        "susd_effect_rel": 0.281438919741578,
+        "susd_effect_rel": 0.3916701411665126,
         "fit_error": 0.21206401757055554,
         "poor_fit": false,
         "effective_controls": 5.04105331554512,
@@ -2867,7 +2931,8 @@
         "count_gap": 0.018970453360332096,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.8265975506894825
     },
     {
         "game_data": {
@@ -2884,7 +2949,7 @@
         "new_ratings": 692,
         "new_ratings_predicted": 301,
         "susd_effect": 390,
-        "susd_effect_rel": 0.5649656820021148,
+        "susd_effect_rel": 1.2986692282167525,
         "fit_error": 0.12450319421345356,
         "poor_fit": false,
         "effective_controls": 3.705170304917787,
@@ -2910,7 +2975,8 @@
         "count_gap": 0.008623830257936517,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.148062354067465
     },
     {
         "game_data": {
@@ -2927,7 +2993,7 @@
         "new_ratings": 257,
         "new_ratings_predicted": 41,
         "susd_effect": 215,
-        "susd_effect_rel": 0.8390492019293038,
+        "susd_effect_rel": 5.213078853829346,
         "fit_error": 0.23627672549422749,
         "poor_fit": false,
         "effective_controls": 5.062055502184699,
@@ -2953,7 +3019,8 @@
         "count_gap": 0.032878876016258544,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.3151550406503418
     },
     {
         "game_data": {
@@ -2970,7 +3037,7 @@
         "new_ratings": 1277,
         "new_ratings_predicted": 999,
         "susd_effect": 277,
-        "susd_effect_rel": 0.2174641757607197,
+        "susd_effect_rel": 0.277896767182667,
         "fit_error": 0.18963635321580874,
         "poor_fit": false,
         "effective_controls": 1.7226053120293126,
@@ -2992,7 +3059,8 @@
         "count_gap": 0.04737740150896876,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 148.43339892759914
     },
     {
         "game_data": {
@@ -3009,7 +3077,7 @@
         "new_ratings": 825,
         "new_ratings_predicted": 899,
         "susd_effect": -74,
-        "susd_effect_rel": -0.0905406697535369,
+        "susd_effect_rel": -0.08302365263828186,
         "fit_error": 0.1033691043483089,
         "poor_fit": false,
         "effective_controls": 5.046682552685708,
@@ -3036,7 +3104,8 @@
         "count_gap": 0.01118066633476953,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 16.301411516093975
     },
     {
         "game_data": {
@@ -3053,7 +3122,7 @@
         "new_ratings": 258,
         "new_ratings_predicted": 158,
         "susd_effect": 99,
-        "susd_effect_rel": 0.3858555438881439,
+        "susd_effect_rel": 0.6282814084669792,
         "fit_error": 0.11905857630244203,
         "poor_fit": false,
         "effective_controls": 10.790760008858605,
@@ -3083,7 +3152,8 @@
         "count_gap": 0.009527355186463925,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.677186807396363
     },
     {
         "game_data": {
@@ -3100,7 +3170,7 @@
         "new_ratings": 309,
         "new_ratings_predicted": 310,
         "susd_effect": -1,
-        "susd_effect_rel": -0.003633706887637101,
+        "susd_effect_rel": -0.003620550867014589,
         "fit_error": 0.086269520821367,
         "poor_fit": false,
         "effective_controls": 4.173543952115199,
@@ -3130,7 +3200,8 @@
         "count_gap": 0.007151437962454605,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.2121969598857625
     },
     {
         "game_data": {
@@ -3147,7 +3218,7 @@
         "new_ratings": 786,
         "new_ratings_predicted": 803,
         "susd_effect": -17,
-        "susd_effect_rel": -0.022891462131003265,
+        "susd_effect_rel": -0.022379170203760602,
         "fit_error": 0.10876637408297245,
         "poor_fit": false,
         "effective_controls": 3.7580177777063506,
@@ -3172,7 +3243,8 @@
         "count_gap": 0.008311452455799796,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 15.10190911218823
     },
     {
         "game_data": {
@@ -3189,7 +3261,7 @@
         "new_ratings": 198,
         "new_ratings_predicted": 144,
         "susd_effect": 53,
-        "susd_effect_rel": 0.268573795130948,
+        "susd_effect_rel": 0.3671919235912952,
         "fit_error": 0.1419144113950218,
         "poor_fit": false,
         "effective_controls": 5.792566352841763,
@@ -3219,7 +3291,8 @@
         "count_gap": 0.035637928734964776,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 11.653602696333483
     },
     {
         "game_data": {
@@ -3236,7 +3309,7 @@
         "new_ratings": 312,
         "new_ratings_predicted": 493,
         "susd_effect": -181,
-        "susd_effect_rel": -0.5810224537554948,
+        "susd_effect_rel": -0.3674979140083421,
         "fit_error": 0.16370736480449344,
         "poor_fit": false,
         "effective_controls": 6.111508539883799,
@@ -3264,7 +3337,8 @@
         "count_gap": 0.015297349264987029,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 17.4542755113502
     },
     {
         "game_data": {
@@ -3281,7 +3355,7 @@
         "new_ratings": 25,
         "new_ratings_predicted": 9,
         "susd_effect": 15,
-        "susd_effect_rel": 0.6022436153925116,
+        "susd_effect_rel": 1.5141016931426863,
         "fit_error": 0.38317487049825005,
         "poor_fit": false,
         "effective_controls": 8.946387749078847,
@@ -3311,7 +3385,8 @@
         "count_gap": 0.03055749866953737,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.4583624800430605
     },
     {
         "game_data": {
@@ -3328,7 +3403,7 @@
         "new_ratings": 487,
         "new_ratings_predicted": 315,
         "susd_effect": 171,
-        "susd_effect_rel": 0.35130938902063025,
+        "susd_effect_rel": 0.541566939731463,
         "fit_error": 0.13417767772898292,
         "poor_fit": false,
         "effective_controls": 4.9380553040359025,
@@ -3358,7 +3433,8 @@
         "count_gap": 0.012973851879608646,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 6.850193792433365
     },
     {
         "game_data": {
@@ -3375,7 +3451,7 @@
         "new_ratings": 16,
         "new_ratings_predicted": 12,
         "susd_effect": 3,
-        "susd_effect_rel": 0.24921884168988573,
+        "susd_effect_rel": 0.3319460523634299,
         "fit_error": 1.4145540412281021,
         "poor_fit": true,
         "effective_controls": 2.127632528661208,
@@ -3399,9 +3475,10 @@
         "growth_ratio": 1.2988505747126438,
         "launch_phase": false,
         "count_gap": 0.15896464068572427,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.133080657828831
     },
     {
         "game_data": {
@@ -3418,7 +3495,7 @@
         "new_ratings": 2684,
         "new_ratings_predicted": 1477,
         "susd_effect": 1206,
-        "susd_effect_rel": 0.44947553977066285,
+        "susd_effect_rel": 0.8164497170269611,
         "fit_error": 0.3602969582236943,
         "poor_fit": false,
         "effective_controls": 1.240223452113562,
@@ -3440,7 +3517,8 @@
         "count_gap": 0.21886802351249493,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 911.5853179295414
     },
     {
         "game_data": {
@@ -3457,7 +3535,7 @@
         "new_ratings": 20,
         "new_ratings_predicted": 5,
         "susd_effect": 14,
-        "susd_effect_rel": 0.7014476455962523,
+        "susd_effect_rel": 2.34949627845724,
         "fit_error": 0.5449377897103109,
         "poor_fit": true,
         "effective_controls": 7.89869248204085,
@@ -3485,9 +3563,10 @@
         "growth_ratio": 1.1805555555555556,
         "launch_phase": false,
         "count_gap": 0.07434554612789478,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.966492099662632
     },
     {
         "game_data": {
@@ -3504,7 +3583,7 @@
         "new_ratings": 601,
         "new_ratings_predicted": 534,
         "susd_effect": 66,
-        "susd_effect_rel": 0.11029629121796049,
+        "susd_effect_rel": 0.12396968803125556,
         "fit_error": 0.07289987210192664,
         "poor_fit": false,
         "effective_controls": 5.874246237079561,
@@ -3532,7 +3611,8 @@
         "count_gap": 0.004183664646114373,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.2674420886153253
     },
     {
         "game_data": {
@@ -3549,7 +3629,7 @@
         "new_ratings": 93,
         "new_ratings_predicted": 8,
         "susd_effect": 84,
-        "susd_effect_rel": 0.9060096434163106,
+        "susd_effect_rel": 9.63938936235013,
         "fit_error": 0.5566766999989442,
         "poor_fit": true,
         "effective_controls": 5.879243026964467,
@@ -3575,9 +3655,10 @@
         "growth_ratio": 1.208955223880597,
         "launch_phase": false,
         "count_gap": 0.057166144821696636,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.8003260275037529
     },
     {
         "game_data": {
@@ -3594,7 +3675,7 @@
         "new_ratings": 166,
         "new_ratings_predicted": 135,
         "susd_effect": 30,
-        "susd_effect_rel": 0.18243157091753992,
+        "susd_effect_rel": 0.22313920698023904,
         "fit_error": 0.15680802000683708,
         "poor_fit": false,
         "effective_controls": 10.454555534763177,
@@ -3624,7 +3705,8 @@
         "count_gap": 0.009081132488811091,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.9161189551391402
     },
     {
         "game_data": {
@@ -3641,7 +3723,7 @@
         "new_ratings": 174,
         "new_ratings_predicted": 116,
         "susd_effect": 57,
-        "susd_effect_rel": 0.33298720948810756,
+        "susd_effect_rel": 0.4992216254692204,
         "fit_error": 0.20599175795299146,
         "poor_fit": false,
         "effective_controls": 6.071198365213878,
@@ -3670,7 +3752,8 @@
         "count_gap": 0.03897232307632422,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.456125230685391
     },
     {
         "game_data": {
@@ -3687,7 +3770,7 @@
         "new_ratings": 54,
         "new_ratings_predicted": 128,
         "susd_effect": -74,
-        "susd_effect_rel": -1.382084954337669,
+        "susd_effect_rel": -0.5801996909560068,
         "fit_error": 0.1639288480042587,
         "poor_fit": false,
         "effective_controls": 3.7111901971546017,
@@ -3713,7 +3796,8 @@
         "count_gap": 0.12905566082208692,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.033170772061389
     },
     {
         "game_data": {
@@ -3730,7 +3814,7 @@
         "new_ratings": 540,
         "new_ratings_predicted": 482,
         "susd_effect": 57,
-        "susd_effect_rel": 0.10718557851102593,
+        "susd_effect_rel": 0.12005359224850921,
         "fit_error": 0.09870814082994708,
         "poor_fit": false,
         "effective_controls": 4.402801474381559,
@@ -3759,7 +3843,8 @@
         "count_gap": 0.008630800764078244,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.687697703527563
     },
     {
         "game_data": {
@@ -3776,7 +3861,7 @@
         "new_ratings": 121,
         "new_ratings_predicted": 45,
         "susd_effect": 75,
-        "susd_effect_rel": 0.6252742760008485,
+        "susd_effect_rel": 1.6686185013609167,
         "fit_error": 0.26711508572768267,
         "poor_fit": false,
         "effective_controls": 8.270930466956727,
@@ -3806,7 +3891,8 @@
         "count_gap": 0.019500044783500422,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.2285028213605267
     },
     {
         "game_data": {
@@ -3823,7 +3909,7 @@
         "new_ratings": 262,
         "new_ratings_predicted": 269,
         "susd_effect": -7,
-        "susd_effect_rel": -0.029645920168826955,
+        "susd_effect_rel": -0.028792344618785097,
         "fit_error": 0.13654593300300644,
         "poor_fit": false,
         "effective_controls": 6.829496301362532,
@@ -3853,7 +3939,8 @@
         "count_gap": 0.015275459269825058,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 6.079632789390373
     },
     {
         "game_data": {
@@ -3870,7 +3957,7 @@
         "new_ratings": 320,
         "new_ratings_predicted": 241,
         "susd_effect": 78,
-        "susd_effect_rel": 0.24485174664287362,
+        "susd_effect_rel": 0.3242432801166499,
         "fit_error": 0.2696596996442042,
         "poor_fit": false,
         "effective_controls": 2.138523515568244,
@@ -3893,7 +3980,8 @@
         "count_gap": 0.04220766518591214,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 13.379829863934148
     },
     {
         "game_data": {
@@ -3910,7 +3998,7 @@
         "new_ratings": 79,
         "new_ratings_predicted": 47,
         "susd_effect": 31,
-        "susd_effect_rel": 0.39889176619348954,
+        "susd_effect_rel": 0.6635939149718718,
         "fit_error": 0.2544664922300627,
         "poor_fit": false,
         "effective_controls": 5.053263462466367,
@@ -3936,7 +4024,8 @@
         "count_gap": 0.04400815692796281,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.9681794524151818
     },
     {
         "game_data": {
@@ -3953,7 +4042,7 @@
         "new_ratings": 710,
         "new_ratings_predicted": 269,
         "susd_effect": 440,
-        "susd_effect_rel": 0.6202792492822156,
+        "susd_effect_rel": 1.633514228837124,
         "fit_error": 0.1170318746756251,
         "poor_fit": false,
         "effective_controls": 3.625936148581979,
@@ -3980,7 +4069,8 @@
         "count_gap": 0.019140983489158204,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 6.584498320270422
     },
     {
         "game_data": {
@@ -3997,7 +4087,7 @@
         "new_ratings": 716,
         "new_ratings_predicted": 113,
         "susd_effect": 602,
-        "susd_effect_rel": 0.84175570884872,
+        "susd_effect_rel": 5.3193432933641205,
         "fit_error": 0.19505658409645937,
         "poor_fit": false,
         "effective_controls": 3.95209584414801,
@@ -4025,7 +4115,8 @@
         "count_gap": 0.06495884002959386,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.716377922604259
     },
     {
         "game_data": {
@@ -4042,7 +4133,7 @@
         "new_ratings": 88,
         "new_ratings_predicted": 20,
         "susd_effect": 67,
-        "susd_effect_rel": 0.7629371708403341,
+        "susd_effect_rel": 3.218291005573391,
         "fit_error": 0.45641619850806114,
         "poor_fit": false,
         "effective_controls": 5.853664121788615,
@@ -4072,7 +4163,8 @@
         "count_gap": 0.030500904356803648,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.7625226089200912
     },
     {
         "game_data": {
@@ -4089,7 +4181,7 @@
         "new_ratings": 450,
         "new_ratings_predicted": 238,
         "susd_effect": 211,
-        "susd_effect_rel": 0.46947699442660074,
+        "susd_effect_rel": 0.884932395946112,
         "fit_error": 0.5942638736920354,
         "poor_fit": true,
         "effective_controls": 1.4296113977204463,
@@ -4111,7 +4203,8 @@
         "count_gap": 0.21885642253767246,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 109.42821126883622
     },
     {
         "game_data": {
@@ -4128,7 +4221,7 @@
         "new_ratings": 257,
         "new_ratings_predicted": 221,
         "susd_effect": 35,
-        "susd_effect_rel": 0.13877517722937882,
+        "susd_effect_rel": 0.16113699182860203,
         "fit_error": 0.040114337469248855,
         "poor_fit": false,
         "effective_controls": 5.006363974107455,
@@ -4158,7 +4251,8 @@
         "count_gap": 0.01518733822526084,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.230174396246128
     },
     {
         "game_data": {
@@ -4175,7 +4269,7 @@
         "new_ratings": 139,
         "new_ratings_predicted": 80,
         "susd_effect": 58,
-        "susd_effect_rel": 0.4195321329515268,
+        "susd_effect_rel": 0.7227482463150591,
         "fit_error": 0.29237819811667004,
         "poor_fit": false,
         "effective_controls": 5.704808703814184,
@@ -4204,7 +4298,8 @@
         "count_gap": 0.016953116396217282,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.5768736922250266
     },
     {
         "game_data": {
@@ -4221,7 +4316,7 @@
         "new_ratings": 390,
         "new_ratings_predicted": 327,
         "susd_effect": 62,
-        "susd_effect_rel": 0.16130737824432567,
+        "susd_effect_rel": 0.19233193909188495,
         "fit_error": 0.11924552891841793,
         "poor_fit": false,
         "effective_controls": 6.061048911570258,
@@ -4251,7 +4346,8 @@
         "count_gap": 0.00882659952002961,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.739883942255901
     },
     {
         "game_data": {
@@ -4268,7 +4364,7 @@
         "new_ratings": 696,
         "new_ratings_predicted": 432,
         "susd_effect": 263,
-        "susd_effect_rel": 0.37843517886723355,
+        "susd_effect_rel": 0.6088426596884248,
         "fit_error": 0.09508562716287747,
         "poor_fit": false,
         "effective_controls": 5.297506792564811,
@@ -4297,7 +4393,8 @@
         "count_gap": 0.011001828926211247,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 7.9543223136507315
     },
     {
         "game_data": {
@@ -4314,7 +4411,7 @@
         "new_ratings": 251,
         "new_ratings_predicted": 173,
         "susd_effect": 77,
-        "susd_effect_rel": 0.3098618041798639,
+        "susd_effect_rel": 0.4489851540699541,
         "fit_error": 0.08891767694815866,
         "poor_fit": false,
         "effective_controls": 8.63442614841029,
@@ -4344,7 +4441,8 @@
         "count_gap": 0.0065482910184086725,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.2460638193141746
     },
     {
         "game_data": {
@@ -4361,7 +4459,7 @@
         "new_ratings": 249,
         "new_ratings_predicted": 98,
         "susd_effect": 150,
-        "susd_effect_rel": 0.6032526376965247,
+        "susd_effect_rel": 1.52049564789568,
         "fit_error": 0.1579989560979584,
         "poor_fit": false,
         "effective_controls": 7.156197008537354,
@@ -4390,7 +4488,8 @@
         "count_gap": 0.016593800036440853,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.737977006012741
     },
     {
         "game_data": {
@@ -4407,7 +4506,7 @@
         "new_ratings": 137,
         "new_ratings_predicted": 101,
         "susd_effect": 35,
-        "susd_effect_rel": 0.25926703601793877,
+        "susd_effect_rel": 0.3500141732914935,
         "fit_error": 0.22347283956572986,
         "poor_fit": false,
         "effective_controls": 4.148504434794921,
@@ -4435,7 +4534,8 @@
         "count_gap": 0.03454439261730553,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.423469640916969
     },
     {
         "game_data": {
@@ -4452,7 +4552,7 @@
         "new_ratings": 90,
         "new_ratings_predicted": 65,
         "susd_effect": 24,
-        "susd_effect_rel": 0.27561495269676345,
+        "susd_effect_rel": 0.3804812837079278,
         "fit_error": 0.18239740066171076,
         "poor_fit": false,
         "effective_controls": 6.530848854607931,
@@ -4482,7 +4582,8 @@
         "count_gap": 0.01202732688862226,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.7319350719616056
     },
     {
         "game_data": {
@@ -4499,7 +4600,7 @@
         "new_ratings": 557,
         "new_ratings_predicted": 363,
         "susd_effect": 193,
-        "susd_effect_rel": 0.3482474516161304,
+        "susd_effect_rel": 0.5343246489479307,
         "fit_error": 0.1200645443293973,
         "poor_fit": false,
         "effective_controls": 6.738565710387105,
@@ -4529,7 +4630,8 @@
         "count_gap": 0.011906284527500961,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 9.441683630308262
     },
     {
         "game_data": {
@@ -4546,7 +4648,7 @@
         "new_ratings": 774,
         "new_ratings_predicted": 141,
         "susd_effect": 632,
-        "susd_effect_rel": 0.8178294573643407,
+        "susd_effect_rel": 4.489361702127646,
         "fit_error": 0.7374890913913557,
         "poor_fit": true,
         "effective_controls": 1.0000000000000335,
@@ -4567,7 +4669,8 @@
         "count_gap": 0.3767253678792371,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 137.50475927592154
     },
     {
         "game_data": {
@@ -4584,7 +4687,7 @@
         "new_ratings": 153,
         "new_ratings_predicted": 590,
         "susd_effect": -437,
-        "susd_effect_rel": -2.856209150326886,
+        "susd_effect_rel": -0.7406779661017009,
         "fit_error": 0.35391191339654676,
         "poor_fit": false,
         "effective_controls": 1.0000000000000977,
@@ -4605,7 +4708,8 @@
         "count_gap": 0.11457714183004385,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 27.38393689738048
     },
     {
         "game_data": {
@@ -4622,7 +4726,7 @@
         "new_ratings": 969,
         "new_ratings_predicted": 494,
         "susd_effect": 474,
-        "susd_effect_rel": 0.48947666744919716,
+        "susd_effect_rel": 0.9587743326118963,
         "fit_error": 0.17915349338603548,
         "poor_fit": false,
         "effective_controls": 4.051313374641537,
@@ -4648,7 +4752,8 @@
         "count_gap": 0.015955453595246295,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 13.370670112816395
     },
     {
         "game_data": {
@@ -4665,7 +4770,7 @@
         "new_ratings": 437,
         "new_ratings_predicted": 328,
         "susd_effect": 108,
-        "susd_effect_rel": 0.2479051513978541,
+        "susd_effect_rel": 0.32961953117830034,
         "fit_error": 0.13336814354369103,
         "poor_fit": false,
         "effective_controls": 4.722511390492716,
@@ -4693,7 +4798,8 @@
         "count_gap": 0.013176614452006664,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 7.089018575179585
     },
     {
         "game_data": {
@@ -4710,7 +4816,7 @@
         "new_ratings": 188,
         "new_ratings_predicted": 58,
         "susd_effect": 129,
-        "susd_effect_rel": 0.6899120739603412,
+        "susd_effect_rel": 2.2248917678662035,
         "fit_error": 0.23222541080005696,
         "poor_fit": false,
         "effective_controls": 3.4631278952156257,
@@ -4738,7 +4844,8 @@
         "count_gap": 0.0275085961275738,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.17317909407833
     },
     {
         "game_data": {
@@ -4755,7 +4862,7 @@
         "new_ratings": 1128,
         "new_ratings_predicted": 767,
         "susd_effect": 360,
-        "susd_effect_rel": 0.31955660324256324,
+        "susd_effect_rel": 0.46962995712114786,
         "fit_error": 0.1304359390081799,
         "poor_fit": false,
         "effective_controls": 4.881754613730322,
@@ -4783,7 +4890,8 @@
         "count_gap": 0.01907610430462067,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 23.787902067861975
     },
     {
         "game_data": {
@@ -4800,7 +4908,7 @@
         "new_ratings": 689,
         "new_ratings_predicted": 533,
         "susd_effect": 155,
-        "susd_effect_rel": 0.22598816618726084,
+        "susd_effect_rel": 0.29196991094316443,
         "fit_error": 0.27211215822795176,
         "poor_fit": false,
         "effective_controls": 2.4431738973911075,
@@ -4824,7 +4932,8 @@
         "count_gap": 0.04801286580865455,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 40.42683301088713
     },
     {
         "game_data": {
@@ -4841,7 +4950,7 @@
         "new_ratings": 2459,
         "new_ratings_predicted": 1068,
         "susd_effect": 1390,
-        "susd_effect_rel": 0.5656771045114433,
+        "susd_effect_rel": 1.3024344569151256,
         "fit_error": 0.6810509063655223,
         "poor_fit": true,
         "effective_controls": 1.0,
@@ -4862,7 +4971,8 @@
         "count_gap": 0.42587049526025633,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1547.1875092805112
     },
     {
         "game_data": {
@@ -4879,7 +4989,7 @@
         "new_ratings": 87,
         "new_ratings_predicted": 26,
         "susd_effect": 60,
-        "susd_effect_rel": 0.7010738717076999,
+        "susd_effect_rel": 2.345308105761053,
         "fit_error": 0.31340413714559445,
         "poor_fit": false,
         "effective_controls": 6.739470066834558,
@@ -4909,7 +5019,8 @@
         "count_gap": 0.018252385084044247,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.7666001735298583
     },
     {
         "game_data": {
@@ -4926,7 +5037,7 @@
         "new_ratings": 123,
         "new_ratings_predicted": 88,
         "susd_effect": 34,
-        "susd_effect_rel": 0.2772183560223589,
+        "susd_effect_rel": 0.3835437138341804,
         "fit_error": 0.23691013288685983,
         "poor_fit": false,
         "effective_controls": 7.4969412318564315,
@@ -4956,7 +5067,8 @@
         "count_gap": 0.024980616977163767,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.1725383560997984
     },
     {
         "game_data": {
@@ -4973,7 +5085,7 @@
         "new_ratings": 491,
         "new_ratings_predicted": 1122,
         "susd_effect": -631,
-        "susd_effect_rel": -1.2852349309409254,
+        "susd_effect_rel": -0.5624082292544605,
         "fit_error": 0.41730419444618977,
         "poor_fit": false,
         "effective_controls": 1.5518416599782656,
@@ -4996,7 +5108,8 @@
         "count_gap": 0.03532489129849255,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 43.80286521013076
     },
     {
         "game_data": {
@@ -5013,7 +5126,7 @@
         "new_ratings": 136,
         "new_ratings_predicted": 122,
         "susd_effect": 13,
-        "susd_effect_rel": 0.09916964361067508,
+        "susd_effect_rel": 0.11008692469929987,
         "fit_error": 0.1254661016903955,
         "poor_fit": false,
         "effective_controls": 10.204392486289581,
@@ -5043,7 +5156,8 @@
         "count_gap": 0.016176394734814196,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.1058677890843254
     },
     {
         "game_data": {
@@ -5060,7 +5174,7 @@
         "new_ratings": 268,
         "new_ratings_predicted": 360,
         "susd_effect": -92,
-        "susd_effect_rel": -0.3457452137587558,
+        "susd_effect_rel": -0.2569172903042073,
         "fit_error": 0.1984000735865509,
         "poor_fit": false,
         "effective_controls": 3.7965495895325017,
@@ -5086,7 +5200,8 @@
         "count_gap": 0.030262416808938476,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 12.437853308473713
     },
     {
         "game_data": {
@@ -5103,7 +5218,7 @@
         "new_ratings": 124,
         "new_ratings_predicted": 101,
         "susd_effect": 22,
-        "susd_effect_rel": 0.17838989982154882,
+        "susd_effect_rel": 0.21712233063201522,
         "fit_error": 0.21006342922704882,
         "poor_fit": false,
         "effective_controls": 7.117089213219429,
@@ -5133,7 +5248,8 @@
         "count_gap": 0.01616695040804303,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.198705255493852
     },
     {
         "game_data": {
@@ -5150,7 +5266,7 @@
         "new_ratings": 1104,
         "new_ratings_predicted": 1533,
         "susd_effect": -429,
-        "susd_effect_rel": -0.3889843997203467,
+        "susd_effect_rel": -0.2800495094103746,
         "fit_error": 0.3508222321237201,
         "poor_fit": false,
         "effective_controls": 1.793457426199422,
@@ -5172,7 +5288,8 @@
         "count_gap": 0.1137041303854471,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 173.62620709857774
     },
     {
         "game_data": {
@@ -5189,7 +5306,7 @@
         "new_ratings": 435,
         "new_ratings_predicted": 371,
         "susd_effect": 63,
-        "susd_effect_rel": 0.1449046980754968,
+        "susd_effect_rel": 0.1694602902733414,
         "fit_error": 0.08049341339383455,
         "poor_fit": false,
         "effective_controls": 8.709866798901901,
@@ -5219,7 +5336,8 @@
         "count_gap": 0.007412344589308599,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.33622158474553
     },
     {
         "game_data": {
@@ -5236,7 +5354,7 @@
         "new_ratings": 151,
         "new_ratings_predicted": 109,
         "susd_effect": 41,
-        "susd_effect_rel": 0.27704591411241347,
+        "susd_effect_rel": 0.38321370543508054,
         "fit_error": 0.24937490835478732,
         "poor_fit": false,
         "effective_controls": 5.893736561948729,
@@ -5266,7 +5384,8 @@
         "count_gap": 0.02827267914655657,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.353992588569712
     },
     {
         "game_data": {
@@ -5283,7 +5402,7 @@
         "new_ratings": 360,
         "new_ratings_predicted": 185,
         "susd_effect": 174,
-        "susd_effect_rel": 0.48389052254825504,
+        "susd_effect_rel": 0.9375734096909655,
         "fit_error": 0.14348765090495166,
         "poor_fit": false,
         "effective_controls": 6.869865289449472,
@@ -5312,7 +5431,8 @@
         "count_gap": 0.018569428265172532,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.997925329650728
     },
     {
         "game_data": {
@@ -5329,7 +5449,7 @@
         "new_ratings": 185,
         "new_ratings_predicted": 149,
         "susd_effect": 35,
-        "susd_effect_rel": 0.1902607204221555,
+        "susd_effect_rel": 0.234965408274806,
         "fit_error": 0.10617390697400984,
         "poor_fit": false,
         "effective_controls": 8.61386652893089,
@@ -5359,7 +5479,8 @@
         "count_gap": 0.01382040460076806,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.980276525021201
     },
     {
         "game_data": {
@@ -5376,7 +5497,7 @@
         "new_ratings": 2816,
         "new_ratings_predicted": 1360,
         "susd_effect": 1455,
-        "susd_effect_rel": 0.5167883829327962,
+        "susd_effect_rel": 1.0694866693590326,
         "fit_error": 0.2846369047953908,
         "poor_fit": false,
         "effective_controls": 2.6865574468605775,
@@ -5400,7 +5521,8 @@
         "count_gap": 0.07608004828777179,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 197.57988540334335
     },
     {
         "game_data": {
@@ -5417,7 +5539,7 @@
         "new_ratings": 26,
         "new_ratings_predicted": 15,
         "susd_effect": 10,
-        "susd_effect_rel": 0.4094380905239369,
+        "susd_effect_rel": 0.6933025715918315,
         "fit_error": 0.43471021260299053,
         "poor_fit": false,
         "effective_controls": 7.451682780150107,
@@ -5447,7 +5569,8 @@
         "count_gap": 0.0458355299568067,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.6500790784450414
     },
     {
         "game_data": {
@@ -5464,7 +5587,7 @@
         "new_ratings": 928,
         "new_ratings_predicted": 150,
         "susd_effect": 777,
-        "susd_effect_rel": 0.8383620689655062,
+        "susd_effect_rel": 5.186666666666245,
         "fit_error": 1.5237981621947394,
         "poor_fit": true,
         "effective_controls": 1.0,
@@ -5485,7 +5608,8 @@
         "count_gap": 0.3562500317238431,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 54.506254853748
     },
     {
         "game_data": {
@@ -5502,7 +5626,7 @@
         "new_ratings": 42,
         "new_ratings_predicted": 47,
         "susd_effect": -5,
-        "susd_effect_rel": -0.1311183359274591,
+        "susd_effect_rel": -0.1159192029364008,
         "fit_error": 0.23614693258350855,
         "poor_fit": false,
         "effective_controls": 7.269344599969246,
@@ -5531,7 +5655,8 @@
         "count_gap": 0.016498169863463866,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.3198535890771093
     },
     {
         "game_data": {
@@ -5548,7 +5673,7 @@
         "new_ratings": 150,
         "new_ratings_predicted": 107,
         "susd_effect": 42,
-        "susd_effect_rel": 0.2861414578709408,
+        "susd_effect_rel": 0.4008377584409559,
         "fit_error": 0.2403060967333998,
         "poor_fit": false,
         "effective_controls": 6.52996280586939,
@@ -5578,7 +5703,8 @@
         "count_gap": 0.016760846696883738,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.279475150776188
     },
     {
         "game_data": {
@@ -5595,7 +5721,7 @@
         "new_ratings": 197,
         "new_ratings_predicted": 141,
         "susd_effect": 55,
-        "susd_effect_rel": 0.2818855510555424,
+        "susd_effect_rel": 0.392535690473685,
         "fit_error": 0.15720303640848957,
         "poor_fit": false,
         "effective_controls": 8.049976110032356,
@@ -5625,7 +5751,8 @@
         "count_gap": 0.010847614944273555,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.5491895119042853
     },
     {
         "game_data": {
@@ -5642,7 +5769,7 @@
         "new_ratings": 221,
         "new_ratings_predicted": 350,
         "susd_effect": -129,
-        "susd_effect_rel": -0.5866229726549137,
+        "susd_effect_rel": -0.36973054264637994,
         "fit_error": 0.09421954561593421,
         "poor_fit": false,
         "effective_controls": 5.390207391438677,
@@ -5670,7 +5797,8 @@
         "count_gap": 0.019943374835827567,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.145390707643513
     },
     {
         "game_data": {
@@ -5687,7 +5815,7 @@
         "new_ratings": 39,
         "new_ratings_predicted": 3,
         "susd_effect": 35,
-        "susd_effect_rel": 0.9140167111308389,
+        "susd_effect_rel": 10.630166898147833,
         "fit_error": 0.7940630024153166,
         "poor_fit": true,
         "effective_controls": 7.970460351922153,
@@ -5715,9 +5843,10 @@
         "growth_ratio": 1.046875,
         "launch_phase": false,
         "count_gap": 0.05684177154387255,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.17052531463161766
     },
     {
         "game_data": {
@@ -5734,7 +5863,7 @@
         "new_ratings": 1381,
         "new_ratings_predicted": 1195,
         "susd_effect": 185,
-        "susd_effect_rel": 0.13448567771384165,
+        "susd_effect_rel": 0.1553823827647507,
         "fit_error": 0.05808129341429543,
         "poor_fit": false,
         "effective_controls": 3.9126598954225615,
@@ -5759,7 +5888,8 @@
         "count_gap": 0.009952413773070263,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 18.093488239441736
     },
     {
         "game_data": {
@@ -5776,7 +5906,7 @@
         "new_ratings": 588,
         "new_ratings_predicted": 595,
         "susd_effect": -7,
-        "susd_effect_rel": -0.012846945099581996,
+        "susd_effect_rel": -0.01268399451836121,
         "fit_error": 0.30391131224741275,
         "poor_fit": false,
         "effective_controls": 3.4306394329406626,
@@ -5802,7 +5932,8 @@
         "count_gap": 0.06015818866441262,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 54.202527986635765
     },
     {
         "game_data": {
@@ -5819,7 +5950,7 @@
         "new_ratings": 214,
         "new_ratings_predicted": 252,
         "susd_effect": -38,
-        "susd_effect_rel": -0.18214608991779344,
+        "susd_effect_rel": -0.1540808631617264,
         "fit_error": 0.14601692000133254,
         "poor_fit": false,
         "effective_controls": 6.188367027036364,
@@ -5849,7 +5980,8 @@
         "count_gap": 0.015597932971896005,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 6.005204194179962
     },
     {
         "game_data": {
@@ -5866,7 +5998,7 @@
         "new_ratings": 722,
         "new_ratings_predicted": 568,
         "susd_effect": 153,
-        "susd_effect_rel": 0.21268599345444586,
+        "susd_effect_rel": 0.2701412545518328,
         "fit_error": 0.157883235732456,
         "poor_fit": false,
         "effective_controls": 4.245295786417739,
@@ -5892,7 +6024,8 @@
         "count_gap": 0.03190086221031414,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 28.32796564275896
     },
     {
         "game_data": {
@@ -5909,7 +6042,7 @@
         "new_ratings": 93,
         "new_ratings_predicted": 35,
         "susd_effect": 57,
-        "susd_effect_rel": 0.6130573763388965,
+        "susd_effect_rel": 1.584362483870041,
         "fit_error": 0.2585278004333994,
         "poor_fit": false,
         "effective_controls": 5.507125007036517,
@@ -5937,7 +6070,8 @@
         "count_gap": 0.028028274511420596,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.7007068627855149
     },
     {
         "game_data": {
@@ -5954,7 +6088,7 @@
         "new_ratings": 272,
         "new_ratings_predicted": 60,
         "susd_effect": 211,
-        "susd_effect_rel": 0.7789232487526343,
+        "susd_effect_rel": 3.5233159722031875,
         "fit_error": 0.5179408828361012,
         "poor_fit": true,
         "effective_controls": 2.0892312984014394,
@@ -5976,9 +6110,10 @@
         "growth_ratio": 1.5333333333333334,
         "launch_phase": false,
         "count_gap": 0.14397014531171304,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.3035223249874086
     },
     {
         "game_data": {
@@ -5995,7 +6130,7 @@
         "new_ratings": 2854,
         "new_ratings_predicted": 966,
         "susd_effect": 1887,
-        "susd_effect_rel": 0.661527680447516,
+        "susd_effect_rel": 1.9544513457471624,
         "fit_error": 0.5033500880316182,
         "poor_fit": true,
         "effective_controls": 1.0,
@@ -6016,7 +6151,8 @@
         "count_gap": 0.26822111353665906,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 455.4394507852471
     },
     {
         "game_data": {
@@ -6033,7 +6169,7 @@
         "new_ratings": 409,
         "new_ratings_predicted": 355,
         "susd_effect": 53,
-        "susd_effect_rel": 0.1312574633931082,
+        "susd_effect_rel": 0.15108902564592913,
         "fit_error": 0.13166555579934178,
         "poor_fit": false,
         "effective_controls": 5.374850705603097,
@@ -6063,7 +6199,8 @@
         "count_gap": 0.017221263109562734,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 8.025108609056234
     },
     {
         "game_data": {
@@ -6080,7 +6217,7 @@
         "new_ratings": 414,
         "new_ratings_predicted": 290,
         "susd_effect": 123,
-        "susd_effect_rel": 0.2995033436691977,
+        "susd_effect_rel": 0.42755856286023486,
         "fit_error": 0.0972086501821261,
         "poor_fit": false,
         "effective_controls": 3.1243146307307845,
@@ -6104,7 +6241,8 @@
         "count_gap": 0.05956812118416507,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 6.314220845521497
     },
     {
         "game_data": {
@@ -6121,7 +6259,7 @@
         "new_ratings": 725,
         "new_ratings_predicted": 860,
         "susd_effect": -135,
-        "susd_effect_rel": -0.1862957263033027,
+        "susd_effect_rel": -0.1570398697159869,
         "fit_error": 0.09731547840456063,
         "poor_fit": false,
         "effective_controls": 2.550206256204716,
@@ -6145,7 +6283,8 @@
         "count_gap": 0.012917833653025146,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 27.321218176148186
     },
     {
         "game_data": {
@@ -6162,7 +6301,7 @@
         "new_ratings": 73,
         "new_ratings_predicted": 81,
         "susd_effect": -8,
-        "susd_effect_rel": -0.11664314498074113,
+        "susd_effect_rel": -0.10445874808352751,
         "fit_error": 0.27001527925127455,
         "poor_fit": false,
         "effective_controls": 3.2887415793387316,
@@ -6190,7 +6329,8 @@
         "count_gap": 0.03454679831160337,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.905645360247679
     },
     {
         "game_data": {
@@ -6207,7 +6347,7 @@
         "new_ratings": 193,
         "new_ratings_predicted": 95,
         "susd_effect": 97,
-        "susd_effect_rel": 0.5063805005505045,
+        "susd_effect_rel": 1.0258518983047482,
         "fit_error": 0.17625665200100177,
         "poor_fit": false,
         "effective_controls": 6.957080279625658,
@@ -6237,7 +6377,8 @@
         "count_gap": 0.04920818175047939,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 11.219465439109301
     },
     {
         "game_data": {
@@ -6254,7 +6395,7 @@
         "new_ratings": 454,
         "new_ratings_predicted": 499,
         "susd_effect": -45,
-        "susd_effect_rel": -0.09927562477608037,
+        "susd_effect_rel": -0.09031003920995935,
         "fit_error": 0.19135877746015836,
         "poor_fit": false,
         "effective_controls": 3.0685119249316997,
@@ -6278,7 +6419,8 @@
         "count_gap": 0.05255172269203785,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 42.987309162086966
     },
     {
         "game_data": {
@@ -6295,7 +6437,7 @@
         "new_ratings": 453,
         "new_ratings_predicted": 358,
         "susd_effect": 94,
-        "susd_effect_rel": 0.20841415575795616,
+        "susd_effect_rel": 0.26328686556732966,
         "fit_error": 0.17439397673775525,
         "poor_fit": false,
         "effective_controls": 5.961768102309656,
@@ -6324,7 +6466,8 @@
         "count_gap": 0.02652586951395365,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 12.573262149614031
     },
     {
         "game_data": {
@@ -6341,7 +6484,7 @@
         "new_ratings": 296,
         "new_ratings_predicted": 330,
         "susd_effect": -34,
-        "susd_effect_rel": -0.11590495721071647,
+        "susd_effect_rel": -0.10386633419070844,
         "fit_error": 0.18686436837962375,
         "poor_fit": false,
         "effective_controls": 3.660457622917338,
@@ -6368,7 +6511,8 @@
         "count_gap": 0.011007088225929617,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.633984143116368
     },
     {
         "game_data": {
@@ -6385,7 +6529,7 @@
         "new_ratings": 70,
         "new_ratings_predicted": 26,
         "susd_effect": 43,
-        "susd_effect_rel": 0.6212468095485394,
+        "susd_effect_rel": 1.640241785971584,
         "fit_error": 0.6378866804805972,
         "poor_fit": true,
         "effective_controls": 3.824629752637185,
@@ -6410,9 +6554,10 @@
         "growth_ratio": 1.7428571428571429,
         "launch_phase": false,
         "count_gap": 0.07928627181086803,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.061443067082569
     },
     {
         "game_data": {
@@ -6429,7 +6574,7 @@
         "new_ratings": 182,
         "new_ratings_predicted": 32,
         "susd_effect": 149,
-        "susd_effect_rel": 0.8216178573611389,
+        "susd_effect_rel": 4.60594230569662,
         "fit_error": 0.20551777692898224,
         "poor_fit": false,
         "effective_controls": 9.064998685303667,
@@ -6459,7 +6604,8 @@
         "count_gap": 0.013088659519472292,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.6806102950125592
     },
     {
         "game_data": {
@@ -6476,7 +6622,7 @@
         "new_ratings": 114,
         "new_ratings_predicted": 71,
         "susd_effect": 42,
-        "susd_effect_rel": 0.3750239298591539,
+        "susd_effect_rel": 0.6000612627850497,
         "fit_error": 0.023021718366335545,
         "poor_fit": false,
         "effective_controls": 5.782682844662015,
@@ -6506,7 +6652,8 @@
         "count_gap": 0.02064943259997757,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.45428751719950655
     },
     {
         "game_data": {
@@ -6523,7 +6670,7 @@
         "new_ratings": 147,
         "new_ratings_predicted": 137,
         "susd_effect": 9,
-        "susd_effect_rel": 0.06761765685932543,
+        "susd_effect_rel": 0.07252138283910373,
         "fit_error": 0.09800190722849103,
         "poor_fit": false,
         "effective_controls": 9.779503651169044,
@@ -6553,7 +6700,8 @@
         "count_gap": 0.008907561600691458,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.9685711137528124
     },
     {
         "game_data": {
@@ -6570,7 +6718,7 @@
         "new_ratings": 49,
         "new_ratings_predicted": 34,
         "susd_effect": 14,
-        "susd_effect_rel": 0.2979042164042326,
+        "susd_effect_rel": 0.42430708653244287,
         "fit_error": 0.3262750632782471,
         "poor_fit": false,
         "effective_controls": 7.549962892427636,
@@ -6600,7 +6748,8 @@
         "count_gap": 0.03500467899293049,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.7502339496465247
     },
     {
         "game_data": {
@@ -6617,7 +6766,7 @@
         "new_ratings": 421,
         "new_ratings_predicted": 345,
         "susd_effect": 75,
-        "susd_effect_rel": 0.18027201095345913,
+        "susd_effect_rel": 0.21991686676837868,
         "fit_error": 0.09409216092484045,
         "poor_fit": false,
         "effective_controls": 8.722752258774634,
@@ -6647,7 +6796,8 @@
         "count_gap": 0.0066397281165720004,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.7049682890471765
     },
     {
         "game_data": {
@@ -6664,7 +6814,7 @@
         "new_ratings": 88,
         "new_ratings_predicted": 91,
         "susd_effect": -3,
-        "susd_effect_rel": -0.03682955190865882,
+        "susd_effect_rel": -0.03552131769475585,
         "fit_error": 0.2689931688950742,
         "poor_fit": false,
         "effective_controls": 5.520716094590221,
@@ -6692,7 +6842,8 @@
         "count_gap": 0.022278248467280062,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.0743982884846486
     },
     {
         "game_data": {
@@ -6709,7 +6860,7 @@
         "new_ratings": 1262,
         "new_ratings_predicted": 1467,
         "susd_effect": -205,
-        "susd_effect_rel": -0.16280285228207153,
+        "susd_effect_rel": -0.14000898945385368,
         "fit_error": 0.2388526945594178,
         "poor_fit": false,
         "effective_controls": 1.936601622869482,
@@ -6731,7 +6882,8 @@
         "count_gap": 0.07404756674695862,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 176.89963695848414
     },
     {
         "game_data": {
@@ -6748,7 +6900,7 @@
         "new_ratings": 163,
         "new_ratings_predicted": 176,
         "susd_effect": -13,
-        "susd_effect_rel": -0.08042210218830272,
+        "susd_effect_rel": -0.07443581728420273,
         "fit_error": 0.12795854279202842,
         "poor_fit": false,
         "effective_controls": 5.679013473948598,
@@ -6778,7 +6930,8 @@
         "count_gap": 0.011200893792710982,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.598607359908948
     },
     {
         "game_data": {
@@ -6795,7 +6948,7 @@
         "new_ratings": 206,
         "new_ratings_predicted": 165,
         "susd_effect": 40,
-        "susd_effect_rel": 0.19458754719609855,
+        "susd_effect_rel": 0.24159987410012884,
         "fit_error": 0.6492448362450729,
         "poor_fit": true,
         "effective_controls": 3.0682986000854853,
@@ -6819,7 +6972,8 @@
         "count_gap": 0.16697750130097014,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 31.892702748485295
     },
     {
         "game_data": {
@@ -6836,7 +6990,7 @@
         "new_ratings": 502,
         "new_ratings_predicted": 175,
         "susd_effect": 326,
-        "susd_effect_rel": 0.650681461997891,
+        "susd_effect_rel": 1.8627166646219118,
         "fit_error": 0.4711430486858833,
         "poor_fit": false,
         "effective_controls": 2.0076226782240787,
@@ -6859,7 +7013,8 @@
         "count_gap": 0.1265890742481521,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 35.57152986373074
     },
     {
         "game_data": {
@@ -6876,7 +7031,7 @@
         "new_ratings": 148,
         "new_ratings_predicted": 132,
         "susd_effect": 15,
-        "susd_effect_rel": 0.10493837529307447,
+        "susd_effect_rel": 0.11724150873682576,
         "fit_error": 0.162201174821648,
         "poor_fit": false,
         "effective_controls": 7.5100146727073005,
@@ -6906,7 +7061,8 @@
         "count_gap": 0.01659956439431695,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.3199128788633905
     },
     {
         "game_data": {
@@ -6923,7 +7079,7 @@
         "new_ratings": 385,
         "new_ratings_predicted": 242,
         "susd_effect": 142,
-        "susd_effect_rel": 0.3696949796026534,
+        "susd_effect_rel": 0.5865334522793366,
         "fit_error": 0.11114716775186817,
         "poor_fit": false,
         "effective_controls": 5.863579697820549,
@@ -6953,7 +7109,8 @@
         "count_gap": 0.015653656397815165,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.836979826924885
     },
     {
         "game_data": {
@@ -6970,7 +7127,7 @@
         "new_ratings": 12,
         "new_ratings_predicted": 12,
         "susd_effect": 0,
-        "susd_effect_rel": -0.07839110988834364,
+        "susd_effect_rel": -0.07269265220153774,
         "fit_error": 0.5714408222151952,
         "poor_fit": true,
         "effective_controls": 7.846479191971286,
@@ -6998,9 +7155,10 @@
         "growth_ratio": 1.0093509350935093,
         "launch_phase": false,
         "count_gap": 0.0663735153690555,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.1283497612739435
     },
     {
         "game_data": {
@@ -7017,7 +7175,7 @@
         "new_ratings": 618,
         "new_ratings_predicted": 886,
         "susd_effect": -268,
-        "susd_effect_rel": -0.43407724968854466,
+        "susd_effect_rel": -0.30268749454244415,
         "fit_error": 0.2579785116050548,
         "poor_fit": false,
         "effective_controls": 3.5027540588914245,
@@ -7041,7 +7199,8 @@
         "count_gap": 0.019608728502098185,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 26.589435848845138
     },
     {
         "game_data": {
@@ -7058,7 +7217,7 @@
         "new_ratings": 280,
         "new_ratings_predicted": 234,
         "susd_effect": 45,
-        "susd_effect_rel": 0.1637315415455037,
+        "susd_effect_rel": 0.19578825422651377,
         "fit_error": 0.16506827392448029,
         "poor_fit": false,
         "effective_controls": 8.992041083004072,
@@ -7088,7 +7247,8 @@
         "count_gap": 0.021007279751548022,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 9.915436042730667
     },
     {
         "game_data": {
@@ -7105,7 +7265,7 @@
         "new_ratings": 1739,
         "new_ratings_predicted": 1344,
         "susd_effect": 394,
-        "susd_effect_rel": 0.2271420356109261,
+        "susd_effect_rel": 0.29389880945391633,
         "fit_error": 0.10317503359325046,
         "poor_fit": false,
         "effective_controls": 1.0000000005397576,
@@ -7126,7 +7286,8 @@
         "count_gap": 0.04631325389558804,
         "poor_count_fit": false,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 138.05980986274795
     },
     {
         "game_data": {
@@ -7143,7 +7304,7 @@
         "new_ratings": 1131,
         "new_ratings_predicted": 578,
         "susd_effect": 552,
-        "susd_effect_rel": 0.48893318277059106,
+        "susd_effect_rel": 0.9566913098001382,
         "fit_error": 0.5752224999852089,
         "poor_fit": true,
         "effective_controls": 1.9648621295932533,
@@ -7165,7 +7326,8 @@
         "count_gap": 0.21007233476079928,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 154.61323838394827
     },
     {
         "game_data": {
@@ -7182,7 +7344,7 @@
         "new_ratings": 460,
         "new_ratings_predicted": 353,
         "susd_effect": 106,
-        "susd_effect_rel": 0.2321019409147776,
+        "susd_effect_rel": 0.30225618904581525,
         "fit_error": 0.12717911631403983,
         "poor_fit": false,
         "effective_controls": 4.65260326441815,
@@ -7208,7 +7370,8 @@
         "count_gap": 0.008471246495009757,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.811275095576693
     },
     {
         "game_data": {
@@ -7225,7 +7388,7 @@
         "new_ratings": 75,
         "new_ratings_predicted": 50,
         "susd_effect": 24,
-        "susd_effect_rel": 0.3244132636898939,
+        "susd_effect_rel": 0.4801948384329775,
         "fit_error": 0.22046367615053963,
         "poor_fit": false,
         "effective_controls": 6.79492182392022,
@@ -7254,7 +7417,8 @@
         "count_gap": 0.013697732337251089,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.397168698399611
     },
     {
         "game_data": {
@@ -7271,7 +7435,7 @@
         "new_ratings": 2358,
         "new_ratings_predicted": 307,
         "susd_effect": 2050,
-        "susd_effect_rel": 0.8695219669338133,
+        "susd_effect_rel": 6.664125343556779,
         "fit_error": 1.4363202936273791,
         "poor_fit": true,
         "effective_controls": 1.861751134993106,
@@ -7293,7 +7457,8 @@
         "count_gap": 0.513913043606949,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": true
+        "other_review_in_window": true,
+        "count_gap_ratings": 363.33652183011293
     },
     {
         "game_data": {
@@ -7310,7 +7475,7 @@
         "new_ratings": 2154,
         "new_ratings_predicted": 189,
         "susd_effect": 1964,
-        "susd_effect_rel": 0.9117920148561007,
+        "susd_effect_rel": 10.3368421052656,
         "fit_error": 1.3008153629103738,
         "poor_fit": true,
         "effective_controls": 1.00000000000044,
@@ -7331,7 +7496,8 @@
         "count_gap": 0.6853188695185202,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": true
+        "other_review_in_window": true,
+        "count_gap_ratings": 794.2845697719648
     },
     {
         "game_data": {
@@ -7348,7 +7514,7 @@
         "new_ratings": 1248,
         "new_ratings_predicted": 1009,
         "susd_effect": 238,
-        "susd_effect_rel": 0.19110259314918318,
+        "susd_effect_rel": 0.23625071799052982,
         "fit_error": 0.09397384797651004,
         "poor_fit": false,
         "effective_controls": 2.4839736696756445,
@@ -7374,7 +7540,8 @@
         "count_gap": 0.008221783780524464,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 11.954473616882572
     },
     {
         "game_data": {
@@ -7391,7 +7558,7 @@
         "new_ratings": 155,
         "new_ratings_predicted": 172,
         "susd_effect": -17,
-        "susd_effect_rel": -0.11013575456757632,
+        "susd_effect_rel": -0.09920926707786,
         "fit_error": 0.19798475577511457,
         "poor_fit": false,
         "effective_controls": 4.519170519860241,
@@ -7418,7 +7585,8 @@
         "count_gap": 0.015588582187037977,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.021854204255798
     },
     {
         "game_data": {
@@ -7435,7 +7603,7 @@
         "new_ratings": 739,
         "new_ratings_predicted": 638,
         "susd_effect": 100,
-        "susd_effect_rel": 0.13635103315963248,
+        "susd_effect_rel": 0.15787783971822306,
         "fit_error": 0.10640331220761166,
         "poor_fit": false,
         "effective_controls": 6.4901646004612665,
@@ -7464,7 +7632,8 @@
         "count_gap": 0.013490764312546878,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 12.465466224793316
     },
     {
         "game_data": {
@@ -7481,7 +7650,7 @@
         "new_ratings": 150,
         "new_ratings_predicted": 118,
         "susd_effect": 31,
-        "susd_effect_rel": 0.2124961370815523,
+        "susd_effect_rel": 0.26983504092799343,
         "fit_error": 0.10786091821646747,
         "poor_fit": false,
         "effective_controls": 4.1715494000842845,
@@ -7506,9 +7675,10 @@
         "growth_ratio": 3.2580645161290325,
         "launch_phase": true,
         "count_gap": 0.0510422934148225,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.5729605390375747
     },
     {
         "game_data": {
@@ -7525,7 +7695,7 @@
         "new_ratings": 249,
         "new_ratings_predicted": 33,
         "susd_effect": 215,
-        "susd_effect_rel": 0.8639770810899264,
+        "susd_effect_rel": 6.351702257331441,
         "fit_error": 0.3568625352288374,
         "poor_fit": false,
         "effective_controls": 2.873455448904438,
@@ -7547,9 +7717,10 @@
         "growth_ratio": 1.8709677419354838,
         "launch_phase": false,
         "count_gap": 0.12393123610860222,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.34614337493226
     },
     {
         "game_data": {
@@ -7566,7 +7737,7 @@
         "new_ratings": 341,
         "new_ratings_predicted": 327,
         "susd_effect": 13,
-        "susd_effect_rel": 0.039450364960657014,
+        "susd_effect_rel": 0.04107061574079009,
         "fit_error": 0.1322759865518524,
         "poor_fit": false,
         "effective_controls": 6.567361990488365,
@@ -7596,7 +7767,8 @@
         "count_gap": 0.009053870226972403,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.0692620069436445
     },
     {
         "game_data": {
@@ -7613,7 +7785,7 @@
         "new_ratings": 237,
         "new_ratings_predicted": 104,
         "susd_effect": 132,
-        "susd_effect_rel": 0.5604611900103991,
+        "susd_effect_rel": 1.275111952056427,
         "fit_error": 0.14346461187278234,
         "poor_fit": false,
         "effective_controls": 9.137281027802977,
@@ -7643,7 +7815,8 @@
         "count_gap": 0.014396302355770088,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.3964413285096986
     },
     {
         "game_data": {
@@ -7660,7 +7833,7 @@
         "new_ratings": 301,
         "new_ratings_predicted": 209,
         "susd_effect": 91,
-        "susd_effect_rel": 0.30532662327232984,
+        "susd_effect_rel": 0.439525442461322,
         "fit_error": 0.5820515191036727,
         "poor_fit": true,
         "effective_controls": 3.6511861747616625,
@@ -7684,7 +7857,8 @@
         "count_gap": 0.0698213752959346,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 7.051958904889395
     },
     {
         "game_data": {
@@ -7701,7 +7875,7 @@
         "new_ratings": 3094,
         "new_ratings_predicted": 1484,
         "susd_effect": 1609,
-        "susd_effect_rel": 0.5202750090236816,
+        "susd_effect_rel": 1.0845276331442255,
         "fit_error": 1.2145252638264643,
         "poor_fit": true,
         "effective_controls": 1.6199838111882607,
@@ -7723,7 +7897,8 @@
         "count_gap": 0.48614327115141526,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 826.9297042285574
     },
     {
         "game_data": {
@@ -7740,7 +7915,7 @@
         "new_ratings": 17,
         "new_ratings_predicted": 9,
         "susd_effect": 7,
-        "susd_effect_rel": 0.43331552559761505,
+        "susd_effect_rel": 0.7646504274792099,
         "fit_error": 0.35125530631106944,
         "poor_fit": false,
         "effective_controls": 4.32224277293355,
@@ -7763,9 +7938,10 @@
         "growth_ratio": 1.6,
         "launch_phase": false,
         "count_gap": 0.07569805610313685,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.6812825049282316
     },
     {
         "game_data": {
@@ -7782,7 +7958,7 @@
         "new_ratings": 1688,
         "new_ratings_predicted": 1113,
         "susd_effect": 574,
-        "susd_effect_rel": 0.34032956690077254,
+        "susd_effect_rel": 0.5159084746330904,
         "fit_error": 0.3407302800289649,
         "poor_fit": false,
         "effective_controls": 1.9961782003793742,
@@ -7804,7 +7980,8 @@
         "count_gap": 0.02155146314922535,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 19.05149342391521
     },
     {
         "game_data": {
@@ -7821,7 +7998,7 @@
         "new_ratings": 1093,
         "new_ratings_predicted": 688,
         "susd_effect": 404,
-        "susd_effect_rel": 0.37030783364246894,
+        "susd_effect_rel": 0.5880775614289808,
         "fit_error": 0.26702541170097605,
         "poor_fit": false,
         "effective_controls": 1.9692355592903197,
@@ -7843,7 +8020,8 @@
         "count_gap": 0.1302667669875472,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 82.06806320215473
     },
     {
         "game_data": {
@@ -7860,7 +8038,7 @@
         "new_ratings": 447,
         "new_ratings_predicted": 57,
         "susd_effect": 389,
-        "susd_effect_rel": 0.8712411777221492,
+        "susd_effect_rel": 6.766458113775559,
         "fit_error": 0.3386053717357619,
         "poor_fit": false,
         "effective_controls": 3.4421522819665213,
@@ -7885,7 +8063,8 @@
         "count_gap": 0.03287436197325905,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.991566939566573
     },
     {
         "game_data": {
@@ -7902,7 +8081,7 @@
         "new_ratings": 92,
         "new_ratings_predicted": 82,
         "susd_effect": 9,
-        "susd_effect_rel": 0.10266070809498234,
+        "susd_effect_rel": 0.11440567578071557,
         "fit_error": 0.2850866014595612,
         "poor_fit": false,
         "effective_controls": 6.5033411561252885,
@@ -7931,7 +8110,8 @@
         "count_gap": 0.015642709765462014,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.9396960109172898
     },
     {
         "game_data": {
@@ -7948,7 +8128,7 @@
         "new_ratings": 116,
         "new_ratings_predicted": 129,
         "susd_effect": -13,
-        "susd_effect_rel": -0.11623760096673236,
+        "susd_effect_rel": -0.1041333859978048,
         "fit_error": 0.15809017908568151,
         "poor_fit": false,
         "effective_controls": 7.1791479674524235,
@@ -7978,7 +8158,8 @@
         "count_gap": 0.010694340620176854,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.224422848996786
     },
     {
         "game_data": {
@@ -7995,7 +8176,7 @@
         "new_ratings": 362,
         "new_ratings_predicted": 393,
         "susd_effect": -31,
-        "susd_effect_rel": -0.08601624792705914,
+        "susd_effect_rel": -0.07920346319978475,
         "fit_error": 0.15825929644146755,
         "poor_fit": false,
         "effective_controls": 3.167380617202545,
@@ -8019,7 +8200,8 @@
         "count_gap": 0.013485534833937506,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 10.788427867150006
     },
     {
         "game_data": {
@@ -8036,7 +8218,7 @@
         "new_ratings": 100,
         "new_ratings_predicted": 58,
         "susd_effect": 41,
-        "susd_effect_rel": 0.4117624144959314,
+        "susd_effect_rel": 0.6999933779190369,
         "fit_error": 0.168200175199612,
         "poor_fit": false,
         "effective_controls": 6.6847552332226305,
@@ -8066,7 +8248,8 @@
         "count_gap": 0.018128051876759543,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.2841345364717025
     },
     {
         "game_data": {
@@ -8083,7 +8266,7 @@
         "new_ratings": 592,
         "new_ratings_predicted": 876,
         "susd_effect": -284,
-        "susd_effect_rel": -0.4805187068701509,
+        "susd_effect_rel": -0.324561050556381,
         "fit_error": 0.12640342114605974,
         "poor_fit": false,
         "effective_controls": 3.2122666102476694,
@@ -8108,7 +8291,8 @@
         "count_gap": 0.00837295161326183,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 15.607181807120051
     },
     {
         "game_data": {
@@ -8125,7 +8309,7 @@
         "new_ratings": 248,
         "new_ratings_predicted": 186,
         "susd_effect": 61,
-        "susd_effect_rel": 0.24637240760317664,
+        "susd_effect_rel": 0.3269153227519422,
         "fit_error": 0.1568515133466743,
         "poor_fit": false,
         "effective_controls": 7.249260821273122,
@@ -8155,7 +8339,8 @@
         "count_gap": 0.00989123939903849,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.214652804687509
     },
     {
         "game_data": {
@@ -8172,7 +8357,7 @@
         "new_ratings": 275,
         "new_ratings_predicted": 157,
         "susd_effect": 117,
-        "susd_effect_rel": 0.4270270164940741,
+        "susd_effect_rel": 0.7452829867844154,
         "fit_error": 0.10015510546445178,
         "poor_fit": false,
         "effective_controls": 6.567431775234514,
@@ -8200,7 +8385,8 @@
         "count_gap": 0.010239177611902186,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.204862592525384
     },
     {
         "game_data": {
@@ -8217,7 +8403,7 @@
         "new_ratings": 76,
         "new_ratings_predicted": 32,
         "susd_effect": 43,
-        "susd_effect_rel": 0.5724075834379027,
+        "susd_effect_rel": 1.3386757137559628,
         "fit_error": 0.31367003726756604,
         "poor_fit": false,
         "effective_controls": 7.9581355180873,
@@ -8247,7 +8433,8 @@
         "count_gap": 0.04020779454367382,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.6887273708343005
     },
     {
         "game_data": {
@@ -8264,7 +8451,7 @@
         "new_ratings": 26,
         "new_ratings_predicted": 7,
         "susd_effect": 18,
-        "susd_effect_rel": 0.7222902326361111,
+        "susd_effect_rel": 2.6008816308202776,
         "fit_error": 0.5746588689587303,
         "poor_fit": true,
         "effective_controls": 9.128413583520688,
@@ -8292,9 +8479,10 @@
         "growth_ratio": 1.1636363636363636,
         "launch_phase": false,
         "count_gap": 0.05241279885637079,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 0.4717151897073371
     },
     {
         "game_data": {
@@ -8311,7 +8499,7 @@
         "new_ratings": 284,
         "new_ratings_predicted": 99,
         "susd_effect": 184,
-        "susd_effect_rel": 0.6495560200722228,
+        "susd_effect_rel": 1.8535231228856879,
         "fit_error": 0.22687890478668765,
         "poor_fit": false,
         "effective_controls": 6.217007285336936,
@@ -8341,7 +8529,8 @@
         "count_gap": 0.014829870328461335,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.1503311976268935
     },
     {
         "game_data": {
@@ -8358,7 +8547,7 @@
         "new_ratings": 422,
         "new_ratings_predicted": 414,
         "susd_effect": 7,
-        "susd_effect_rel": 0.016952288633065454,
+        "susd_effect_rel": 0.017244624484698896,
         "fit_error": 0.12111857733766923,
         "poor_fit": false,
         "effective_controls": 2.5579741976875328,
@@ -8385,7 +8574,8 @@
         "count_gap": 0.021270707942303967,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 13.71960662278606
     },
     {
         "game_data": {
@@ -8402,7 +8592,7 @@
         "new_ratings": 697,
         "new_ratings_predicted": 269,
         "susd_effect": 427,
-        "susd_effect_rel": 0.6140515214881215,
+        "susd_effect_rel": 1.5910194123727384,
         "fit_error": 0.22241359360468396,
         "poor_fit": false,
         "effective_controls": 3.086190041384279,
@@ -8428,7 +8618,8 @@
         "count_gap": 0.025416911218327662,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 13.242210744748713
     },
     {
         "game_data": {
@@ -8445,7 +8636,7 @@
         "new_ratings": 92,
         "new_ratings_predicted": 61,
         "susd_effect": 30,
-        "susd_effect_rel": 0.33055045943988187,
+        "susd_effect_rel": 0.493764562394524,
         "fit_error": 0.26830788609877276,
         "poor_fit": false,
         "effective_controls": 6.887478207561876,
@@ -8475,7 +8666,8 @@
         "count_gap": 0.026249633719546344,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.598713738235088
     },
     {
         "game_data": {
@@ -8492,7 +8684,7 @@
         "new_ratings": 2042,
         "new_ratings_predicted": 965,
         "susd_effect": 1076,
-        "susd_effect_rel": 0.5274240940253219,
+        "susd_effect_rel": 1.116062176165161,
         "fit_error": 0.9351453655561781,
         "poor_fit": true,
         "effective_controls": 1.0,
@@ -8513,7 +8705,8 @@
         "count_gap": 0.5150042251768413,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1127.3442489121055
     },
     {
         "game_data": {
@@ -8530,7 +8723,7 @@
         "new_ratings": 631,
         "new_ratings_predicted": 28,
         "susd_effect": 602,
-        "susd_effect_rel": 0.9549572392298032,
+        "susd_effect_rel": 21.201125839108567,
         "fit_error": 0.6540901589903089,
         "poor_fit": true,
         "effective_controls": 4.751895865266679,
@@ -8556,9 +8749,10 @@
         "growth_ratio": 1.2147651006711409,
         "launch_phase": false,
         "count_gap": 0.07661805539101987,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 2.451777772512636
     },
     {
         "game_data": {
@@ -8575,7 +8769,7 @@
         "new_ratings": 327,
         "new_ratings_predicted": 236,
         "susd_effect": 90,
-        "susd_effect_rel": 0.27527967776225926,
+        "susd_effect_rel": 0.3798426362769432,
         "fit_error": 0.15064860358137017,
         "poor_fit": false,
         "effective_controls": 5.27927801908104,
@@ -8605,7 +8799,8 @@
         "count_gap": 0.010022021289922996,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 3.6480157495319703
     },
     {
         "game_data": {
@@ -8622,7 +8817,7 @@
         "new_ratings": 1028,
         "new_ratings_predicted": 594,
         "susd_effect": 433,
-        "susd_effect_rel": 0.42187078519070137,
+        "susd_effect_rel": 0.7297171192600247,
         "fit_error": 0.5880973476451632,
         "poor_fit": true,
         "effective_controls": 1.1829554865651373,
@@ -8644,7 +8839,8 @@
         "count_gap": 0.16616463450000216,
         "poor_count_fit": true,
         "few_controls": true,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 393.9763483995051
     },
     {
         "game_data": {
@@ -8661,7 +8857,7 @@
         "new_ratings": 1274,
         "new_ratings_predicted": 1232,
         "susd_effect": 41,
-        "susd_effect_rel": 0.03247678677935412,
+        "susd_effect_rel": 0.033566932902050914,
         "fit_error": 0.11316471627149909,
         "poor_fit": false,
         "effective_controls": 3.142157004515596,
@@ -8685,7 +8881,8 @@
         "count_gap": 0.017818551418197152,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 27.40493208118722
     },
     {
         "game_data": {
@@ -8702,7 +8899,7 @@
         "new_ratings": 271,
         "new_ratings_predicted": 116,
         "susd_effect": 154,
-        "susd_effect_rel": 0.5709707252508669,
+        "susd_effect_rel": 1.3308432754029,
         "fit_error": 0.28782068293647184,
         "poor_fit": false,
         "effective_controls": 4.587400158539238,
@@ -8730,7 +8927,8 @@
         "count_gap": 0.028940642837797136,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.209315710803485
     },
     {
         "game_data": {
@@ -8747,7 +8945,7 @@
         "new_ratings": 300,
         "new_ratings_predicted": 230,
         "susd_effect": 69,
-        "susd_effect_rel": 0.23079720329708986,
+        "susd_effect_rel": 0.3000472752912141,
         "fit_error": 0.11381502966311287,
         "poor_fit": false,
         "effective_controls": 6.642165574588492,
@@ -8777,7 +8975,8 @@
         "count_gap": 0.012289037102800694,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 5.235129805793096
     },
     {
         "game_data": {
@@ -8794,7 +8993,7 @@
         "new_ratings": 808,
         "new_ratings_predicted": 763,
         "susd_effect": 44,
-        "susd_effect_rel": 0.05540893539692618,
+        "susd_effect_rel": 0.05865917800123331,
         "fit_error": 0.06827500908866485,
         "poor_fit": false,
         "effective_controls": 4.4408111471221074,
@@ -8822,7 +9021,8 @@
         "count_gap": 0.0042460956712962105,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 7.290546267615593
     },
     {
         "game_data": {
@@ -8839,7 +9039,7 @@
         "new_ratings": 455,
         "new_ratings_predicted": 442,
         "susd_effect": 12,
-        "susd_effect_rel": 0.027199406769056453,
+        "susd_effect_rel": 0.027959899447346753,
         "fit_error": 0.13527025624831718,
         "poor_fit": false,
         "effective_controls": 4.0522721386918805,
@@ -8865,7 +9065,8 @@
         "count_gap": 0.012930406831607228,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 11.339966791319538
     },
     {
         "game_data": {
@@ -8882,7 +9083,7 @@
         "new_ratings": 110,
         "new_ratings_predicted": 45,
         "susd_effect": 64,
-        "susd_effect_rel": 0.5840170239050916,
+        "susd_effect_rel": 1.4039445301046298,
         "fit_error": 0.18682878290783597,
         "poor_fit": false,
         "effective_controls": 7.126713945446914,
@@ -8912,7 +9113,8 @@
         "count_gap": 0.021029144254394665,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.89262298289552
     },
     {
         "game_data": {
@@ -8929,7 +9131,7 @@
         "new_ratings": 147,
         "new_ratings_predicted": 119,
         "susd_effect": 27,
-        "susd_effect_rel": 0.1861318389129445,
+        "susd_effect_rel": 0.22870023403340248,
         "fit_error": 0.18562091208324627,
         "poor_fit": false,
         "effective_controls": 6.737705366964652,
@@ -8959,7 +9161,8 @@
         "count_gap": 0.02431638872284977,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 4.27968441522156
     },
     {
         "game_data": {
@@ -8976,7 +9179,7 @@
         "new_ratings": 39,
         "new_ratings_predicted": 21,
         "susd_effect": 17,
-        "susd_effect_rel": 0.455894811135681,
+        "susd_effect_rel": 0.8378799181960482,
         "fit_error": 0.273371726243729,
         "poor_fit": false,
         "effective_controls": 8.071514875200037,
@@ -9006,7 +9209,8 @@
         "count_gap": 0.03144462314521408,
         "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.163451056372921
     },
     {
         "game_data": {
@@ -9023,7 +9227,7 @@
         "new_ratings": 337,
         "new_ratings_predicted": 205,
         "susd_effect": 131,
-        "susd_effect_rel": 0.39059647964639777,
+        "susd_effect_rel": 0.6409488403016721,
         "fit_error": 0.3432815669786024,
         "poor_fit": false,
         "effective_controls": 2.1881497268111505,
@@ -9047,7 +9251,8 @@
         "count_gap": 0.05622720680552842,
         "poor_count_fit": true,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 8.040490573190564
     },
     {
         "game_data": {
@@ -9064,7 +9269,7 @@
         "new_ratings": 120,
         "new_ratings_predicted": 44,
         "susd_effect": 75,
-        "susd_effect_rel": 0.6292022778105691,
+        "susd_effect_rel": 1.696888195794057,
         "fit_error": 0.3099418026258267,
         "poor_fit": false,
         "effective_controls": 4.224086915485044,
@@ -9092,8 +9297,9 @@
         "growth_ratio": 1.2891566265060241,
         "launch_phase": false,
         "count_gap": 0.058460104819551585,
-        "poor_count_fit": true,
+        "poor_count_fit": false,
         "few_controls": false,
-        "other_review_in_window": false
+        "other_review_in_window": false,
+        "count_gap_ratings": 1.403042515669238
     }
 ]
