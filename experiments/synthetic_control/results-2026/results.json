@@ -36,7 +36,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "73439_YG0MnV8kfhg_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0326312666864432,
+        "launch_phase": false,
+        "count_gap": 0.038094606930849234,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -70,7 +76,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "177736_KQDxV3hAfic_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 5.482905982905983,
+        "launch_phase": true,
+        "count_gap": 0.05290146772361112,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -103,7 +115,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "205637_3WA16gyRZyY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 15.364102564102565,
+        "launch_phase": true,
+        "count_gap": 0.03571873100692031,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -136,7 +154,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "169786_Gbakt8dfV9w_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.502495632642875,
+        "launch_phase": false,
+        "count_gap": 0.012662876524295858,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -177,7 +201,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "182694_6P9NZCSiS7w_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1994535519125684,
+        "launch_phase": false,
+        "count_gap": 0.010936137727455802,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -218,7 +248,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 16,
         "plot_path_effect": "199478_EgX6l8HX16M_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.8906605922551254,
+        "launch_phase": false,
+        "count_gap": 0.011194410796504255,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -259,7 +295,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 97,
         "plot_path_effect": "126100_lXuhJ2T6h8Q_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.4639175257731958,
+        "launch_phase": false,
+        "count_gap": 0.015480882768812255,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -297,7 +339,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "193738_isUYgwCPHxA_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.6531314521679283,
+        "launch_phase": false,
+        "count_gap": 0.01289729092547255,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -336,7 +384,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "206718_4XwGXGiQKTU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.375,
+        "launch_phase": true,
+        "count_gap": 0.014160491949381404,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -373,7 +427,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "54138_CElzUejyO_Y_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0322168243416006,
+        "launch_phase": false,
+        "count_gap": 0.018185851784127037,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -414,7 +474,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "42_0Jl_ensO_UY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0162796504369538,
+        "launch_phase": false,
+        "count_gap": 0.00830367350618329,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -446,7 +512,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "195421_3ZkQZtptE4w_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 16.0,
+        "launch_phase": true,
+        "count_gap": 0.4808439180018472,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -478,7 +550,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "167791_TiswoYwwjnI_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.4699638118214717,
+        "launch_phase": false,
+        "count_gap": 0.22722707317493288,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -511,7 +589,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 90,
         "plot_path_effect": "219513_K6IR5aXlQx8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 9.862903225806452,
+        "launch_phase": true,
+        "count_gap": 0.07761973262848816,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -544,7 +628,13 @@
         "placebo_games": 50,
         "placebo_larger_effect": 49,
         "plot_path_effect": "192455_7w0MmgJLA3o_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 7.364864864864865,
+        "launch_phase": true,
+        "count_gap": 0.15635457630967642,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -585,7 +675,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 2,
         "plot_path_effect": "171623_cwVVMkjPkq4_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0785593934288122,
+        "launch_phase": false,
+        "count_gap": 0.01733995342048414,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -617,7 +713,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "221107_H7snoxvZ4Oo_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 8.133333333333333,
+        "launch_phase": true,
+        "count_gap": 0.18970050648200346,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -654,7 +756,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "233078_PLybps39ZwM_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 7.933333333333334,
+        "launch_phase": true,
+        "count_gap": 0.02805109793589581,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -687,7 +795,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "230802_NK73VT0oFZM_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 40.266666666666666,
+        "launch_phase": true,
+        "count_gap": 0.08194265455126437,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -720,7 +834,13 @@
         "placebo_games": 80,
         "placebo_larger_effect": 0,
         "plot_path_effect": "174430_mKc5XhvkC8M_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.5879549393414212,
+        "launch_phase": false,
+        "count_gap": 0.15108525228396086,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -761,7 +881,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "129736_u1fGg-MKMVU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0660501981505945,
+        "launch_phase": false,
+        "count_gap": 0.02654591861361998,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -801,7 +927,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 45,
         "plot_path_effect": "2655_szmcsO9ZCpo_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0347953354421415,
+        "launch_phase": false,
+        "count_gap": 0.008166756083639315,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -842,7 +974,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "202426_DLOjWyr6Qx4_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.11336032388664,
+        "launch_phase": true,
+        "count_gap": 0.01958627253238005,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -883,7 +1021,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "197443_hTeUx5ZiATc_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1809598741148701,
+        "launch_phase": false,
+        "count_gap": 0.010423570974810257,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -920,7 +1064,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "175324_8a9oNOjI8V4_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 4.25668449197861,
+        "launch_phase": true,
+        "count_gap": 0.010212527598409446,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -961,7 +1111,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 47,
         "plot_path_effect": "201825_5YFQVKDh7Qk_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.8381201044386424,
+        "launch_phase": false,
+        "count_gap": 0.006209223292183157,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1002,7 +1158,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 8,
         "plot_path_effect": "209778_qZZQJX1cz64_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3133423180592991,
+        "launch_phase": false,
+        "count_gap": 0.004478298971219977,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1043,7 +1205,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 98,
         "plot_path_effect": "204516_ZO_AMHWSwto_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3976311336717429,
+        "launch_phase": false,
+        "count_gap": 0.01910410289091572,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1083,7 +1251,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "223740_VYR1x_Yys5E_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.4807692307692308,
+        "launch_phase": false,
+        "count_gap": 0.04078170358028968,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1122,7 +1296,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 68,
         "plot_path_effect": "115746_MvgooNB8Ck0_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0600647249190938,
+        "launch_phase": false,
+        "count_gap": 0.012234153781137925,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1163,7 +1343,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "154825_gVKRqF0kQB0_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0674460431654675,
+        "launch_phase": false,
+        "count_gap": 0.057413409122346395,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1204,7 +1390,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "26990_88xO8wtMyoM_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0096359743040686,
+        "launch_phase": false,
+        "count_gap": 0.03651483337926255,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1245,7 +1437,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "232918_v8xue0JDT7Q_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2098159509202453,
+        "launch_phase": false,
+        "count_gap": 0.009241089174054905,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1277,7 +1475,13 @@
         "placebo_games": 73,
         "placebo_larger_effect": 2,
         "plot_path_effect": "242804_UGjBrQk4ekw_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 9.419354838709678,
+        "launch_phase": true,
+        "count_gap": 0.18548563757967637,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1318,7 +1522,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 92,
         "plot_path_effect": "172287_B2UwUF4mGf8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0856099110546378,
+        "launch_phase": false,
+        "count_gap": 0.004129363528074876,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1352,7 +1562,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "233867_nCe424Ty2qE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 4.404669260700389,
+        "launch_phase": true,
+        "count_gap": 0.039752559123150184,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1385,7 +1601,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "224517_e3efv2HkjDI_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 21.90277777777778,
+        "launch_phase": true,
+        "count_gap": 0.018987172527094767,
+        "poor_count_fit": false,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1426,7 +1648,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 41,
         "plot_path_effect": "186904_5sgcmgkJA1Y_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.032258064516129,
+        "launch_phase": false,
+        "count_gap": 2.5121479338940403e-15,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1458,7 +1686,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "257501_rRYst-Roqsg_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 15.771604938271604,
+        "launch_phase": true,
+        "count_gap": 0.39102551241773026,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1498,7 +1732,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "242639_-6_Sjfu1EEg_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 15.32258064516129,
+        "launch_phase": true,
+        "count_gap": 0.009671940490915108,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1532,7 +1772,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "244521_03eoXKp7L7M_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.2941176470588234,
+        "launch_phase": true,
+        "count_gap": 0.19990986481539505,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1573,7 +1819,13 @@
         "placebo_games": 56,
         "placebo_larger_effect": 2,
         "plot_path_effect": "1116_UOWsAjp0TWQ_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0153846153846153,
+        "launch_phase": false,
+        "count_gap": 0.03448143860421947,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1614,7 +1866,13 @@
         "placebo_games": 80,
         "placebo_larger_effect": 6,
         "plot_path_effect": "25574_hxxaUpXZ-mY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.014070351758794,
+        "launch_phase": false,
+        "count_gap": 0.06380697815740514,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1655,7 +1913,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "240980_ImcG8sC7qT4_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.152046783625731,
+        "launch_phase": false,
+        "count_gap": 0.0538173313937449,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1696,7 +1960,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "92415_Lu_IgiU4lh8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0700088339222615,
+        "launch_phase": false,
+        "count_gap": 0.011681331083164432,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1735,7 +2005,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 98,
         "plot_path_effect": "250458_OG2JCYFDsS8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.4129400570884871,
+        "launch_phase": false,
+        "count_gap": 0.02299355387462684,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1772,7 +2048,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "239188_V0jTMf57gAw_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.4137719028588995,
+        "launch_phase": false,
+        "count_gap": 0.008906806580272287,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1806,7 +2088,13 @@
         "placebo_games": 55,
         "placebo_larger_effect": 55,
         "plot_path_effect": "222514_cIjeDoQ2C4w_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 5.7243589743589745,
+        "launch_phase": true,
+        "count_gap": 0.02133934898889616,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1846,7 +2134,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "521_XMKzeg78peg_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0171013253527148,
+        "launch_phase": false,
+        "count_gap": 0.02483081065352922,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1879,7 +2173,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "256730_mfDuCGD4lIU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 7.409090909090909,
+        "launch_phase": true,
+        "count_gap": 0.18399795119259557,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1919,7 +2219,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "192135_Gr43RVRtv8s_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1445039110745163,
+        "launch_phase": false,
+        "count_gap": 0.01903969799168251,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -1960,7 +2266,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "2398_X2Ha5eMhp4U_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0147267063154914,
+        "launch_phase": false,
+        "count_gap": 0.01002569760536771,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2001,7 +2313,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "432_QQMMfyUhFLU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.028106701366298,
+        "launch_phase": false,
+        "count_gap": 0.005888666885733901,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2041,7 +2359,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 8,
         "plot_path_effect": "127023_CxJt0oKpk5k_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0335570469798658,
+        "launch_phase": false,
+        "count_gap": 0.010777603233435736,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2081,7 +2405,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "5217_KjXXLCQS48E_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0138888888888888,
+        "launch_phase": false,
+        "count_gap": 0.03168907183080437,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2122,7 +2452,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "255037_C_tOQ84adic_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3080808080808082,
+        "launch_phase": false,
+        "count_gap": 0.031075275341392553,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2157,7 +2493,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 97,
         "plot_path_effect": "283355_O6BKjk_2UTE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.78125,
+        "launch_phase": false,
+        "count_gap": 0.09476128342902092,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2196,7 +2538,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "15712_I2UMv5Jk8JQ_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0070175438596491,
+        "launch_phase": false,
+        "count_gap": 0.09825564812243354,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2237,7 +2585,13 @@
         "placebo_games": 56,
         "placebo_larger_effect": 0,
         "plot_path_effect": "236305_7qAa9WpiBBU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1573033707865168,
+        "launch_phase": false,
+        "count_gap": 0.0560799088405466,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2278,7 +2632,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 87,
         "plot_path_effect": "222509_3H9me6iiZUk_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.166188197767145,
+        "launch_phase": false,
+        "count_gap": 0.005685046084867933,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2319,7 +2679,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 64,
         "plot_path_effect": "218479_DRU9vS-pU_8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1425661914460286,
+        "launch_phase": false,
+        "count_gap": 0.013997723958667569,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2360,7 +2726,13 @@
         "placebo_games": 48,
         "placebo_larger_effect": 0,
         "plot_path_effect": "262547_9zUQklAZMa4_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3333333333333333,
+        "launch_phase": false,
+        "count_gap": 0.04622130268206509,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2395,7 +2767,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "269207_vUcfy6U3W3Q_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.1188369152970923,
+        "launch_phase": true,
+        "count_gap": 0.08826514486073986,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2436,7 +2814,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "165722_ZTpPzAzzwyU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0980629539951574,
+        "launch_phase": false,
+        "count_gap": 0.011521713819935922,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2477,7 +2861,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 4,
         "plot_path_effect": "139976_yJGDjt3i7wg_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0398182789951897,
+        "launch_phase": false,
+        "count_gap": 0.018970453360332096,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2514,7 +2904,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "268864_TssB-ZTtlys_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.969758064516129,
+        "launch_phase": false,
+        "count_gap": 0.008623830257936517,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2551,7 +2947,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "253499_dYBf_BAZBH8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.3333333333333335,
+        "launch_phase": true,
+        "count_gap": 0.032878876016258544,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2584,7 +2986,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "285774_MRl70CQy83A_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 18.60112359550562,
+        "launch_phase": true,
+        "count_gap": 0.04737740150896876,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2622,7 +3030,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 94,
         "plot_path_effect": "287954_Vjiv814Z6E0_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 8.112195121951219,
+        "launch_phase": true,
+        "count_gap": 0.01118066633476953,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2663,7 +3077,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "245655_XaTHH7xDRqE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.8366013071895426,
+        "launch_phase": true,
+        "count_gap": 0.009527355186463925,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2704,7 +3124,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 54,
         "plot_path_effect": "184921_ctRD4gbmBJg_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.114524596538985,
+        "launch_phase": false,
+        "count_gap": 0.007151437962454605,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2740,7 +3166,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 70,
         "plot_path_effect": "167355_SKbEBrWjWzY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3394992526158445,
+        "launch_phase": false,
+        "count_gap": 0.008311452455799796,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2781,7 +3213,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "274637_H00TOCodVgI_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.942363112391931,
+        "launch_phase": false,
+        "count_gap": 0.035637928734964776,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2820,7 +3258,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 99,
         "plot_path_effect": "262543_KuL_R60_320_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 10.128,
+        "launch_phase": true,
+        "count_gap": 0.015297349264987029,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2861,7 +3305,13 @@
         "placebo_games": 41,
         "placebo_larger_effect": 0,
         "plot_path_effect": "161880_YqhE2CmaC_o_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.135135135135135,
+        "launch_phase": false,
+        "count_gap": 0.03055749866953737,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2902,7 +3352,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "274364_9zEt-QCqRTw_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.4782608695652173,
+        "launch_phase": false,
+        "count_gap": 0.012973851879608646,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2939,7 +3395,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 23,
         "plot_path_effect": "267304_5pBXSGZtS5E_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2988505747126438,
+        "launch_phase": false,
+        "count_gap": 0.15896464068572427,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -2972,7 +3434,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "266192_JQnCvlfMvXY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1616659550518185,
+        "launch_phase": false,
+        "count_gap": 0.21886802351249493,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3013,7 +3481,13 @@
         "placebo_games": 60,
         "placebo_larger_effect": 0,
         "plot_path_effect": "265031_auA3W-SebuE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1805555555555556,
+        "launch_phase": false,
+        "count_gap": 0.07434554612789478,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3052,7 +3526,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 2,
         "plot_path_effect": "118048_qinm6jklmr8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0686593406593408,
+        "launch_phase": false,
+        "count_gap": 0.004183664646114373,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3091,7 +3571,13 @@
         "placebo_games": 64,
         "placebo_larger_effect": 0,
         "plot_path_effect": "275916_Zh9Q8HYkJK8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.208955223880597,
+        "launch_phase": false,
+        "count_gap": 0.057166144821696636,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3132,7 +3618,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "188_RRBjN8empIs_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0150467089781074,
+        "launch_phase": false,
+        "count_gap": 0.009081132488811091,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3172,7 +3664,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "276498_OJL4rDsGxiQ_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3517587939698492,
+        "launch_phase": false,
+        "count_gap": 0.03897232307632422,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3209,7 +3707,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "314040_wi2GSg_0vUE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.0833333333333335,
+        "launch_phase": true,
+        "count_gap": 0.12905566082208692,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3249,7 +3753,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 11,
         "plot_path_effect": "225694_jcM3Y9KchMs_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0733444629938786,
+        "launch_phase": false,
+        "count_gap": 0.008630800764078244,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3290,7 +3800,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "67877_5L2-RY_oNk0_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0246671887235708,
+        "launch_phase": false,
+        "count_gap": 0.019500044783500422,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3331,7 +3847,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 59,
         "plot_path_effect": "249259_DPolXluA53A_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1627146361406377,
+        "launch_phase": false,
+        "count_gap": 0.015275459269825058,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3365,7 +3887,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "279537_nh9n5RZceyE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.4813084112149535,
+        "launch_phase": true,
+        "count_gap": 0.04220766518591214,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3402,7 +3930,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 4,
         "plot_path_effect": "300001_UxG6nSLuTsY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.7333333333333334,
+        "launch_phase": false,
+        "count_gap": 0.04400815692796281,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3440,7 +3974,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "246900_oO-YqmlY9XE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3949483352468428,
+        "launch_phase": false,
+        "count_gap": 0.019140983489158204,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3479,7 +4019,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "306735_tzEbm7T1UFc_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.933333333333333,
+        "launch_phase": true,
+        "count_gap": 0.06495884002959386,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3520,7 +4066,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "261403_pLR6yGVJs0Y_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1824817518248176,
+        "launch_phase": false,
+        "count_gap": 0.030500904356803648,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3553,7 +4105,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "280794_Bm8qfrjtJbI_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 4.731343283582089,
+        "launch_phase": true,
+        "count_gap": 0.21885642253767246,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3594,7 +4152,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 7,
         "plot_path_effect": "312251_FVf-9TtSjoY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.4545454545454546,
+        "launch_phase": true,
+        "count_gap": 0.01518733822526084,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3634,7 +4198,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "144344_to8pohUw9s0_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.020956845443265,
+        "launch_phase": false,
+        "count_gap": 0.016953116396217282,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3675,7 +4245,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 2,
         "plot_path_effect": "232414_u5KA3O58u50_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.269713711702662,
+        "launch_phase": false,
+        "count_gap": 0.00882659952002961,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3715,7 +4291,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "295486_TARsDxuENo4_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.1813725490196076,
+        "launch_phase": true,
+        "count_gap": 0.011001828926211247,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3756,7 +4338,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 2,
         "plot_path_effect": "118_KT5y7A-xF0k_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.021070090300387,
+        "launch_phase": false,
+        "count_gap": 0.0065482910184086725,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3796,7 +4384,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "43015_khluadSO_Ic_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0146627565982405,
+        "launch_phase": false,
+        "count_gap": 0.016593800036440853,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3835,7 +4429,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "214880_NPeKcxgDvw4_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1012903225806452,
+        "launch_phase": false,
+        "count_gap": 0.03454439261730553,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3876,7 +4476,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 4,
         "plot_path_effect": "287938_IzC87Fkvh1M_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.372093023255814,
+        "launch_phase": false,
+        "count_gap": 0.01202732688862226,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3917,7 +4523,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "300531_26Y-in2w6Rc_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.298550724637681,
+        "launch_phase": true,
+        "count_gap": 0.011906284527500961,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3949,7 +4561,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "298069_jgbuqPn04Dk_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 13.166666666666666,
+        "launch_phase": true,
+        "count_gap": 0.3767253678792371,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -3981,7 +4599,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "332290_H9zhzoQPqLM_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 8.709677419354838,
+        "launch_phase": true,
+        "count_gap": 0.11457714183004385,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4018,7 +4642,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "317985_-qwJhdDejyg_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.9905437352245863,
+        "launch_phase": false,
+        "count_gap": 0.015955453595246295,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4057,7 +4687,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 2,
         "plot_path_effect": "227224_jZl5etNocnc_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.8029850746268656,
+        "launch_phase": false,
+        "count_gap": 0.013176614452006664,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4096,7 +4732,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "332800_o9Trlf3x8I0_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.6333333333333333,
+        "launch_phase": true,
+        "count_gap": 0.0275085961275738,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4135,7 +4777,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "318977_y8dGKPrUnhg_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.091943957968476,
+        "launch_phase": true,
+        "count_gap": 0.01907610430462067,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4170,7 +4818,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "291572_bkYNFiJ6xLo_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.99644128113879,
+        "launch_phase": true,
+        "count_gap": 0.04801286580865455,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4202,7 +4856,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "316554_kiXL251bdmQ_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.934173309334019,
+        "launch_phase": false,
+        "count_gap": 0.42587049526025633,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4243,7 +4903,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "314421_Yx2bFbdUJ7M_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.4242424242424243,
+        "launch_phase": false,
+        "count_gap": 0.018252385084044247,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4284,7 +4950,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "326494_5CtjYaLN8gw_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2778993435448578,
+        "launch_phase": false,
+        "count_gap": 0.024980616977163767,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4318,7 +4990,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "322708_9rOxJ4XBFOo_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 9.551724137931034,
+        "launch_phase": true,
+        "count_gap": 0.03532489129849255,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4359,7 +5037,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 11,
         "plot_path_effect": "286537_q65N8PepM9c_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.5013054830287207,
+        "launch_phase": false,
+        "count_gap": 0.016176394734814196,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4396,7 +5080,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 97,
         "plot_path_effect": "320390_sML8PEXrmkk_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 14.258064516129032,
+        "launch_phase": true,
+        "count_gap": 0.030262416808938476,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4437,7 +5127,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 17,
         "plot_path_effect": "218074_GaSFP_hqx9I_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1072555205047319,
+        "launch_phase": false,
+        "count_gap": 0.01616695040804303,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4470,7 +5166,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "318084_I_YyEKlE9m8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 4.194560669456067,
+        "launch_phase": true,
+        "count_gap": 0.1137041303854471,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4511,7 +5213,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 2,
         "plot_path_effect": "12942_WWGlBk6Zcmk_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.02732368052312,
+        "launch_phase": false,
+        "count_gap": 0.007412344589308599,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4552,7 +5260,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "329450_hAQCDbJ43Qc_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.5945945945945945,
+        "launch_phase": false,
+        "count_gap": 0.02827267914655657,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4592,7 +5306,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "284653_MAOhbIfV8qI_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.059016393442623,
+        "launch_phase": true,
+        "count_gap": 0.018569428265172532,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4633,7 +5353,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 2,
         "plot_path_effect": "328908_QkgTCwo-BFE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.6127659574468085,
+        "launch_phase": false,
+        "count_gap": 0.01382040460076806,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4668,7 +5394,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "342942_QNgr-ET0buQ_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 7.257831325301205,
+        "launch_phase": true,
+        "count_gap": 0.07608004828777179,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4709,7 +5441,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 4,
         "plot_path_effect": "212765_hxVr_SiNkPY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0337394564198688,
+        "launch_phase": false,
+        "count_gap": 0.0458355299568067,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4741,7 +5479,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "295374_o6muq99DBec_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 5.371428571428571,
+        "launch_phase": true,
+        "count_gap": 0.3562500317238431,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4781,7 +5525,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 68,
         "plot_path_effect": "135219_6qbeq8dk7To_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0332225913621262,
+        "launch_phase": false,
+        "count_gap": 0.016498169863463866,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4822,7 +5572,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "317311_QwgDQ7LKt2s_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.23407917383821,
+        "launch_phase": false,
+        "count_gap": 0.016760846696883738,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4863,7 +5619,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "124742_Ev24b_17-Po_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0084160011460086,
+        "launch_phase": false,
+        "count_gap": 0.010847614944273555,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4902,7 +5664,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "322656_Qcev-6W2aqE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 8.818181818181818,
+        "launch_phase": true,
+        "count_gap": 0.019943374835827567,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4943,7 +5711,13 @@
         "placebo_games": 11,
         "placebo_larger_effect": 0,
         "plot_path_effect": "300521_A8KvqNSDEd8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.046875,
+        "launch_phase": false,
+        "count_gap": 0.05684177154387255,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -4979,7 +5753,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "162886_Qj2OTrksMuY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0521918870037035,
+        "launch_phase": false,
+        "count_gap": 0.009952413773070263,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5016,7 +5796,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 71,
         "plot_path_effect": "328479_lgYqkFAVsEI_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.9046184738955823,
+        "launch_phase": false,
+        "count_gap": 0.06015818866441262,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5057,7 +5843,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 98,
         "plot_path_effect": "299684_5udTDj0g18E_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2373612823674476,
+        "launch_phase": false,
+        "count_gap": 0.015597932971896005,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5094,7 +5886,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "291453_bFZIr5feAPE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.743718592964824,
+        "launch_phase": false,
+        "count_gap": 0.03190086221031414,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5133,7 +5931,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "352238_lT_uvWyUQrA_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.8064516129032258,
+        "launch_phase": false,
+        "count_gap": 0.028028274511420596,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5168,7 +5972,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "354570_iUP2Nh5Dnig_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.5333333333333334,
+        "launch_phase": false,
+        "count_gap": 0.14397014531171304,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5200,7 +6010,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "366013_reKywaUtP44_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 39.59090909090909,
+        "launch_phase": true,
+        "count_gap": 0.26822111353665906,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5241,7 +6057,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "811_3J3yIs3RoEY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0296966607188376,
+        "launch_phase": false,
+        "count_gap": 0.017221263109562734,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5276,7 +6098,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "350205_7Zz57_vUnbM_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 4.3125,
+        "launch_phase": true,
+        "count_gap": 0.05956812118416507,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5311,7 +6139,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "295770_LJnUUU4YmeE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.1815642458100557,
+        "launch_phase": true,
+        "count_gap": 0.012917833653025146,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5350,7 +6184,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 78,
         "plot_path_effect": "267609_UTYAO_jxyCI_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2778864970645794,
+        "launch_phase": false,
+        "count_gap": 0.03454679831160337,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5391,7 +6231,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "276086_aYTdWFpz5Kg_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2553191489361701,
+        "launch_phase": false,
+        "count_gap": 0.04920818175047939,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5426,7 +6272,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 99,
         "plot_path_effect": "281549_hEUuARuh1pw_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 4.422594142259414,
+        "launch_phase": true,
+        "count_gap": 0.05255172269203785,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5466,7 +6318,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "362944_xM3vbJbulZ8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.6116129032258064,
+        "launch_phase": false,
+        "count_gap": 0.02652586951395365,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5504,7 +6362,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 96,
         "plot_path_effect": "177478_zq1PKvW5wMU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.12726723095526,
+        "launch_phase": false,
+        "count_gap": 0.011007088225929617,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5542,7 +6406,13 @@
         "placebo_games": 31,
         "placebo_larger_effect": 1,
         "plot_path_effect": "367771_PODZRKOlCbE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.7428571428571429,
+        "launch_phase": false,
+        "count_gap": 0.07928627181086803,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5583,7 +6453,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "331571_RpwG12caMoU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0994263862332696,
+        "launch_phase": false,
+        "count_gap": 0.013088659519472292,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5624,7 +6500,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "386937_kJM4tGxr5V8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.7333333333333334,
+        "launch_phase": false,
+        "count_gap": 0.02064943259997757,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5665,7 +6547,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 23,
         "plot_path_effect": "298383_xJApU3RRNhs_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0772997551591466,
+        "launch_phase": false,
+        "count_gap": 0.008907561600691458,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5706,7 +6594,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "311031_y-OKO5nApgU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2793296089385475,
+        "launch_phase": false,
+        "count_gap": 0.03500467899293049,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5747,7 +6641,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "11_gOe01KgVBtM_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0127104166192114,
+        "launch_phase": false,
+        "count_gap": 0.0066397281165720004,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5786,7 +6686,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 59,
         "plot_path_effect": "354568_QDw5dN5jdsY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.6538461538461537,
+        "launch_phase": true,
+        "count_gap": 0.022278248467280062,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5819,7 +6725,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 99,
         "plot_path_effect": "350184_KvkagBG-65A_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3827298942646589,
+        "launch_phase": false,
+        "count_gap": 0.07404756674695862,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5860,7 +6772,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 75,
         "plot_path_effect": "351538_FtX7O7lUeG8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.4360902255639099,
+        "launch_phase": false,
+        "count_gap": 0.011200893792710982,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5895,7 +6813,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "358386_9T8Qn3iFwU8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 5.2444444444444445,
+        "launch_phase": true,
+        "count_gap": 0.16697750130097014,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5929,7 +6853,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "368061_AXnwBvMlGlU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 5.844827586206897,
+        "launch_phase": true,
+        "count_gap": 0.1265890742481521,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -5970,7 +6900,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 13,
         "plot_path_effect": "330592_yciZ0xpqZIA_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3898635477582846,
+        "launch_phase": false,
+        "count_gap": 0.01659956439431695,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6011,7 +6947,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "332686_ykrqCX2_mhU_susd_effect.svg",
-        "plot_path_placebo": "332686_ykrqCX2_mhU_susd_effect_placebo.svg"
+        "plot_path_placebo": "332686_ykrqCX2_mhU_susd_effect_placebo.svg",
+        "growth_ratio": 1.1484149855907781,
+        "launch_phase": false,
+        "count_gap": 0.015653656397815165,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6052,7 +6994,13 @@
         "placebo_games": 83,
         "placebo_larger_effect": 41,
         "plot_path_effect": "5072_p24hmgEldZs_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0093509350935093,
+        "launch_phase": false,
+        "count_gap": 0.0663735153690555,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6087,7 +7035,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "390092_dbF3ChZjMkQ_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 18.384615384615383,
+        "launch_phase": true,
+        "count_gap": 0.019608728502098185,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6128,7 +7082,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 4,
         "plot_path_effect": "342900_crbv1SzaYQk_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.6695035460992909,
+        "launch_phase": false,
+        "count_gap": 0.021007279751548022,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6160,7 +7120,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "316554_5hMRcmSr3zY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0747192701022659,
+        "launch_phase": false,
+        "count_gap": 0.04631325389558804,
+        "poor_count_fit": false,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6193,7 +7159,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "338960_Mn0nBjqgBcs_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 5.972972972972973,
+        "launch_phase": true,
+        "count_gap": 0.21007233476079928,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6230,7 +7202,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "342070_HEUHWJTWjGs_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3389328063241106,
+        "launch_phase": false,
+        "count_gap": 0.008471246495009757,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6270,7 +7248,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 4,
         "plot_path_effect": "23540_wLn1c2zflsE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0549273021001615,
+        "launch_phase": false,
+        "count_gap": 0.013697732337251089,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6303,7 +7287,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "359871_iP36OXiPkoo_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 4.303738317757009,
+        "launch_phase": true,
+        "count_gap": 0.513913043606949,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": true
     },
     {
         "game_data": {
@@ -6335,7 +7325,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "359871__GUatRy1LRk_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 6.244343891402715,
+        "launch_phase": true,
+        "count_gap": 0.6853188695185202,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": true
     },
     {
         "game_data": {
@@ -6372,7 +7368,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "391163_e9h1NViTs6s_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2708643815201193,
+        "launch_phase": false,
+        "count_gap": 0.008221783780524464,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6410,7 +7412,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 82,
         "plot_path_effect": "358737_UXiiAvi7Xwk_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.093220338983051,
+        "launch_phase": true,
+        "count_gap": 0.015588582187037977,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6450,7 +7458,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "385529_gBf77V3l1m0_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.341211225997046,
+        "launch_phase": false,
+        "count_gap": 0.013490764312546878,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6488,7 +7502,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 6,
         "plot_path_effect": "372649_pwIRpqP7hRk_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.2580645161290325,
+        "launch_phase": true,
+        "count_gap": 0.0510422934148225,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6523,7 +7543,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "401978_P6JPfeMIfzQ_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.8709677419354838,
+        "launch_phase": false,
+        "count_gap": 0.12393123610860222,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6564,7 +7590,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 21,
         "plot_path_effect": "402283_sSKzGCiAzv8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.083067092651757,
+        "launch_phase": true,
+        "count_gap": 0.009053870226972403,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6605,7 +7637,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "406652_IPBZrhyI2J0_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.9393939393939394,
+        "launch_phase": true,
+        "count_gap": 0.014396302355770088,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6640,7 +7678,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "407343_RhlBHKNx1sA_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.4047619047619047,
+        "launch_phase": true,
+        "count_gap": 0.0698213752959346,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6673,7 +7717,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "421006_ktqOp-vYAc8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 55.87096774193548,
+        "launch_phase": true,
+        "count_gap": 0.48614327115141526,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6709,7 +7759,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 7,
         "plot_path_effect": "370837_Db4fPno2Qr0_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.6,
+        "launch_phase": false,
+        "count_gap": 0.07569805610313685,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6742,7 +7798,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "418059_ZZHjJmuuRMQ_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 19.80851063829787,
+        "launch_phase": true,
+        "count_gap": 0.02155146314922535,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6775,7 +7837,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "411567_sTf9Vi95yiM_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 6.943396226415095,
+        "launch_phase": true,
+        "count_gap": 0.1302667669875472,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6811,7 +7879,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "371183_B3qw5EtB90c_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 4.64,
+        "launch_phase": true,
+        "count_gap": 0.03287436197325905,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6851,7 +7925,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 18,
         "plot_path_effect": "402106_j7u6uZMMUeg_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.7607361963190185,
+        "launch_phase": false,
+        "count_gap": 0.015642709765462014,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6892,7 +7972,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 80,
         "plot_path_effect": "402663_ZPIFinLBUKM_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1947565543071161,
+        "launch_phase": false,
+        "count_gap": 0.010694340620176854,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6927,7 +8013,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 90,
         "plot_path_effect": "420805_1WflL88WEK8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.6736401673640167,
+        "launch_phase": true,
+        "count_gap": 0.013485534833937506,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -6968,7 +8060,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "378200_ZiQx_7jRSNU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1072340425531915,
+        "launch_phase": false,
+        "count_gap": 0.018128051876759543,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7004,7 +8102,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 100,
         "plot_path_effect": "384213_FwL_lnxVAg0_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 3.485333333333333,
+        "launch_phase": true,
+        "count_gap": 0.00837295161326183,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7045,7 +8149,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "381278_F0dGgyC6b8Q_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2107652399481192,
+        "launch_phase": false,
+        "count_gap": 0.00989123939903849,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7084,7 +8194,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "408180_Z28QZGg_wuE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.4692653673163418,
+        "launch_phase": false,
+        "count_gap": 0.010239177611902186,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7125,7 +8241,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 2,
         "plot_path_effect": "417518_EsaSOAF91sw_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.235294117647059,
+        "launch_phase": true,
+        "count_gap": 0.04020779454367382,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7166,7 +8288,13 @@
         "placebo_games": 34,
         "placebo_larger_effect": 0,
         "plot_path_effect": "421304_5Egd9DYJZ5c_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1636363636363636,
+        "launch_phase": false,
+        "count_gap": 0.05241279885637079,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7207,7 +8335,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "63888_ra3yS6NoQ-A_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.0075603524688461,
+        "launch_phase": false,
+        "count_gap": 0.014829870328461335,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7245,7 +8379,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 37,
         "plot_path_effect": "417197_tGqGhGiU8Qw_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.3069966682532128,
+        "launch_phase": false,
+        "count_gap": 0.021270707942303967,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7282,7 +8422,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "425549_hrxnvKnXD9g_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.8540983606557377,
+        "launch_phase": false,
+        "count_gap": 0.025416911218327662,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7323,7 +8469,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 2,
         "plot_path_effect": "415910_-hDEAwFMfo8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2302325581395348,
+        "launch_phase": false,
+        "count_gap": 0.026249633719546344,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7355,7 +8507,13 @@
         "placebo_games": 79,
         "placebo_larger_effect": 0,
         "plot_path_effect": "436217_OBX6RNl3JzY_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 7.080555555555556,
+        "launch_phase": true,
+        "count_gap": 0.5150042251768413,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7394,7 +8552,13 @@
         "placebo_games": 84,
         "placebo_larger_effect": 0,
         "plot_path_effect": "357873_H7hg92a6xQI_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2147651006711409,
+        "launch_phase": false,
+        "count_gap": 0.07661805539101987,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7435,7 +8599,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 1,
         "plot_path_effect": "423517_BGa0vKfa8ko_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.31624674196351,
+        "launch_phase": false,
+        "count_gap": 0.010022021289922996,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7468,7 +8638,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "420033_YuOtNMEEO3M_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.321627647714604,
+        "launch_phase": true,
+        "count_gap": 0.16616463450000216,
+        "poor_count_fit": true,
+        "few_controls": true,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7503,7 +8679,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 13,
         "plot_path_effect": "391137_CDUbp2Kywjc_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.5283407763655101,
+        "launch_phase": false,
+        "count_gap": 0.017818551418197152,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7542,7 +8724,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "414117_dIeCSezMxM8_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2773497688751927,
+        "launch_phase": false,
+        "count_gap": 0.028940642837797136,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7583,7 +8771,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 4,
         "plot_path_effect": "418062_jgiNpGQSgS4_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.0191387559808613,
+        "launch_phase": true,
+        "count_gap": 0.012289037102800694,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7622,7 +8816,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 6,
         "plot_path_effect": "440540_mS65Azsmayw_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 2.9826789838337184,
+        "launch_phase": true,
+        "count_gap": 0.0042460956712962105,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7659,7 +8859,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 27,
         "plot_path_effect": "371330_EXYUNQHkTNE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.6145760336370008,
+        "launch_phase": false,
+        "count_gap": 0.012930406831607228,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7700,7 +8906,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 2,
         "plot_path_effect": "412963_boATqYrk61c_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2922077922077921,
+        "launch_phase": false,
+        "count_gap": 0.021029144254394665,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7741,7 +8953,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "448445_ZjqpTxZ2WfE_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 23.0,
+        "launch_phase": true,
+        "count_gap": 0.02431638872284977,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7782,7 +9000,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 4,
         "plot_path_effect": "432715_BEoTyF3gd6o_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.1528925619834711,
+        "launch_phase": false,
+        "count_gap": 0.03144462314521408,
+        "poor_count_fit": false,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7817,7 +9041,13 @@
         "placebo_games": 100,
         "placebo_larger_effect": 3,
         "plot_path_effect": "429845_33SCac9x_zc_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2595281306715063,
+        "launch_phase": false,
+        "count_gap": 0.05622720680552842,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     },
     {
         "game_data": {
@@ -7858,6 +9088,12 @@
         "placebo_games": 100,
         "placebo_larger_effect": 0,
         "plot_path_effect": "456860_aEfA5eMdKDU_susd_effect.svg",
-        "plot_path_placebo": null
+        "plot_path_placebo": null,
+        "growth_ratio": 1.2891566265060241,
+        "launch_phase": false,
+        "count_gap": 0.058460104819551585,
+        "poor_count_fit": true,
+        "few_controls": false,
+        "other_review_in_window": false
     }
 ]

@@ -1,9 +1,11 @@
-| Era | Reviews | Median effect | 95% interval | Median extra ratings | Positive | Beat placebos |
-| :--- | ---: | ---: | :---: | ---: | ---: | ---: |
-| Paul & Quinns | 33 | **+29.5%** | +9.9% to +41.4% | +54 | 76% | 67% |
-| Quinns as editor | 96 | **+27.2%** | +18.5% to +31.3% | +56 | 75% | 68% |
-| Tom as editor | 30 | **+26.1%** | +17.7% to +39.1% | +65 | 87% | 70% |
-| No named editor *(preliminary)* | 7 | **+39.1%** | +5.5% to +58.4% | +44 | 100% | 71% |
-| All | 166 | **+27.5%** | +22.2% to +32.5% | +56 | 78% | 68% |
+| Era | Reviews | Median effect | 95% interval | Median extra ratings | Positive | Significantly positive | Significantly negative | Either |
+| :--- | ---: | ---: | :---: | ---: | ---: | ---: | ---: | ---: |
+| Paul & Quinns | 20 | **+19.4%** | +3.1% to +39.0% | +40 | 75% | 60% | 10% | 70% |
+| Quinns as editor | 65 | **+27.6%** | +18.1% to +31.0% | +53 | 83% | 72% | 5% | 77% |
+| Tom as editor | 17 | **+24.6%** | +13.6% to +41.2% | +61 | 94% | 76% | 0% | 76% |
+| No named editor *(preliminary)* | 3 | **+45.6%** | +2.7% to +58.4% | +17 | 100% | 67% | 0% | 67% |
+| All | 105 | **+27.4%** | +18.2% to +30.7% | +49 | 84% | 70% | 5% | 75% |
 
-Permutation test on the era labels: p = 0.785
+Significantly positive (negative): the effect is larger (smaller) than nearly all placebo effects, p < 0.05 (by chance alone: 5% each).
+
+Permutation test on the era labels: p = 0.507
