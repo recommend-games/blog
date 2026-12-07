@@ -2,7 +2,8 @@ import argparse
 import dataclasses
 import json
 import logging
-import sys
+import os
+from concurrent.futures import ProcessPoolExecutor
 from dataclasses import replace
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -10,6 +11,7 @@ from pathlib import Path
 import numpy as np
 import polars as pl
 
+from synthetic_control import init_logging
 from synthetic_control.data import load_counts
 from synthetic_control.plots import process_game
 from synthetic_control.reviews import REVIEWS_2023, load_reviews
@@ -131,6 +133,12 @@ def _arg_parse():
         help="Path to save the results to (default: results.json in the output directory)",
     )
     parser.add_argument(
+        "--jobs",
+        type=int,
+        default=1,
+        help="Number of reviews to process in parallel (default: 1, 0 for one per CPU)",
+    )
+    parser.add_argument(
         "--verbose",
         action="count",
         default=0,
@@ -152,11 +160,8 @@ def _default(obj):
 def _main():
     args = _arg_parse()
 
-    logging.basicConfig(
-        level=logging.DEBUG if args.verbose > 0 else logging.INFO,
-        format="%(asctime)s - %(name)s - %(levelname)s - %(message)s",
-        stream=sys.stdout,
-    )
+    log_level = logging.DEBUG if args.verbose > 0 else logging.INFO
+    init_logging(log_level)
 
     LOGGER.info(args)
 
@@ -202,7 +207,7 @@ def _main():
     )
     LOGGER.info("Data covers %s to %s", first_day, last_day)
 
-    results = []
+    tasks = []
 
     # Seeds by position in the list of all reviews, so they don't depend on the data
     for random_seed, game in enumerate(reviews, start=args.random_seed):
@@ -217,27 +222,44 @@ def _main():
         ):
             LOGGER.info("Window outside the data, skipping game %s", game)
             continue
-        LOGGER.info("Processing game %s", game)
 
-        result = process_game(
-            rating_data=data,
-            game=game,
-            values=values,
-            plot_dir=plot_dir,
-            exclude_ids=reviewed_ids,
-            match_trend=args.match_trend,
-            min_effective_controls=args.min_effective_controls,
-            max_fit_error=args.max_fit_error,
-            min_history_days=args.min_history_days,
-            placebo_games=(
-                args.placebo_games
-                if args.placebo_all or game.bgg_id in args.placebo
-                else 0
-            ),
-            placebo_max_error=args.placebo_max_error,
-            # y_label="Num Collections" if args.mode == "collections" else "Num Ratings",
-            rng=np.random.default_rng(random_seed),
+        tasks.append(
+            {
+                "rating_data": data,
+                "game": game,
+                "values": values,
+                "plot_dir": plot_dir,
+                "exclude_ids": reviewed_ids,
+                "match_trend": args.match_trend,
+                "min_effective_controls": args.min_effective_controls,
+                "max_fit_error": args.max_fit_error,
+                "min_history_days": args.min_history_days,
+                "placebo_games": (
+                    args.placebo_games
+                    if args.placebo_all or game.bgg_id in args.placebo
+                    else 0
+                ),
+                "placebo_max_error": args.placebo_max_error,
+                # "y_label": "Num Collections" if args.mode == "collections" else "Num Ratings",
+                "rng": np.random.default_rng(random_seed),
+            }
         )
+
+    jobs = args.jobs or os.process_cpu_count() or 1
+    if jobs == 1:
+        game_results = [process_game(**task) for task in tasks]
+    else:
+        LOGGER.info("Processing %d reviews in %d processes", len(tasks), jobs)
+        with ProcessPoolExecutor(
+            max_workers=jobs,
+            initializer=init_logging,
+            initargs=(log_level,),
+        ) as executor:
+            futures = [executor.submit(process_game, **task) for task in tasks]
+            game_results = [future.result() for future in futures]
+
+    results = []
+    for result in game_results:
         if result is None:
             continue
         results.append(

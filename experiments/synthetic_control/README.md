@@ -68,6 +68,7 @@ Main options:
 | `--placebo-all` | off | Run the placebo test for every review |
 | `--placebo-games` | 128 | Number of control games in the placebo test |
 | `--placebo-max-error` | 0.5 | Ignore placebo games with a fit error above this |
+| `--jobs` | 1 | Number of reviews to process in parallel (0: one per CPU); the results are the same |
 | `--output-dir` | `results-2026` | Where to write plots and results |
 | `--plot-dir`, `--results-path` | the output directory | Override where plots and results go |
 

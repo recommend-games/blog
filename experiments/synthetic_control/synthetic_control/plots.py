@@ -196,6 +196,7 @@ def process_game(
     """
 
     rng = np.random.default_rng() if rng is None else rng
+    LOGGER.info("Processing game %s", game)
 
     review_day = (
         game.date_review.date()
@@ -252,7 +253,10 @@ def process_game(
     poor_fit = train_error > max_fit_error
     if poor_fit:
         LOGGER.warning(
-            "Poor fit: fit error %.3f above %.3f", train_error, max_fit_error
+            "Poor fit for %s: fit error %.3f above %.3f",
+            game.name,
+            train_error,
+            max_fit_error,
         )
     # Days with a count before the review, at most the days before the review
     # in the window
@@ -260,7 +264,8 @@ def process_game(
     short_history = history_days < min_history_days
     if short_history:
         LOGGER.warning(
-            "Short history: counts on %d days before the review, fewer than %d",
+            "Short history for %s: counts on %d days before the review, fewer than %d",
+            game.name,
             history_days,
             min_history_days,
         )
@@ -314,8 +319,9 @@ def process_game(
             if placebo_result.effect_rel is not None
         ]
         LOGGER.info(
-            "%d out of %d placebo games have a larger effect "
+            "%s: %d out of %d placebo games have a larger effect "
             "(%d ignored for a fit error above %.3f)",
+            game.name,
             placebo_larger_effect,
             len(placebo_results),
             len(all_placebo_results) - len(placebo_results),
