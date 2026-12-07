@@ -188,5 +188,8 @@ class GameResult:
     # Placebo test, only for the games it was run for
     placebo_games: int | None = None
     placebo_larger_effect: int | None = None
+    # Each placebo game's effect relative to its new ratings after the review
+    # (without placebo games that got none), comparable to susd_effect_rel
+    placebo_effects_rel: list[float] | None = None
     plot_path_effect: os.PathLike | None = None
     plot_path_placebo: os.PathLike | None = None

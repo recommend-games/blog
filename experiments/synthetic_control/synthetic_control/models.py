@@ -73,11 +73,13 @@ def sample_control_group(
     if match_trend:
         middle = len(data) // 2
         game_share = (game_counts[-1] - game_counts[middle]) / target
+        # Games without an increase get NaN or infinite weights, but they aren't
+        # candidates anyway
         with np.errstate(divide="ignore", invalid="ignore"):
             share = (last - counts[middle].to_numpy()[0]) / increase
-        trend_weights = 1 - np.abs(share - game_share) / TREND_TOLERANCE
+            trend_weights = 1 - np.abs(share - game_share) / TREND_TOLERANCE
+            weights = weights * trend_weights
         is_candidate &= trend_weights > 0
-        weights = weights * trend_weights
 
     if not is_candidate.any():
         return np.array([], dtype=str)
@@ -219,6 +221,9 @@ def sample_control_and_predict(
 class PlaceboResult:
     bgg_id: str
     effect: np.ndarray
+    # Effect at the end relative to the game's new ratings after the review,
+    # None if it got none
+    effect_rel: float | None
     train_error: float
 
 
@@ -270,10 +275,13 @@ def placebo_test(
         y_pred_train, y_pred_test = predictions
         y_train = data_train[str(bgg_id)].to_numpy()
         y_test = data_test[str(bgg_id)].to_numpy()
+        effect = np.concatenate((y_train - y_pred_train, y_test - y_pred_test))
+        new_ratings = y_test[-1] - y_train[-1]
         results.append(
             PlaceboResult(
                 bgg_id=str(bgg_id),
-                effect=np.concatenate((y_train - y_pred_train, y_test - y_pred_test)),
+                effect=effect,
+                effect_rel=float(effect[-1] / new_ratings) if new_ratings > 0 else None,
                 train_error=fit_error(y_train, y_pred_train),
             )
         )

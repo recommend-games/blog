@@ -98,6 +98,11 @@ def _arg_parse():
         help="Run the placebo test for this reviewed game (repeat for several games)",
     )
     parser.add_argument(
+        "--placebo-all",
+        action="store_true",
+        help="Run the placebo test for every review",
+    )
+    parser.add_argument(
         "--placebo-games",
         type=int,
         default=128,
@@ -224,7 +229,11 @@ def _main():
             min_effective_controls=args.min_effective_controls,
             max_fit_error=args.max_fit_error,
             min_history_days=args.min_history_days,
-            placebo_games=args.placebo_games if game.bgg_id in args.placebo else 0,
+            placebo_games=(
+                args.placebo_games
+                if args.placebo_all or game.bgg_id in args.placebo
+                else 0
+            ),
             placebo_max_error=args.placebo_max_error,
             # y_label="Num Collections" if args.mode == "collections" else "Num Ratings",
             rng=np.random.default_rng(random_seed),

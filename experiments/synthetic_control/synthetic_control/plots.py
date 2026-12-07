@@ -286,6 +286,7 @@ def process_game(
 
     placebo_results = []
     placebo_larger_effect = None
+    placebo_effects_rel = None
     if placebo_games > 0:
         all_placebo_results = placebo_test(
             game=game,
@@ -307,6 +308,11 @@ def process_game(
             placebo_result.effect[-1] >= susd_effect
             for placebo_result in placebo_results
         )
+        placebo_effects_rel = [
+            placebo_result.effect_rel
+            for placebo_result in placebo_results
+            if placebo_result.effect_rel is not None
+        ]
         LOGGER.info(
             "%d out of %d placebo games have a larger effect "
             "(%d ignored for a fit error above %.3f)",
@@ -367,6 +373,7 @@ def process_game(
         plot_path_synthetic_control=plot_path_synthetic_control,
         placebo_games=len(placebo_results) if placebo_games > 0 else None,
         placebo_larger_effect=placebo_larger_effect,
+        placebo_effects_rel=placebo_effects_rel,
         plot_path_effect=plot_path_effect,
         plot_path_placebo=plot_path_placebo,
     )

@@ -65,6 +65,7 @@ Main options:
 | `--max-fit-error` | 0.5 | Flag a poor fit above this fit error |
 | `--min-history-days` | 30 | Flag a short history if the game has counts on fewer days before the review |
 | `--placebo BGG_ID` | none | Run the placebo test for this review (repeat for several) |
+| `--placebo-all` | off | Run the placebo test for every review |
 | `--placebo-games` | 128 | Number of control games in the placebo test |
 | `--placebo-max-error` | 0.5 | Ignore placebo games with a fit error above this |
 | `--output-dir` | `results-2026` | Where to write plots and results |
@@ -72,13 +73,16 @@ Main options:
 
 ### Placebo test
 
-The placebo test ([Abadie, Diamond & Hainmueller 2010](https://doi.org/10.1198/jasa.2009.ap08746)) pretends that games from the control group got the same review on the same day, and fits the same model for each of them. If the real game's effect is large compared to these placebo effects, it is unlikely to be down to chance. For each game passed with `--placebo`, the log reports how many placebo games show a larger effect, `results.json` stores the counts, and two more plots are written: `<bgg_id>_susd_effect.svg` (the effect over time) and `<bgg_id>_susd_effect_placebo.svg` (the same with the placebo effects behind it).
+The placebo test ([Abadie, Diamond & Hainmueller 2010](https://doi.org/10.1198/jasa.2009.ap08746)) pretends that games from the control group got the same review on the same day, and fits the same model for each of them. If the real game's effect is large compared to these placebo effects, it is unlikely to be down to chance. For each game passed with `--placebo` (or every review with `--placebo-all`), the log reports how many placebo games show a larger effect, `results.json` stores the counts and each placebo game's effect relative to its new ratings after the review (`placebo_effects_rel`, comparable to the review's `susd_effect_rel`), and two more plots are written: `<bgg_id>_susd_effect.svg` (the effect over time) and `<bgg_id>_susd_effect_placebo.svg` (the same with the placebo effects behind it).
 
 ## 3. Article snippets and assets
 
 ```bash
 uv run python -m synthetic_control.table     # results table in Markdown
 uv run python -m synthetic_control.markdown  # model weights of John Company, needs bgg_GameItem.jl
+uv run python -m synthetic_control.summary   # median effect with a bootstrap confidence interval
 ```
 
-Both read `results-2026/results.json` by default; pass another results file (e.g. `results/results.json` for the 2024 article) as an argument to `table` or with `--results-file` to `markdown`. The plots and results get into the article via [`asset-links.yaml`](../../asset-links.yaml) and [`sync_assets.py`](../../sync_assets.py) at the root of the repository.
+`summary` takes the median of the relative effects of the reviews without flags, and resamples the reviews with replacement (10,000 times by default) for a 95% confidence interval of that median.
+
+All three read `results-2026/results.json` by default; pass another results file (e.g. `results/results.json` for the 2024 article) as an argument to `table` and `summary` or with `--results-file` to `markdown`. The plots and results get into the article via [`asset-links.yaml`](../../asset-links.yaml) and [`sync_assets.py`](../../sync_assets.py) at the root of the repository.
