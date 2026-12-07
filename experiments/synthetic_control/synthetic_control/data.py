@@ -12,6 +12,7 @@ from tqdm import tqdm
 LOGGER = logging.getLogger(__name__)
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 BASE_DIR = PROJECT_DIR.parent.parent
+DEFAULT_RANKINGS_DIR = BASE_DIR.parent / "bgg-ranking-historicals"
 
 
 def load_counts(path: os.PathLike) -> pl.LazyFrame:
@@ -239,7 +240,7 @@ def _parse_args():
     parser.add_argument(
         "--rankings-dir",
         type=Path,
-        default=BASE_DIR.parent / "bgg-ranking-historicals",
+        default=DEFAULT_RANKINGS_DIR,
         help="Directory containing the rankings files",
     )
     parser.add_argument(

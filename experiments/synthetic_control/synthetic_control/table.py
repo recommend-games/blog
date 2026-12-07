@@ -1,29 +1,31 @@
-import json
-from pathlib import Path
+import polars as pl
 
 
-def result_table(result_path: str | Path) -> str:
-    result_path = Path(result_path).resolve()
+def result_table(results: pl.DataFrame) -> str:
+    """Per-review results in Markdown, from outputs.load_results()."""
 
-    with result_path.open("r") as f:
-        results = json.load(f)
-
-    header = "| Game | Review date | SU&SD effect | Plot |"
-    separator = "| :--- | :---------: | -----------: | :--: |"
+    header = "| Game | Review date | Era | SU&SD effect | Placebo p | Note | Plot |"
+    separator = "| :--- | :---------: | :-- | -----------: | --------: | :--- | :--: |"
     rows = []
 
-    for result in results:
-        bgg_id = result["game_data"]["bgg_id"]
-        name = result["game_data"]["name"]
-        review_date = result["game_data"]["date_review"]
-        susd_effect = result["susd_effect_rel"]
-        plot = result["plot_path_synthetic_control"]
-
+    for result in results.iter_rows(named=True):
+        p_value = result["placebo_p_value"]
+        note = ", ".join(
+            flag
+            for flag, is_set in (
+                ("poor fit", result["poor_fit"]),
+                ("short history", result["short_history"]),
+            )
+            if is_set
+        )
         row = (
-            f"| {{{{% game {bgg_id} %}}}}{name}{{{{% /game %}}}}"
-            + f" | {review_date}"
-            + f" | **{susd_effect:+.1%}**"
-            + f" | [[link]]({plot}) |"
+            f"| {{{{% game {result['bgg_id']} %}}}}{result['game']}{{{{% /game %}}}}"
+            + f" | {result['review_date'].isoformat()}"
+            + f" | {result['era']}"
+            + f" | **{result['susd_effect_rel']:+.1%}**"
+            + f" | {'–' if p_value is None else f'{p_value:.2f}'}"
+            + f" | {note}"
+            + f" | [[link]]({result['plot_path_synthetic_control']}) |"
         )
         rows.append(row)
 
@@ -32,12 +34,28 @@ def result_table(result_path: str | Path) -> str:
 
 if __name__ == "__main__":
     import argparse
+    from pathlib import Path
+
+    from synthetic_control.data import DEFAULT_RANKINGS_DIR
+    from synthetic_control.outputs import game_names, load_results
 
     parser = argparse.ArgumentParser(description="Print the results table in Markdown")
     parser.add_argument(
         "results_path",
         nargs="?",
-        default="results-2026/results.json",
+        type=Path,
+        default=Path("results-2026/results.json"),
         help="Results file (default: results-2026/results.json)",
     )
-    print(result_table(parser.parse_args().results_path))
+    parser.add_argument(
+        "--rankings-dir",
+        type=Path,
+        default=DEFAULT_RANKINGS_DIR,
+        help="Ranking snapshots, for the game names",
+    )
+    args = parser.parse_args()
+    print(
+        result_table(
+            load_results(args.results_path, names=game_names(args.rankings_dir))
+        )
+    )

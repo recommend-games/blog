@@ -76,14 +76,26 @@ Main options:
 
 The placebo test ([Abadie, Diamond & Hainmueller 2010](https://doi.org/10.1198/jasa.2009.ap08746)) pretends that games from the control group got the same review on the same day, and fits the same model for each of them. If the real game's effect is large compared to these placebo effects, it is unlikely to be down to chance. For each game passed with `--placebo` (or every review with `--placebo-all`), the log reports how many placebo games show a larger effect, `results.json` stores the counts and each placebo game's effect relative to its new ratings after the review (`placebo_effects_rel`, comparable to the review's `susd_effect_rel`), and two more plots are written: `<bgg_id>_susd_effect.svg` (the effect over time) and `<bgg_id>_susd_effect_placebo.svg` (the same with the placebo effects behind it).
 
-## 3. Article snippets and assets
+## 3. Article outputs
+
+```bash
+uv run python -m synthetic_control.outputs
+```
+
+Reads `results-2026/results.json` and writes next to it:
+
+* `susd_effect.csv`: the results per review for download, with the game's name, the era and the placebo p-value;
+* `reviews.md`: the same as a Markdown table, with links to the plots;
+* `susd_effect_trend.svg` and `.png`: the main chart, one dot per review, the median of the reviews in a 12-month window centred on each month (months with fewer than 10 reviews are left out) with a 95% bootstrap interval, dashed lines between the eras, and a dotted line where Tom left (end of Sep 2026, too recent for an era of its own);
+* `eras.md`: per era and for all reviews, the number of reviews, the median effect with a 95% bootstrap interval (10,000 resamples), the median number of extra ratings, the share with a positive effect, the share that beat their placebos (p < 0.05) and a permutation test on the era labels (10,000 permutations, the statistic is the sum of the eras' squared differences between their median and the overall median, weighted by their number of reviews);
+* `top_effects.md`: the 10 largest relative effects among reviews with at least `--min-new-ratings` (100) new ratings;
+* `reviews_2023.md`: the 2024 article's reviews (from `results/results.json`, which counted collection items) next to the new results.
+
+Reviews with a poor fit or a short history are in the CSV and `reviews.md`, but left out of everything else. The placebo p-value is (placebo games with at least the game's effect + 1) / (placebo games + 1), so it needs a run with `--placebo-all`. The eras are defined in `synthetic_control/outputs.py`; the last one is marked preliminary. Game names come from the newest ranking snapshot and data dump, see `--rankings-dir`.
 
 ```bash
 uv run python -m synthetic_control.table     # results table in Markdown
-uv run python -m synthetic_control.markdown  # model weights of John Company, needs bgg_GameItem.jl
-uv run python -m synthetic_control.summary   # median effect with a bootstrap confidence interval
+uv run python -m synthetic_control.markdown  # model weights of John Company
 ```
 
-`summary` takes the median of the relative effects of the reviews without flags, and resamples the reviews with replacement (10,000 times by default) for a 95% confidence interval of that median.
-
-All three read `results-2026/results.json` by default; pass another results file (e.g. `results/results.json` for the 2024 article) as an argument to `table` and `summary` or with `--results-file` to `markdown`. The plots and results get into the article via [`asset-links.yaml`](../../asset-links.yaml) and [`sync_assets.py`](../../sync_assets.py) at the root of the repository.
+Both read `results-2026/results.json` by default and the game names from the ranking snapshots; pass another results file (e.g. `results/results.json` for the 2024 article) as an argument to `table` or with `--results-file` to `markdown`. The plots and results get into the article via [`asset-links.yaml`](../../asset-links.yaml) and [`sync_assets.py`](../../sync_assets.py) at the root of the repository.

@@ -1,7 +1,6 @@
 import logging
 import math
 import os
-import warnings
 from collections.abc import Collection
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -76,9 +75,7 @@ def plot_ratings(
         lw=2,
     )
 
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore")
-        ax.set_xticklabels(ax.get_xticklabels(), rotation=45)
+    ax.tick_params(axis="x", labelrotation=45)
     ax.set_xlabel("")
     ax.set_ylabel(y_label)
     ax.set_title("")
@@ -128,7 +125,7 @@ def plot_effect(
         lw=2,
     )
 
-    ax.set_xticklabels(ax.get_xticklabels(), rotation=45)
+    ax.tick_params(axis="x", labelrotation=45)
 
     ax.set_xlabel("")
     ax.set_ylabel(y_label)
