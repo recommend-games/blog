@@ -7,6 +7,10 @@ from scipy.optimize import fmin_slsqp
 
 from synthetic_control.reviews import GameData
 
+# Largest difference in the share of the increase in the second half of the
+# training data between a game and its control games, with match_trend
+TREND_TOLERANCE = 0.1
+
 
 def train_test_split(
     data: pl.DataFrame,
@@ -30,6 +34,7 @@ def sample_control_group(
     game: GameData,
     *,
     exclude_ids: Collection[int] = (),
+    match_trend: bool = True,
     rng: np.random.Generator | None = None,
 ) -> np.ndarray:
     """Sample control games that grew about as much as the game before the review.
@@ -37,8 +42,14 @@ def sample_control_group(
     Candidates have a count on every day of the training data, aren't in
     exclude_ids, and gained more than zero, but less than twice as many ratings
     as the game over the training data. The closer a candidate's increase is to
-    the game's, the more likely it's drawn. Returns an empty array if the game
-    didn't grow or there are no candidates.
+    the game's, the more likely it's drawn.
+
+    With match_trend, candidates also need a similar trend: the share of their
+    increase that falls into the second half of the training data (0.5 for
+    steady growth, less for slowing growth) differs by less than TREND_TOLERANCE
+    from the game's, and the closer it is, the more likely they're drawn.
+
+    Returns an empty array if the game didn't grow or there are no candidates.
     """
 
     rng = np.random.default_rng() if rng is None else rng
@@ -46,19 +57,33 @@ def sample_control_group(
     excluded = {"train_test", "timestamp", str(game.bgg_id), *map(str, exclude_ids)}
     counts = data.select(column for column in data.columns if column not in excluded)
 
-    target = data[str(game.bgg_id)][-1] - data[str(game.bgg_id)][0]
+    game_counts = data[str(game.bgg_id)]
+    target = game_counts[-1] - game_counts[0]
     if not target > 0:
         return np.array([], dtype=str)
 
     complete = counts.null_count().to_numpy()[0] == 0
     # Nulls turn into NaN, but those columns aren't complete anyway
-    increase = counts[-1].to_numpy()[0] - counts[0].to_numpy()[0]
+    first = counts[0].to_numpy()[0]
+    last = counts[-1].to_numpy()[0]
+    increase = last - first
     is_candidate = complete & (increase > 0) & (increase < 2 * target)
+    weights = 1 - np.abs(1 - increase / target)
+
+    if match_trend:
+        middle = len(data) // 2
+        game_share = (game_counts[-1] - game_counts[middle]) / target
+        with np.errstate(divide="ignore", invalid="ignore"):
+            share = (last - counts[middle].to_numpy()[0]) / increase
+        trend_weights = 1 - np.abs(share - game_share) / TREND_TOLERANCE
+        is_candidate &= trend_weights > 0
+        weights = weights * trend_weights
+
     if not is_candidate.any():
         return np.array([], dtype=str)
 
     candidates = np.array(counts.columns)[is_candidate]
-    weights = 1 - np.abs(1 - increase[is_candidate] / target)
+    weights = weights[is_candidate]
     return rng.choice(
         a=candidates,
         size=min(game.max_control_games, len(candidates)),
@@ -67,17 +92,32 @@ def sample_control_group(
     )
 
 
-def train_weights_slsqp(X_train: np.ndarray, y_train: np.ndarray) -> np.ndarray:
+def train_weights_slsqp(
+    X_train: np.ndarray,
+    y_train: np.ndarray,
+    *,
+    min_effective_controls: float = 1.0,
+) -> np.ndarray:
+    """Convex combination of the columns of X_train that best fits y_train.
+
+    min_effective_controls spreads the weights: the effective number of control
+    games, 1 / sum(weights**2), has to be at least this (1 means no constraint,
+    equal weights on k games give k).
+    """
+
     def loss(weights):
         return np.sqrt(np.mean((y_train - X_train.dot(weights)) ** 2))
 
-    weights_init = np.ones(X_train.shape[1]) / X_train.shape[1]
+    num_controls = X_train.shape[1]
+    weights_init = np.ones(num_controls) / num_controls
+    max_concentration = 1 / min(min_effective_controls, num_controls)
 
     return fmin_slsqp(
         func=loss,
         x0=weights_init,
-        f_eqcons=lambda weights: np.sum(weights) - 1,
-        bounds=[(0.0, 1.0)] * len(weights_init),
+        f_eqcons=lambda weights: np.array([np.sum(weights) - 1]),
+        f_ieqcons=lambda weights: np.array([max_concentration - np.sum(weights**2)]),
+        bounds=[(0.0, 1.0)] * num_controls,
         disp=False,
     )
 
@@ -102,6 +142,8 @@ def weights_and_predictions(
     X_train: np.ndarray,
     y_train: np.ndarray,
     X_test: np.ndarray,
+    *,
+    min_effective_controls: float = 1.0,
 ) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
     """Fit the synthetic control to the game's new ratings per day before the review.
 
@@ -110,10 +152,14 @@ def weights_and_predictions(
     up to the review, not just its total increase. The predictions are counts
     again, anchored at the game's last count before the review: the synthetic
     count on each day is that count plus the weighted change of the control
-    games' counts since then.
+    games' counts since then. See train_weights_slsqp for min_effective_controls.
     """
 
-    weights = train_weights_slsqp(daily_rates(X_train), daily_rates(y_train))
+    weights = train_weights_slsqp(
+        daily_rates(X_train),
+        daily_rates(y_train),
+        min_effective_controls=min_effective_controls,
+    )
     X_last = X_train[-1]
     y_last = y_train[-1]
     return (
@@ -137,6 +183,8 @@ def sample_control_and_predict(
     data_test: pl.DataFrame,
     *,
     exclude_ids: Collection[int] = (),
+    match_trend: bool = True,
+    min_effective_controls: float = 1.0,
     rng: np.random.Generator | None = None,
 ) -> tuple[np.ndarray, np.ndarray] | None:
     """Predictions before and after the review, None without control games."""
@@ -147,6 +195,7 @@ def sample_control_and_predict(
         data=data_train,
         game=game,
         exclude_ids=exclude_ids,
+        match_trend=match_trend,
         rng=rng,
     )
     if len(control_ids) == 0:
@@ -156,7 +205,12 @@ def sample_control_and_predict(
     y_train = data_train[str(game.bgg_id)].to_numpy()
     X_test = data_test.select(*control_ids).to_numpy()
 
-    _, y_pred_train, y_pred_test = weights_and_predictions(X_train, y_train, X_test)
+    _, y_pred_train, y_pred_test = weights_and_predictions(
+        X_train,
+        y_train,
+        X_test,
+        min_effective_controls=min_effective_controls,
+    )
 
     return y_pred_train, y_pred_test
 
@@ -176,6 +230,8 @@ def placebo_test(
     *,
     num_games: int = 128,
     exclude_ids: Collection[int] = (),
+    match_trend: bool = True,
+    min_effective_controls: float = 1.0,
     rng: np.random.Generator | None = None,
 ) -> list[PlaceboResult]:
     """Placebo test: pretend games from the control group got the treatment.
@@ -205,6 +261,8 @@ def placebo_test(
             data_train,
             data_test,
             exclude_ids=exclude_ids,
+            match_trend=match_trend,
+            min_effective_controls=min_effective_controls,
             rng=rng,
         )
         if predictions is None:

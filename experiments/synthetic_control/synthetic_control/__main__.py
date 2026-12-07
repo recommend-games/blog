@@ -63,9 +63,23 @@ def _arg_parse():
         default=60,
     )
     parser.add_argument(
+        "--match-trend",
+        action=argparse.BooleanOptionalAction,
+        default=True,
+        help="Also draw control games by their trend before the review "
+        "(share of their increase in the second half, default: on)",
+    )
+    parser.add_argument(
+        "--min-effective-controls",
+        type=float,
+        default=1.0,
+        help="Spread the weights over at least this effective number of control games, "
+        "1 / sum(weights**2) (default: 1, no constraint)",
+    )
+    parser.add_argument(
         "--max-fit-error",
         type=float,
-        default=0.25,
+        default=0.5,
         help="Flag a poor fit above this fit error (RMSE of the daily rates before the "
         "review, relative to the game's mean daily rate)",
     )
@@ -92,7 +106,7 @@ def _arg_parse():
     parser.add_argument(
         "--placebo-max-error",
         type=float,
-        default=0.25,
+        default=0.5,
         help="Ignore placebo games whose fit error is above this",
     )
     parser.add_argument(
@@ -206,6 +220,8 @@ def _main():
             values=values,
             plot_dir=plot_dir,
             exclude_ids=reviewed_ids,
+            match_trend=args.match_trend,
+            min_effective_controls=args.min_effective_controls,
             max_fit_error=args.max_fit_error,
             min_history_days=args.min_history_days,
             placebo_games=args.placebo_games if game.bgg_id in args.placebo else 0,

@@ -176,6 +176,8 @@ class GameResult:
     # RMSE of the daily rates before the review relative to the game's mean rate
     fit_error: float
     poor_fit: bool
+    # 1 / sum(weights**2): k for equal weights on k control games
+    effective_controls: float
     # Days with a count before the review (at most the window's days before it)
     history_days: int
     short_history: bool

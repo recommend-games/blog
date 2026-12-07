@@ -43,9 +43,9 @@ The review date is the date of the YouTube upload (UTC). Reviews whose window is
 
 The model fits the game's new ratings per day before the review (averaged over the last 7 days), not its count, so the synthetic game has to match the game's trend up to the review, e.g. a slowdown after its release, and a game with many ratings doesn't need control games of the same size:
 
-* **Control games:** up to 300 games, drawn at random from those with a count on every day before the review whose increase over that time is more than zero, but less than twice the game's. The closer a game's increase to the reviewed game's, the more likely it's drawn. Games reviewed by SU&SD (anywhere in the video table) are never control games.
-* **Fit:** the synthetic game's daily rate is a convex combination of the control games' daily rates (non-negative weights that sum to one, fitted with SLSQP). The prediction after the review is the game's count on the day before the review plus the weighted new ratings of the control games since then.
-* **Flags:** `results.json` stores the fit error (the RMSE of the daily rates before the review divided by the game's mean daily rate) and flags a poor fit (`poor_fit`, above `--max-fit-error`) and a short history (`short_history`, counts on fewer than `--min-history-days` days before the review). Flagged results are kept, the log warns about them.
+* **Control games:** up to 300 games, drawn at random from those with a count on every day before the review whose increase over that time is more than zero, but less than twice the game's. Control games also need a similar trend: the share of their increase that falls into the second half of the time before the review (0.5 for steady growth, less for a slowdown) is within 0.1 of the game's (`--no-match-trend` turns this off). The closer a game's increase and trend to the reviewed game's, the more likely it's drawn. Games reviewed by SU&SD (anywhere in the video table) are never control games.
+* **Fit:** the synthetic game's daily rate is a convex combination of the control games' daily rates (non-negative weights that sum to one, fitted with SLSQP). The prediction after the review is the game's count on the day before the review plus the weighted new ratings of the control games since then. `--min-effective-controls` keeps the fit from resting on a few control games: the effective number of control games, 1 / sum(weights²), has to be at least this (equal weights on k games give k).
+* **Flags:** `results.json` stores the fit error (the RMSE of the daily rates before the review divided by the game's mean daily rate) and the effective number of control games, and flags a poor fit (`poor_fit`, above `--max-fit-error`) and a short history (`short_history`, counts on fewer than `--min-history-days` days before the review). Flagged results are kept, the log warns about them.
 
 Games that didn't grow before the review, or have no control games, are skipped. With `--reviews-2023`, it runs the 22 reviews from the 2024 article instead (hard-coded in `synthetic_control/reviews.py`), e.g. to compare with that article's numbers.
 
@@ -60,11 +60,13 @@ Main options:
 | `--reviews-2023` | off | Only run the 22 reviews from the 2024 article |
 | `--random-seed` | 11 | Seed for sampling the control games |
 | `--days-before`, `--days-after` | 90, 60 | Window around the review |
-| `--max-fit-error` | 0.25 | Flag a poor fit above this fit error |
+| `--match-trend`, `--no-match-trend` | on | Also draw control games by their trend before the review |
+| `--min-effective-controls` | 1 | Spread the weights over at least this effective number of control games (1: no constraint) |
+| `--max-fit-error` | 0.5 | Flag a poor fit above this fit error |
 | `--min-history-days` | 30 | Flag a short history if the game has counts on fewer days before the review |
 | `--placebo BGG_ID` | none | Run the placebo test for this review (repeat for several) |
 | `--placebo-games` | 128 | Number of control games in the placebo test |
-| `--placebo-max-error` | 0.25 | Ignore placebo games with a fit error above this |
+| `--placebo-max-error` | 0.5 | Ignore placebo games with a fit error above this |
 | `--output-dir` | `results-2026` | Where to write plots and results |
 | `--plot-dir`, `--results-path` | the output directory | Override where plots and results go |
 

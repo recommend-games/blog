@@ -172,10 +172,12 @@ def process_game(
     values: str = "num_ratings",
     plot_dir: os.PathLike | None = None,
     exclude_ids: Collection[int] = (),
-    max_fit_error: float = 0.25,
+    match_trend: bool = True,
+    min_effective_controls: float = 1.0,
+    max_fit_error: float = 0.5,
     min_history_days: int = 30,
     placebo_games: int = 0,
-    placebo_max_error: float = 0.25,
+    placebo_max_error: float = 0.5,
     y_label: str = "Num Ratings",
     rng: np.random.Generator | None = None,
 ) -> GameResult | None:
@@ -183,9 +185,10 @@ def process_game(
 
     rating_data has one row per game and day with the count in the values column,
     as returned by data.load_counts(). Control games come from the other games,
-    except those in exclude_ids (e.g. other reviewed games). Returns None if the
-    game has no count before the review, didn't grow before the review or there
-    are no control games.
+    except those in exclude_ids (e.g. other reviewed games). See
+    models.sample_control_group for match_trend and models.train_weights_slsqp
+    for min_effective_controls. Returns None if the game has no count before the
+    review, didn't grow before the review or there are no control games.
 
     The result flags a poor fit (fit error above max_fit_error, see
     models.fit_error) and a short history (fewer than min_history_days days with
@@ -222,6 +225,7 @@ def process_game(
         data=data_train,
         game=game,
         exclude_ids=exclude_ids,
+        match_trend=match_trend,
         rng=rng,
     )
     if len(control_ids) == 0:
@@ -240,7 +244,9 @@ def process_game(
         X_train=X_train,
         y_train=y_train,
         X_test=X_test,
+        min_effective_controls=min_effective_controls,
     )
+    effective_controls = float(1 / np.sum(weights**2))
 
     train_error = fit_error(y_train, y_pred_train)
     poor_fit = train_error > max_fit_error
@@ -288,6 +294,8 @@ def process_game(
             control_ids=control_ids,
             num_games=placebo_games,
             exclude_ids=exclude_ids,
+            match_trend=match_trend,
+            min_effective_controls=min_effective_controls,
             rng=rng,
         )
         placebo_results = [
@@ -350,6 +358,7 @@ def process_game(
         susd_effect_rel=pct_new_ratings,
         fit_error=train_error,
         poor_fit=poor_fit,
+        effective_controls=effective_controls,
         history_days=history_days,
         short_history=short_history,
         model=model,
