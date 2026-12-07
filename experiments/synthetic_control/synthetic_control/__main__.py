@@ -108,13 +108,16 @@ def _arg_parse():
         "--placebo-games",
         type=int,
         default=128,
-        help="Number of control games to run the placebo test for",
+        help="Number of placebo games with a good fit to compare the effect to",
     )
     parser.add_argument(
         "--placebo-max-error",
         type=float,
         default=0.5,
-        help="Ignore placebo games whose fit error is above this",
+        help=(
+            "Ignore placebo games whose fit error is above this "
+            "and draw another control game instead"
+        ),
     )
     parser.add_argument(
         "--output-dir",

@@ -221,9 +221,6 @@ def sample_control_and_predict(
 class PlaceboResult:
     bgg_id: str
     effect: np.ndarray
-    # Effect at the end relative to the game's new ratings after the review,
-    # None if it got none
-    effect_rel: float | None
     train_error: float
 
 
@@ -234,6 +231,7 @@ def placebo_test(
     control_ids: np.ndarray,
     *,
     num_games: int = 128,
+    max_error: float | None = None,
     exclude_ids: Collection[int] = (),
     match_trend: bool = True,
     min_effective_controls: float = 1.0,
@@ -241,25 +239,26 @@ def placebo_test(
 ) -> list[PlaceboResult]:
     """Placebo test: pretend games from the control group got the treatment.
 
-    Fits the same synthetic control for a random sample of the treated game's
-    control group, as if each of them had been reviewed on the same day. If the
-    treated game's effect is large compared to these placebo effects, it is
-    unlikely to be down to chance. See Abadie, Diamond & Hainmueller (2010),
+    Fits the same synthetic control for games from the treated game's control
+    group, in random order, as if each of them had been reviewed on the same day.
+    If the treated game's effect is large compared to these placebo effects, it
+    is unlikely to be down to chance. See Abadie, Diamond & Hainmueller (2010),
     https://doi.org/10.1198/jasa.2009.ap08746, and the "Making Inference"
     section of https://matheusfacure.github.io/python-causality-handbook/15-Synthetic-Control.html
     (which calls it "Fisher's Exact Test").
+
+    Stops once num_games placebo games have a fit error of at most max_error
+    (any fit error if None), or the control group is used up. Returns every
+    fitted placebo game, including those above max_error.
     """
 
     rng = np.random.default_rng() if rng is None else rng
 
-    placebo_ids = rng.choice(
-        control_ids,
-        min(num_games, len(control_ids)),
-        replace=False,
-    )
-
-    results = []
-    for bgg_id in placebo_ids:
+    results: list[PlaceboResult] = []
+    good_fits = 0
+    for bgg_id in rng.permutation(control_ids):
+        if good_fits >= num_games:
+            break
         placebo_game = replace(game, bgg_id=int(bgg_id), name=str(bgg_id))
         predictions = sample_control_and_predict(
             placebo_game,
@@ -276,14 +275,15 @@ def placebo_test(
         y_train = data_train[str(bgg_id)].to_numpy()
         y_test = data_test[str(bgg_id)].to_numpy()
         effect = np.concatenate((y_train - y_pred_train, y_test - y_pred_test))
-        new_ratings = y_test[-1] - y_train[-1]
+        train_error = fit_error(y_train, y_pred_train)
         results.append(
             PlaceboResult(
                 bgg_id=str(bgg_id),
                 effect=effect,
-                effect_rel=float(effect[-1] / new_ratings) if new_ratings > 0 else None,
-                train_error=fit_error(y_train, y_pred_train),
+                train_error=train_error,
             )
         )
+        if max_error is None or train_error <= max_error:
+            good_fits += 1
 
     return results

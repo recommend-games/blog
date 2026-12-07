@@ -28,6 +28,9 @@ LOGGER = logging.getLogger(__name__)
 DEFAULT_RESAMPLES = 10_000
 DEFAULT_SEED = 11
 SIGNIFICANCE_LEVEL = 0.05
+# Fewest placebo games for a placebo p-value: with n placebo games, the
+# smallest p-value is 1 / (n + 1), below 0.05 only from 20 on
+MIN_PLACEBO_GAMES = 20
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -126,10 +129,12 @@ def load_results(
                 "placebo_games": placebo_games,
                 "placebo_larger_effect": placebo_larger,
                 # Share of the placebo games and the game itself with at least
-                # the game's effect
+                # the game's effect, only with enough placebo games
                 "placebo_p_value": (
                     (placebo_larger + 1) / (placebo_games + 1)
-                    if placebo_games is not None and placebo_larger is not None
+                    if placebo_games is not None
+                    and placebo_games >= MIN_PLACEBO_GAMES
+                    and placebo_larger is not None
                     else None
                 ),
                 "plot_path_synthetic_control": result.get(

@@ -66,15 +66,15 @@ Main options:
 | `--min-history-days` | 30 | Flag a short history if the game has counts on fewer days before the review |
 | `--placebo BGG_ID` | none | Run the placebo test for this review (repeat for several) |
 | `--placebo-all` | off | Run the placebo test for every review |
-| `--placebo-games` | 128 | Number of control games in the placebo test |
-| `--placebo-max-error` | 0.5 | Ignore placebo games with a fit error above this |
+| `--placebo-games` | 128 | Number of placebo games with a good fit in the placebo test |
+| `--placebo-max-error` | 0.5 | Ignore placebo games with a fit error above this and draw another control game instead |
 | `--jobs` | 1 | Number of reviews to process in parallel (0: one per CPU); the results are the same |
 | `--output-dir` | `results-2026` | Where to write plots and results |
 | `--plot-dir`, `--results-path` | the output directory | Override where plots and results go |
 
 ### Placebo test
 
-The placebo test ([Abadie, Diamond & Hainmueller 2010](https://doi.org/10.1198/jasa.2009.ap08746)) pretends that games from the control group got the same review on the same day, and fits the same model for each of them. If the real game's effect is large compared to these placebo effects, it is unlikely to be down to chance. For each game passed with `--placebo` (or every review with `--placebo-all`), the log reports how many placebo games show a larger effect, `results.json` stores the counts and each placebo game's effect relative to its new ratings after the review (`placebo_effects_rel`, comparable to the review's `susd_effect_rel`), and two more plots are written: `<bgg_id>_susd_effect.svg` (the effect over time) and `<bgg_id>_susd_effect_placebo.svg` (the same with the placebo effects behind it).
+The placebo test ([Abadie, Diamond & Hainmueller 2010](https://doi.org/10.1198/jasa.2009.ap08746)) pretends that games from the control group got the same review on the same day, and fits the same model for each of them. If the real game's effect is large compared to these placebo effects, it is unlikely to be down to chance. Placebo games are drawn from the control group in random order until `--placebo-games` of them have a fit error of at most `--placebo-max-error` (the others are ignored, as their effect is mostly noise), or the control group is used up. The comparison is in extra ratings, not relative to the new ratings: the control games are of a similar size anyway, and the game's relative effect can't reach 100%, as its new ratings include the effect, while a placebo game's can. For each game passed with `--placebo` (or every review with `--placebo-all`), the log reports how many placebo games show a larger effect, `results.json` stores the counts, and two more plots are written: `<bgg_id>_susd_effect.svg` (the effect over time) and `<bgg_id>_susd_effect_placebo.svg` (the same with the placebo effects behind it).
 
 ## 3. Article outputs
 
@@ -91,7 +91,7 @@ Reads `results-2026/results.json` and writes next to it:
 * `top_effects.md`: the 10 largest relative effects among reviews with at least `--min-new-ratings` (100) new ratings;
 * `reviews_2023.md`: the 2024 article's reviews (from `results/results.json`, which counted collection items) next to the new results.
 
-Reviews with a poor fit or a short history are in the CSV and `reviews.md`, but left out of everything else. The placebo p-value is (placebo games with at least the game's effect + 1) / (placebo games + 1), so it needs a run with `--placebo-all`. The eras are defined in `synthetic_control/outputs.py`; the last one is marked preliminary. Game names come from the newest ranking snapshot and data dump, see `--rankings-dir`.
+Reviews with a poor fit or a short history are in the CSV and `reviews.md`, but left out of everything else. The placebo p-value is (placebo games with at least the game's effect + 1) / (placebo games + 1), so it needs a run with `--placebo-all`. It's left out for reviews with fewer than 20 placebo games, where it can't get below 0.05. The eras are defined in `synthetic_control/outputs.py`; the last one is marked preliminary. Game names come from the newest ranking snapshot and data dump, see `--rankings-dir`.
 
 ```bash
 uv run python -m synthetic_control.table     # results table in Markdown
