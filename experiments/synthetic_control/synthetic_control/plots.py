@@ -1,6 +1,7 @@
 import logging
 import math
 import os
+import textwrap
 from collections.abc import Collection
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -78,10 +79,21 @@ def plot_ratings(
     ax.tick_params(axis="x", labelrotation=45)
     ax.set_xlabel("")
     ax.set_ylabel(y_label)
-    ax.set_title("")
+    ax.set_title(_title(game))
     ax.legend()
 
     return ax
+
+
+def _title(game: GameData) -> str:
+    """The game's name (wrapped if long) and the review date."""
+
+    review_day = (
+        game.date_review.date()
+        if isinstance(game.date_review, datetime)
+        else game.date_review
+    )
+    return f"{textwrap.fill(game.name, 50)}\nSU&SD review on {review_day.isoformat()}"
 
 
 def plot_effect(
@@ -129,7 +141,7 @@ def plot_effect(
 
     ax.set_xlabel("")
     ax.set_ylabel(y_label)
-    ax.set_title("")
+    ax.set_title(_title(game))
     ax.legend()
 
     return ax
@@ -149,10 +161,12 @@ def plot_placebo(
     if ax is None:
         _, ax = plt.subplots()
 
-    for placebo_result in placebo_results:
+    for i, placebo_result in enumerate(placebo_results):
         sns.lineplot(
             x=data["timestamp"],
             y=placebo_result.effect,
+            # One legend entry for all placebo games
+            label="Placebo games" if i == 0 else None,
             color="pink",
             lw=2,
             alpha=0.4,
@@ -320,11 +334,11 @@ def process_game(
             placebo_max_error,
         )
 
-    plot_path_effect = None
     plot_path_placebo = None
     if plot_dir is None:
         plot_path_ratings = None
         plot_path_synthetic_control = None
+        plot_path_effect = None
     else:
         plot_dir = Path(plot_dir).resolve()
 
@@ -340,13 +354,13 @@ def process_game(
         plt.savefig(plot_path_synthetic_control)
         plt.close()
 
-        if placebo_games > 0:
-            plot_path_effect = plot_dir / f"{game.key}_susd_effect.svg"
-            plot_effect(data, game, y_pred)
-            plt.tight_layout()
-            plt.savefig(plot_path_effect)
-            plt.close()
+        plot_path_effect = plot_dir / f"{game.key}_susd_effect.svg"
+        plot_effect(data, game, y_pred)
+        plt.tight_layout()
+        plt.savefig(plot_path_effect)
+        plt.close()
 
+        if placebo_games > 0:
             plot_path_placebo = plot_dir / f"{game.key}_susd_effect_placebo.svg"
             plot_placebo(data, game, y_pred, placebo_results)
             plt.tight_layout()

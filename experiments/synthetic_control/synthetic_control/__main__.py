@@ -12,7 +12,8 @@ import numpy as np
 import polars as pl
 
 from synthetic_control import init_logging
-from synthetic_control.data import load_counts
+from synthetic_control.data import DEFAULT_RANKINGS_DIR, load_counts
+from synthetic_control.outputs import game_names
 from synthetic_control.plots import process_game
 from synthetic_control.reviews import REVIEWS_2023, load_reviews
 
@@ -53,6 +54,12 @@ def _arg_parse():
         type=str,
         default="./data",
         help="Directory to read the data from",
+    )
+    parser.add_argument(
+        "--rankings-dir",
+        type=Path,
+        default=DEFAULT_RANKINGS_DIR,
+        help="Ranking snapshots, for the game names",
     )
     parser.add_argument(
         "--days-before",
@@ -187,7 +194,7 @@ def _main():
         reviews = REVIEWS_2023
         LOGGER.info("Using the %d reviews from the 2024 article", len(reviews))
     else:
-        reviews = load_reviews(args.videos_file)
+        reviews = load_reviews(args.videos_file, names=game_names(args.rankings_dir))
         LOGGER.info("Using %d reviews from <%s>", len(reviews), args.videos_file)
 
     unknown_placebo_ids = set(args.placebo) - {game.bgg_id for game in reviews}

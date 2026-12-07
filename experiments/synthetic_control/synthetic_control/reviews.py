@@ -1,4 +1,5 @@
 import os
+from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date, datetime
 from pathlib import Path
@@ -12,6 +13,7 @@ class GameData:
     name: str
     date_review: date | datetime
     video_id: str | None = None
+    video_title: str | None = None
     days_before: int = 60
     days_after: int = 30
     max_control_games: int = 300
@@ -22,12 +24,19 @@ class GameData:
         return f"{self.bgg_id}_{self.video_id}" if self.video_id else str(self.bgg_id)
 
 
-def load_reviews(videos_file: os.PathLike) -> tuple[GameData, ...]:
+def load_reviews(
+    videos_file: os.PathLike,
+    *,
+    names: Mapping[int, str] | None = None,
+) -> tuple[GameData, ...]:
     """The reviews selected in the video table (include is true), oldest first.
 
-    The review date is the date of the YouTube upload (UTC), the name the video's
-    title. See videos/README.md for which videos count as reviews.
+    The review date is the date of the YouTube upload (UTC). The name is the
+    game's name from names (see outputs.game_names), or the video's title for a
+    game without one. See videos/README.md for which videos count as reviews.
     """
+
+    names = names or {}
 
     videos = (
         pl.read_csv(
@@ -42,9 +51,10 @@ def load_reviews(videos_file: os.PathLike) -> tuple[GameData, ...]:
     return tuple(
         GameData(
             bgg_id=int(row["bgg_ids"]),
-            name=row["title"],
+            name=names.get(int(row["bgg_ids"]), row["title"]),
             date_review=row["published_at"],
             video_id=row["video_id"],
+            video_title=row["title"],
         )
         for row in videos.iter_rows(named=True)
     )

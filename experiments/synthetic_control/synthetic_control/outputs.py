@@ -97,7 +97,8 @@ def load_results(
     it counts for the summaries (no poor fit and no short history).
 
     Without names, or for a game without one, the name in the results is used
-    (the video title in the 2026 results, the game in the 2024 article's).
+    (the game's name, or the video title in 2026 results written before the
+    model looked up the names).
     """
 
     with Path(results_path).open() as file:
@@ -115,7 +116,7 @@ def load_results(
                 "game": names.get(game["bgg_id"], game["name"]),
                 "bgg_id": game["bgg_id"],
                 "video_id": game.get("video_id"),
-                "video_title": game["name"],
+                "video_title": game.get("video_title") or game["name"],
                 "review_date": review_date,
                 "era": era_of(review_date),
                 "num_ratings_before_review": result["num_ratings_before_review"],

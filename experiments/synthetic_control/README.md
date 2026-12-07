@@ -37,9 +37,9 @@ uv run python -m synthetic_control --placebo 332686
 Fits a synthetic control for every review selected in the video table (`include` is true, see [`videos/README.md`](videos/README.md)) and writes to `results-2026/`:
 
 * `results.json`: effect, fit and model weights per review;
-* `<bgg_id>_<video_id>_ratings.svg` and `<bgg_id>_<video_id>_synthetic_control.svg` per review (without `_<video_id>` for the 2024 article's reviews).
+* `<bgg_id>_<video_id>_ratings.svg`, `<bgg_id>_<video_id>_synthetic_control.svg` and `<bgg_id>_<video_id>_susd_effect.svg` (the effect over time) per review (without `_<video_id>` for the 2024 article's reviews).
 
-The review date is the date of the YouTube upload (UTC). Reviews whose window isn't fully covered by the data are skipped, as are games without any count before the review.
+The review date is the date of the YouTube upload (UTC). The plots and `results.json` name the game as in the newest ranking snapshot and data dump (see `--rankings-dir`); `results.json` also keeps the video's title. Reviews whose window isn't fully covered by the data are skipped, as are games without any count before the review.
 
 The model fits the game's new ratings per day before the review (averaged over the last 7 days), not its count, so the synthetic game has to match the game's trend up to the review, e.g. a slowdown after its release, and a game with many ratings doesn't need control games of the same size:
 
@@ -57,6 +57,7 @@ Main options:
 | :----- | :------ | :------ |
 | `--mode` | `ratings` | `ratings` (BGG ratings) or `collections` (collection items, as in the 2024 article) |
 | `--videos-file` | `videos/shutupandsitdown.csv` | Video table with the selected reviews |
+| `--rankings-dir` | `../../../bgg-ranking-historicals` | Ranking snapshots, for the game names |
 | `--reviews-2023` | off | Only run the 22 reviews from the 2024 article |
 | `--random-seed` | 11 | Seed for sampling the control games |
 | `--days-before`, `--days-after` | 90, 60 | Window around the review |
@@ -74,7 +75,7 @@ Main options:
 
 ### Placebo test
 
-The placebo test ([Abadie, Diamond & Hainmueller 2010](https://doi.org/10.1198/jasa.2009.ap08746)) pretends that games from the control group got the same review on the same day, and fits the same model for each of them. If the real game's effect is large compared to these placebo effects, it is unlikely to be down to chance. Placebo games are drawn from the control group in random order until `--placebo-games` of them have a fit error of at most `--placebo-max-error` (the others are ignored, as their effect is mostly noise), or the control group is used up. The comparison is in extra ratings, not relative to the new ratings: the control games are of a similar size anyway, and the game's relative effect can't reach 100%, as its new ratings include the effect, while a placebo game's can. For each game passed with `--placebo` (or every review with `--placebo-all`), the log reports how many placebo games show a larger effect, `results.json` stores the counts, and two more plots are written: `<bgg_id>_susd_effect.svg` (the effect over time) and `<bgg_id>_susd_effect_placebo.svg` (the same with the placebo effects behind it).
+The placebo test ([Abadie, Diamond & Hainmueller 2010](https://doi.org/10.1198/jasa.2009.ap08746)) pretends that games from the control group got the same review on the same day, and fits the same model for each of them. If the real game's effect is large compared to these placebo effects, it is unlikely to be down to chance. Placebo games are drawn from the control group in random order until `--placebo-games` of them have a fit error of at most `--placebo-max-error` (the others are ignored, as their effect is mostly noise), or the control group is used up. The comparison is in extra ratings, not relative to the new ratings: the control games are of a similar size anyway, and the game's relative effect can't reach 100%, as its new ratings include the effect, while a placebo game's can. For each game passed with `--placebo` (or every review with `--placebo-all`), the log reports how many placebo games show a larger effect, `results.json` stores the counts, and one more plot is written: `<bgg_id>_susd_effect_placebo.svg` (the effect over time with the placebo effects behind it).
 
 ## 3. Article outputs
 
