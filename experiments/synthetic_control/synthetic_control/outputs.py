@@ -1,8 +1,8 @@
 """Outputs for the article: CSV, main chart, era table, biggest effects, 2023 reviews.
 
-Reads a results.json written by `python -m synthetic_control`. Reviews with a
-poor fit or a short history stay in the CSV and the per-review table, but are
-left out of every summary.
+Reads a results.json written by `python -m synthetic_control`. Reviews with any of
+the flags in EXCLUSIONS stay in the CSV and the per-review table, with the reasons
+in the column exclusion, but are left out of every summary.
 """
 
 import json
@@ -18,7 +18,9 @@ import polars as pl
 import seaborn as sns
 from matplotlib import dates as mdates
 from matplotlib import pyplot as plt
+from matplotlib.axes import Axes
 from matplotlib.ticker import PercentFormatter
+from scipy.stats import norm
 
 from synthetic_control.data import DEFAULT_RANKINGS_DIR
 from synthetic_control.table import result_table
@@ -31,6 +33,20 @@ SIGNIFICANCE_LEVEL = 0.05
 # Fewest placebo games for a placebo p-value: with n placebo games, the
 # smallest p-value is 1 / (n + 1), below 0.05 only from 20 on
 MIN_PLACEBO_GAMES = 20
+# Window of the rolling shares in the main chart: with about 10 reviews a year in
+# the summaries, a shorter one often holds too few reviews
+ROLLING_WINDOW_MONTHS = 24
+
+# Flags in results.json that leave a review out of the summaries, with the reason
+# in the outputs, see plots.process_game and __main__
+EXCLUSIONS = (
+    ("poor_fit", "poor fit"),
+    ("short_history", "short history"),
+    ("launch_phase", "launch phase"),
+    ("poor_count_fit", "poor fit of the counts"),
+    ("few_controls", "few control games"),
+    ("other_review_in_window", "another review in the window"),
+)
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -111,6 +127,11 @@ def load_results(
         review_date = date.fromisoformat(game["date_review"][:10])
         placebo_games = result.get("placebo_games")
         placebo_larger = result.get("placebo_larger_effect")
+        has_p_value = (
+            placebo_games is not None
+            and placebo_games >= MIN_PLACEBO_GAMES
+            and placebo_larger is not None
+        )
         rows.append(
             {
                 "game": names.get(game["bgg_id"], game["name"]),
@@ -125,17 +146,26 @@ def load_results(
                 "susd_effect": result["susd_effect"],
                 "susd_effect_rel": result["susd_effect_rel"],
                 "fit_error": result.get("fit_error"),
-                "poor_fit": result.get("poor_fit", False),
-                "short_history": result.get("short_history", False),
+                "growth_ratio": result.get("growth_ratio"),
+                "count_gap": result.get("count_gap"),
+                "effective_controls": result.get("effective_controls"),
+                **{flag: result.get(flag, False) for flag, _ in EXCLUSIONS},
+                "exclusion": ", ".join(
+                    reason for flag, reason in EXCLUSIONS if result.get(flag, False)
+                ),
                 "placebo_games": placebo_games,
                 "placebo_larger_effect": placebo_larger,
                 # Share of the placebo games and the game itself with at least
                 # the game's effect, only with enough placebo games
                 "placebo_p_value": (
-                    (placebo_larger + 1) / (placebo_games + 1)
-                    if placebo_games is not None
-                    and placebo_games >= MIN_PLACEBO_GAMES
-                    and placebo_larger is not None
+                    (placebo_larger + 1) / (placebo_games + 1) if has_p_value else None
+                ),
+                # The same for at most the game's effect: the placebo games
+                # with a smaller effect (ties are as good as impossible, the
+                # placebo effects aren't whole numbers)
+                "placebo_p_value_lower": (
+                    (placebo_games - placebo_larger + 1) / (placebo_games + 1)
+                    if has_p_value
                     else None
                 ),
                 "plot_path_synthetic_control": result.get(
@@ -149,12 +179,16 @@ def load_results(
         schema_overrides={
             "video_id": pl.String,
             "fit_error": pl.Float64,
+            "growth_ratio": pl.Float64,
+            "count_gap": pl.Float64,
+            "effective_controls": pl.Float64,
             "placebo_games": pl.Int64,
             "placebo_larger_effect": pl.Int64,
             "placebo_p_value": pl.Float64,
+            "placebo_p_value_lower": pl.Float64,
             "plot_path_synthetic_control": pl.String,
         },
-    ).with_columns(in_summary=~pl.col("poor_fit") & ~pl.col("short_history"))
+    ).with_columns(in_summary=pl.col("exclusion") == "")
 
 
 def bootstrap_median(
@@ -223,7 +257,9 @@ def era_table(
             continue
         effects = era_results["susd_effect_rel"].to_numpy()
         low, high = bootstrap_median(effects, resamples=resamples, rng=rng)
-        p_values = era_results["placebo_p_value"].drop_nulls()
+        tested = era_results.drop_nulls("placebo_p_value")
+        above = tested["placebo_p_value"].to_numpy() < SIGNIFICANCE_LEVEL
+        below = tested["placebo_p_value_lower"].to_numpy() < SIGNIFICANCE_LEVEL
         rows.append(
             {
                 "era": name,
@@ -235,55 +271,124 @@ def era_table(
                     np.median(era_results["susd_effect"].to_numpy())
                 ),
                 "share_positive": float(np.mean(effects > 0)),
-                "placebo_tested": len(p_values),
-                "share_beat_placebos": (
-                    float(np.mean(p_values.to_numpy() < SIGNIFICANCE_LEVEL))
-                    if len(p_values)
-                    else None
-                ),
+                "placebo_tested": len(tested),
+                # Effect larger (smaller) than nearly all placebo effects
+                "share_above_placebos": float(np.mean(above)) if len(tested) else None,
+                "share_below_placebos": float(np.mean(below)) if len(tested) else None,
+                "share_either": float(np.mean(above | below)) if len(tested) else None,
             }
         )
     return pl.DataFrame(rows)
 
 
-def rolling_median(
+def wilson_interval(
+    successes: int, total: int, *, confidence: float = 0.95
+) -> tuple[float, float]:
+    """Wilson score interval for a share of successes."""
+
+    z = float(norm.ppf(1 - (1 - confidence) / 2))
+    share = successes / total
+    centre = (share + z**2 / (2 * total)) / (1 + z**2 / total)
+    half = (
+        z
+        * np.sqrt(share * (1 - share) / total + z**2 / (4 * total**2))
+        / (1 + z**2 / total)
+    )
+    return float(centre - half), float(centre + half)
+
+
+def rolling_significance(
     results: pl.DataFrame,
     *,
-    window_days: int = 365,
+    window_months: int = ROLLING_WINDOW_MONTHS,
     min_reviews: int = 10,
-    resamples: int = 2_000,
-    rng: np.random.Generator,
 ) -> pl.DataFrame:
-    """Median effect of the reviews in a window centred on the first of each month,
-    with a bootstrap interval; months with fewer than min_reviews are left out."""
+    """Shares of the reviews with a significantly positive and a significantly
+    negative effect in a window centred on the first of each month, with Wilson
+    intervals; null for months with fewer than min_reviews placebo-tested
+    reviews."""
 
-    summary = results.filter("in_summary")
-    days = summary["review_date"].to_numpy().astype("datetime64[D]")
-    effects = summary["susd_effect_rel"].to_numpy()
-    half_window = np.timedelta64(window_days // 2, "D")
+    tested = results.filter("in_summary").drop_nulls("placebo_p_value")
+    days = tested["review_date"].to_numpy().astype("datetime64[D]")
+    above = tested["placebo_p_value"].to_numpy() < SIGNIFICANCE_LEVEL
+    below = tested["placebo_p_value_lower"].to_numpy() < SIGNIFICANCE_LEVEL
+    half_window = np.timedelta64(round(window_months * 365.25 / 12 / 2), "D")
 
-    first = summary["review_date"].min()
-    last = summary["review_date"].max()
+    first = tested["review_date"].min()
+    last = tested["review_date"].max()
     assert isinstance(first, date) and isinstance(last, date)
     months = pl.date_range(first.replace(day=1), last, interval="1mo", eager=True)
 
     rows = []
     for month in months:
         day = np.datetime64(month, "D")
-        in_window = effects[(days >= day - half_window) & (days <= day + half_window)]
-        if len(in_window) < min_reviews:
-            continue
-        low, high = bootstrap_median(in_window, resamples=resamples, rng=rng)
-        rows.append(
-            {
-                "month": month,
-                "reviews": len(in_window),
-                "median": float(np.median(in_window)),
-                "low": low,
-                "high": high,
-            }
-        )
-    return pl.DataFrame(rows)
+        in_window = (days >= day - half_window) & (days <= day + half_window)
+        total = int(in_window.sum())
+        row: dict[str, object] = {"month": month, "reviews": total}
+        if total >= min_reviews:
+            for name, significant in (("above", above), ("below", below)):
+                successes = int(significant[in_window].sum())
+                low, high = wilson_interval(successes, total)
+                row |= {
+                    f"share_{name}": successes / total,
+                    f"{name}_low": low,
+                    f"{name}_high": high,
+                }
+        rows.append(row)
+    return pl.DataFrame(
+        rows,
+        schema={
+            "month": pl.Date,
+            "reviews": pl.Int64,
+            **{
+                f"{prefix}{name}{suffix}": pl.Float64
+                for name in ("above", "below")
+                for prefix, suffix in (("share_", ""), ("", "_low"), ("", "_high"))
+            },
+        },
+    )
+
+
+# Colours of the reviews by their placebo test
+SIGNIFICANCE_COLOURS = {
+    "Significantly positive": "crimson",
+    "Significantly negative": "royalblue",
+    "Neither": "grey",
+}
+
+
+def _mark_eras(ax: Axes, first_review: date, *, labels: bool) -> None:
+    """Dashed lines between the eras and dotted ones at the staff changes, with
+    the eras' names above the plot area and the staff changes at its bottom."""
+
+    starts = [first_review, *(era.end for era in ERAS[:-1])]
+    for start, era in zip(starts, ERAS, strict=True):
+        assert start is not None
+        if era is not ERAS[0]:
+            ax.axvline(mdates.date2num(start), color="purple", linestyle="--", lw=1.5)
+        if labels:
+            ax.annotate(
+                era.name + ("\n(preliminary)" if era.preliminary else ""),
+                xy=(start, 1),
+                xycoords=("data", "axes fraction"),
+                xytext=(3, 3),
+                textcoords="offset points",
+                va="bottom",
+                fontsize=9,
+            )
+    for day, label in STAFF_CHANGES:
+        ax.axvline(mdates.date2num(day), color="purple", linestyle=":", lw=1.5)
+        if labels:
+            ax.annotate(
+                label,
+                xy=(day, 0),
+                xycoords=("data", "axes fraction"),
+                xytext=(3, 3),
+                textcoords="offset points",
+                va="bottom",
+                fontsize=9,
+                rotation=90,
+            )
 
 
 def plot_trend(
@@ -292,80 +397,85 @@ def plot_trend(
     *,
     paths: tuple[os.PathLike, ...],
 ) -> None:
-    """One dot per review in the summaries, the rolling median with its interval,
-    and dashed lines at the staff changes."""
+    """Top: one dot per review in the summaries, coloured by its placebo test.
+    Bottom: the rolling shares of reviews with a significantly positive and a
+    significantly negative effect, against what chance alone gives. Both with the
+    eras and staff changes."""
 
     sns.set_style("dark")
-    summary = results.filter("in_summary")
-    _, ax = plt.subplots(figsize=(10, 5))
-
-    ax.axhline(0, color="grey", lw=1)
-    ax.scatter(
-        summary["review_date"],
-        summary["susd_effect_rel"],
-        s=16,
-        color="purple",
-        alpha=0.5,
-        label="Review",
+    summary = results.filter("in_summary").with_columns(
+        significance=pl.when(pl.col("placebo_p_value") < SIGNIFICANCE_LEVEL)
+        .then(pl.lit("Significantly positive"))
+        .when(pl.col("placebo_p_value_lower") < SIGNIFICANCE_LEVEL)
+        .then(pl.lit("Significantly negative"))
+        .otherwise(pl.lit("Neither"))
     )
-    ax.fill_between(
-        rolling["month"],
-        rolling["low"],
-        rolling["high"],
-        color="crimson",
-        alpha=0.2,
-        label="95% interval",
+    fig, (ax_effects, ax_shares) = plt.subplots(
+        2,
+        1,
+        figsize=(11, 8),
+        sharex=True,
+        gridspec_kw={"height_ratios": [3, 2]},
     )
-    ax.plot(
-        rolling["month"],
-        rolling["median"],
-        color="crimson",
-        lw=3,
-        label="12-month median",
-    )
-
-    # Era labels above the plot area, at the start of each era. The first era
-    # starts before the data: label it at the first review.
     first_review = summary["review_date"].min()
     assert isinstance(first_review, date)
-    starts = [first_review, *(era.end for era in ERAS[:-1])]
-    for start, era in zip(starts, ERAS, strict=True):
-        assert start is not None
-        if era is not ERAS[0]:
-            ax.axvline(mdates.date2num(start), color="purple", linestyle="--", lw=1.5)
-        ax.annotate(
-            era.name + ("\n(preliminary)" if era.preliminary else ""),
-            xy=(start, 1),
-            xycoords=("data", "axes fraction"),
-            xytext=(3, 3),
-            textcoords="offset points",
-            va="bottom",
-            fontsize=9,
-        )
-    # Staff changes within an era at the bottom of the plot area, where there
-    # are hardly any reviews
-    for day, label in STAFF_CHANGES:
-        ax.axvline(mdates.date2num(day), color="purple", linestyle=":", lw=1.5)
-        ax.annotate(
-            label,
-            xy=(day, 0),
-            xycoords=("data", "axes fraction"),
-            xytext=(3, 3),
-            textcoords="offset points",
-            va="bottom",
-            fontsize=9,
-            rotation=90,
-        )
 
-    ax.yaxis.set_major_formatter(PercentFormatter(1.0))
-    ax.set_ylabel("SU&SD effect (share of new ratings)")
-    ax.set_title("The SU&SD effect over time", pad=32)
-    ax.legend(loc="lower left")
-    plt.tight_layout()
+    ax_effects.axhline(0, color="grey", lw=1)
+    for significance, colour in SIGNIFICANCE_COLOURS.items():
+        reviews = summary.filter(pl.col("significance") == significance)
+        ax_effects.scatter(
+            reviews["review_date"],
+            reviews["susd_effect_rel"],
+            s=20,
+            color=colour,
+            alpha=0.7,
+            label=f"{significance} ({len(reviews)})",
+        )
+    _mark_eras(ax_effects, first_review, labels=True)
+    ax_effects.yaxis.set_major_formatter(PercentFormatter(1.0))
+    ax_effects.set_ylabel("SU&SD effect\n(share of new ratings)")
+    ax_effects.set_title("The SU&SD effect over time", pad=32)
+    ax_effects.legend(
+        title="Review, by placebo test", loc="center left", bbox_to_anchor=(1.01, 0.5)
+    )
+
+    # Months with too few reviews are NaN, which leaves gaps in the lines and the
+    # intervals instead of bridging them
+    months = rolling["month"].to_numpy()
+    for name, label, colour in (
+        ("above", "Significantly positive", "crimson"),
+        ("below", "Significantly negative", "royalblue"),
+    ):
+        ax_shares.fill_between(
+            months,
+            rolling[f"{name}_low"].to_numpy(),
+            rolling[f"{name}_high"].to_numpy(),
+            color=colour,
+            alpha=0.15,
+        )
+        ax_shares.plot(
+            months, rolling[f"share_{name}"].to_numpy(), color=colour, lw=3, label=label
+        )
+    ax_shares.axhline(
+        SIGNIFICANCE_LEVEL,
+        color="black",
+        linestyle="--",
+        lw=1,
+        label=f"By chance alone ({SIGNIFICANCE_LEVEL:.0%})",
+    )
+    _mark_eras(ax_shares, first_review, labels=False)
+    ax_shares.set_ylim(0, 1)
+    ax_shares.yaxis.set_major_formatter(PercentFormatter(1.0))
+    ax_shares.set_ylabel(f"Share of reviews\n({ROLLING_WINDOW_MONTHS}-month window)")
+    ax_shares.legend(
+        title="95% intervals shaded", loc="center left", bbox_to_anchor=(1.01, 0.5)
+    )
+
+    fig.tight_layout()
     for path in paths:
-        plt.savefig(path, dpi=200)
+        fig.savefig(path, dpi=200)
         LOGGER.info("Saved the main chart to <%s>", path)
-    plt.close()
+    plt.close(fig)
 
 
 def top_effects(
@@ -417,6 +527,7 @@ def compare_2023(
                 "review_date": new_review.get("review_date"),
                 "susd_effect_rel": new_review.get("susd_effect_rel"),
                 "in_summary": new_review.get("in_summary"),
+                "exclusion": new_review.get("exclusion"),
                 "placebo_p_value": new_review.get("placebo_p_value"),
             }
         )
@@ -426,6 +537,7 @@ def compare_2023(
             "review_date": pl.Date,
             "susd_effect_rel": pl.Float64,
             "in_summary": pl.Boolean,
+            "exclusion": pl.String,
             "placebo_p_value": pl.Float64,
         },
     )
@@ -464,7 +576,9 @@ def era_markdown(eras: pl.DataFrame, permutation_p_value: float) -> str:
             ),
             f"{row['median_extra_ratings']:+.0f}",
             _percent(row["share_positive"], sign=False),
-            _percent(row["share_beat_placebos"], sign=False),
+            _percent(row["share_above_placebos"], sign=False),
+            _percent(row["share_below_placebos"], sign=False),
+            _percent(row["share_either"], sign=False),
         ]
         for row in eras.iter_rows(named=True)
     ]
@@ -476,13 +590,19 @@ def era_markdown(eras: pl.DataFrame, permutation_p_value: float) -> str:
             "95% interval",
             "Median extra ratings",
             "Positive",
-            "Beat placebos",
+            "Significantly positive",
+            "Significantly negative",
+            "Either",
         ],
-        [":---", "---:", "---:", ":---:", "---:", "---:", "---:"],
+        [":---", "---:", "---:", ":---:", "---:", "---:", "---:", "---:", "---:"],
         rows,
     )
     return (
-        f"{table}\n\nPermutation test on the era labels: p = {permutation_p_value:.3f}"
+        f"{table}\n\n"
+        "Significantly positive (negative): the effect is larger (smaller) than "
+        f"nearly all placebo effects, p < {SIGNIFICANCE_LEVEL} "
+        f"(by chance alone: {SIGNIFICANCE_LEVEL:.0%} each).\n\n"
+        f"Permutation test on the era labels: p = {permutation_p_value:.3f}"
     )
 
 
@@ -513,7 +633,7 @@ def compare_2023_markdown(comparison: pl.DataFrame) -> str:
             _percent(row["old_effect_rel"]),
             row["review_date"].isoformat() if row["review_date"] else "–",
             _percent(row["susd_effect_rel"])
-            + ("" if row["in_summary"] in (True, None) else " (flagged)"),
+            + ("" if row["in_summary"] in (True, None) else f" ({row['exclusion']})"),
             _p_value(row["placebo_p_value"]),
         ]
         for row in comparison.iter_rows(named=True)
@@ -538,11 +658,14 @@ CSV_COLUMNS = (
     "susd_effect",
     "susd_effect_rel",
     "fit_error",
-    "poor_fit",
-    "short_history",
+    "growth_ratio",
+    "count_gap",
+    "effective_controls",
+    "exclusion",
     "placebo_games",
     "placebo_larger_effect",
     "placebo_p_value",
+    "placebo_p_value_lower",
 )
 
 
@@ -611,7 +734,7 @@ def _main():
 
     (output_dir / "reviews.md").write_text(result_table(results) + "\n")
 
-    rolling = rolling_median(results, rng=rng)
+    rolling = rolling_significance(results)
     plot_trend(
         results,
         rolling,

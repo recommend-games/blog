@@ -4,20 +4,15 @@ import polars as pl
 def result_table(results: pl.DataFrame) -> str:
     """Per-review results in Markdown, from outputs.load_results()."""
 
-    header = "| Game | Review date | Era | SU&SD effect | Placebo p | Note | Plot |"
-    separator = "| :--- | :---------: | :-- | -----------: | --------: | :--- | :--: |"
+    header = "| Game | Review date | Era | SU&SD effect | Placebo p | Left out | Plot |"
+    separator = (
+        "| :--- | :---------: | :-- | -----------: | --------: | :------- | :--: |"
+    )
     rows = []
 
     for result in results.iter_rows(named=True):
         p_value = result["placebo_p_value"]
-        note = ", ".join(
-            flag
-            for flag, is_set in (
-                ("poor fit", result["poor_fit"]),
-                ("short history", result["short_history"]),
-            )
-            if is_set
-        )
+        note = result["exclusion"]
         row = (
             f"| {{{{% game {result['bgg_id']} %}}}}{result['game']}{{{{% /game %}}}}"
             + f" | {result['review_date'].isoformat()}"

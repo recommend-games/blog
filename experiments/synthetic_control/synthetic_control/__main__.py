@@ -99,6 +99,27 @@ def _arg_parse():
         help="Flag a short history if the game has counts on fewer days before the review",
     )
     parser.add_argument(
+        "--max-growth-ratio",
+        type=float,
+        default=2.0,
+        help="Flag the launch phase if the game's count at the review is more than this "
+        "times its first count in the window",
+    )
+    parser.add_argument(
+        "--max-count-gap",
+        type=float,
+        default=0.05,
+        help="Flag a poor fit of the counts if the RMSE of the gap between the game's and "
+        "the synthetic count before the review is more than this times the game's "
+        "increase over that time",
+    )
+    parser.add_argument(
+        "--few-controls-below",
+        type=float,
+        default=1.5,
+        help="Flag few control games below this effective number of control games",
+    )
+    parser.add_argument(
         "--placebo",
         type=int,
         action="append",
@@ -244,6 +265,9 @@ def _main():
                 "min_effective_controls": args.min_effective_controls,
                 "max_fit_error": args.max_fit_error,
                 "min_history_days": args.min_history_days,
+                "max_growth_ratio": args.max_growth_ratio,
+                "max_count_gap": args.max_count_gap,
+                "few_controls_below": args.few_controls_below,
                 "placebo_games": (
                     args.placebo_games
                     if args.placebo_all or game.bgg_id in args.placebo
@@ -272,9 +296,23 @@ def _main():
     for result in game_results:
         if result is None:
             continue
+        game = result.game_data
+        # Only among the reviews of this run: the 2024 article's reviews are in the
+        # video table too, with other dates
+        other_review_in_window = any(
+            other.bgg_id == game.bgg_id
+            and (other.video_id, other.date_review) != (game.video_id, game.date_review)
+            and game.date_review - timedelta(days=game.days_before)
+            <= other.date_review
+            <= game.date_review + timedelta(days=game.days_after)
+            for other in reviews
+        )
+        if other_review_in_window:
+            LOGGER.warning("Another review of the same game in the window of %s", game)
         results.append(
             replace(
                 result,
+                other_review_in_window=other_review_in_window,
                 **{
                     field: Path(path).relative_to(results_path.parent, walk_up=True)
                     for field in (

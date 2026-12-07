@@ -187,6 +187,9 @@ def process_game(
     min_effective_controls: float = 1.0,
     max_fit_error: float = 0.5,
     min_history_days: int = 30,
+    max_growth_ratio: float = 2.0,
+    max_count_gap: float = 0.05,
+    few_controls_below: float = 1.5,
     placebo_games: int = 0,
     placebo_max_error: float = 0.5,
     y_label: str = "Num Ratings",
@@ -201,9 +204,17 @@ def process_game(
     for min_effective_controls. Returns None if the game has no count before the
     review, didn't grow before the review or there are no control games.
 
-    The result flags a poor fit (fit error above max_fit_error, see
-    models.fit_error) and a short history (fewer than min_history_days days with
-    a count before the review).
+    The result flags, all from the time before the review:
+    * a poor fit: fit error above max_fit_error, see models.fit_error;
+    * a short history: fewer than min_history_days days with a count;
+    * the launch phase: the count at the review is more than max_growth_ratio
+      times the first count in the window, i.e. the game got most of its
+      ratings only just before the review, so its trend is unstable and the
+      review may coincide with its release;
+    * a poor fit of the counts: the RMSE of the gap between the game's and the
+      synthetic count is more than max_count_gap times the game's increase,
+      i.e. the synthetic game drifts away from the game, as in the plots;
+    * few control games: fewer than few_controls_below effective control games.
     """
 
     rng = np.random.default_rng() if rng is None else rng
@@ -279,6 +290,36 @@ def process_game(
             game.name,
             history_days,
             min_history_days,
+        )
+    growth_ratio = float(y_train[-1] / max(y_train[0], 1))
+    launch_phase = growth_ratio > max_growth_ratio
+    if launch_phase:
+        LOGGER.warning(
+            "Launch phase for %s: %.1f times the ratings of the window's start, "
+            "more than %.1f",
+            game.name,
+            growth_ratio,
+            max_growth_ratio,
+        )
+    # The game grew before the review, else there would be no control games
+    count_gap = float(
+        np.sqrt(np.mean((y_train - y_pred_train) ** 2)) / (y_train[-1] - y_train[0])
+    )
+    poor_count_fit = count_gap > max_count_gap
+    if poor_count_fit:
+        LOGGER.warning(
+            "Poor fit of the counts for %s: gap %.3f of the increase, above %.3f",
+            game.name,
+            count_gap,
+            max_count_gap,
+        )
+    few_controls = effective_controls < few_controls_below
+    if few_controls:
+        LOGGER.warning(
+            "Few control games for %s: %.2f effective control games, fewer than %.2f",
+            game.name,
+            effective_controls,
+            few_controls_below,
         )
 
     y_pred = np.concatenate((y_pred_train, y_pred_test))
@@ -379,6 +420,11 @@ def process_game(
         effective_controls=effective_controls,
         history_days=history_days,
         short_history=short_history,
+        growth_ratio=growth_ratio,
+        launch_phase=launch_phase,
+        count_gap=count_gap,
+        poor_count_fit=poor_count_fit,
+        few_controls=few_controls,
         model=model,
         model_str=model_str,
         plot_path_ratings=plot_path_ratings,

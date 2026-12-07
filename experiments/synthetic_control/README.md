@@ -45,7 +45,15 @@ The model fits the game's new ratings per day before the review (averaged over t
 
 * **Control games:** up to 300 games, drawn at random from those with a count on every day before the review whose increase over that time is more than zero, but less than twice the game's. Control games also need a similar trend: the share of their increase that falls into the second half of the time before the review (0.5 for steady growth, less for a slowdown) is within 0.1 of the game's (`--no-match-trend` turns this off). The closer a game's increase and trend to the reviewed game's, the more likely it's drawn. Games reviewed by SU&SD (anywhere in the video table) are never control games.
 * **Fit:** the synthetic game's daily rate is a convex combination of the control games' daily rates (non-negative weights that sum to one, fitted with SLSQP). The prediction after the review is the game's count on the day before the review plus the weighted new ratings of the control games since then. `--min-effective-controls` keeps the fit from resting on a few control games: the effective number of control games, 1 / sum(weights²), has to be at least this (equal weights on k games give k).
-* **Flags:** `results.json` stores the fit error (the RMSE of the daily rates before the review divided by the game's mean daily rate) and the effective number of control games, and flags a poor fit (`poor_fit`, above `--max-fit-error`) and a short history (`short_history`, counts on fewer than `--min-history-days` days before the review). Flagged results are kept, the log warns about them.
+* **Flags:** a review only measures the SU&SD effect if the game had a stable trend before the review and the synthetic game followed it. `results.json` stores the measures and flags for this, all from the time before the review, so they can't select by the effect:
+  * a poor fit (`poor_fit`): the fit error, the RMSE of the daily rates divided by the game's mean daily rate, is above `--max-fit-error`;
+  * a short history (`short_history`): counts on fewer than `--min-history-days` days;
+  * the launch phase (`launch_phase`): the count at the review is more than `--max-growth-ratio` times the first count in the window (`growth_ratio`), i.e. the game got most of its ratings just before the review. Its trend is unstable then, so no mix of other games predicts it reliably, and the review may coincide with the release, whose effect can't be told apart from the review's;
+  * a poor fit of the counts (`poor_count_fit`): the RMSE of the gap between the game's and the synthetic count is more than `--max-count-gap` times the game's increase (`count_gap`), i.e. the synthetic game drifts away from the game, although the daily rates may fit well enough on average;
+  * few control games (`few_controls`): fewer than `--few-controls-below` effective control games, i.e. the synthetic game is essentially one other game;
+  * another review of the same game in the window (`other_review_in_window`).
+
+  Flagged results are kept, the log warns about them.
 
 Games that didn't grow before the review, or have no control games, are skipped. With `--reviews-2023`, it runs the 22 reviews from the 2024 article instead (hard-coded in `synthetic_control/reviews.py`), e.g. to compare with that article's numbers.
 
@@ -65,6 +73,9 @@ Main options:
 | `--min-effective-controls` | 1 | Spread the weights over at least this effective number of control games (1: no constraint) |
 | `--max-fit-error` | 0.5 | Flag a poor fit above this fit error |
 | `--min-history-days` | 30 | Flag a short history if the game has counts on fewer days before the review |
+| `--max-growth-ratio` | 2 | Flag the launch phase if the count at the review is more than this times the window's first count |
+| `--max-count-gap` | 0.05 | Flag a poor fit of the counts above this gap relative to the game's increase |
+| `--few-controls-below` | 1.5 | Flag few control games below this effective number of control games |
 | `--placebo BGG_ID` | none | Run the placebo test for this review (repeat for several) |
 | `--placebo-all` | off | Run the placebo test for every review |
 | `--placebo-games` | 128 | Number of placebo games with a good fit in the placebo test |
@@ -85,14 +96,14 @@ uv run python -m synthetic_control.outputs
 
 Reads `results-2026/results.json` and writes next to it:
 
-* `susd_effect.csv`: the results per review for download, with the game's name, the era and the placebo p-value;
+* `susd_effect.csv`: the results per review for download, with the game's name, the era, the measures behind the flags, the reasons a review is left out of the summaries (`exclusion`) and the placebo p-values;
 * `reviews.md`: the same as a Markdown table, with links to the plots;
-* `susd_effect_trend.svg` and `.png`: the main chart, one dot per review, the median of the reviews in a 12-month window centred on each month (months with fewer than 10 reviews are left out) with a 95% bootstrap interval, dashed lines between the eras, and a dotted line where Tom left (end of Sep 2026, too recent for an era of its own);
-* `eras.md`: per era and for all reviews, the number of reviews, the median effect with a 95% bootstrap interval (10,000 resamples), the median number of extra ratings, the share with a positive effect, the share that beat their placebos (p < 0.05) and a permutation test on the era labels (10,000 permutations, the statistic is the sum of the eras' squared differences between their median and the overall median, weighted by their number of reviews);
+* `susd_effect_trend.svg` and `.png`: the main chart. At the top, one dot per review, coloured by its placebo test (significantly positive, significantly negative or neither); at the bottom, the shares of reviews with a significantly positive and a significantly negative effect in a 24-month window centred on each month, with 95% Wilson intervals (gaps where the window holds fewer than 10 reviews), against the 5% chance alone gives. Both with dashed lines between the eras and a dotted line where Tom left (end of Sep 2026, too recent for an era of its own);
+* `eras.md`: per era and for all reviews, the number of reviews, the median effect with a 95% bootstrap interval (10,000 resamples), the median number of extra ratings, the share with a positive effect, the shares with a significantly positive and a significantly negative effect and with either (the effect is larger, or smaller, than nearly all placebo effects, p < 0.05; chance alone gives 5% each) and a permutation test on the era labels (10,000 permutations, the statistic is the sum of the eras' squared differences between their median and the overall median, weighted by their number of reviews);
 * `top_effects.md`: the 10 largest relative effects among reviews with at least `--min-new-ratings` (100) new ratings;
 * `reviews_2023.md`: the 2024 article's reviews (from `results/results.json`, which counted collection items) next to the new results.
 
-Reviews with a poor fit or a short history are in the CSV and `reviews.md`, but left out of everything else. The placebo p-value is (placebo games with at least the game's effect + 1) / (placebo games + 1), so it needs a run with `--placebo-all`. It's left out for reviews with fewer than 20 placebo games, where it can't get below 0.05. The eras are defined in `synthetic_control/outputs.py`; the last one is marked preliminary. Game names come from the newest ranking snapshot and data dump, see `--rankings-dir`.
+Reviews with any flag (see section 2) are in the CSV and `reviews.md`, with the reasons, but left out of everything else. The placebo p-value is (placebo games with at least the game's effect + 1) / (placebo games + 1), so it needs a run with `--placebo-all`; the lower one (`placebo_p_value_lower`) is the same for at most the game's effect. They're left out for reviews with fewer than 20 placebo games, where they can't get below 0.05. The eras are defined in `synthetic_control/outputs.py`; the last one is marked preliminary. Game names come from the newest ranking snapshot and data dump, see `--rankings-dir`.
 
 ```bash
 uv run python -m synthetic_control.table     # results table in Markdown

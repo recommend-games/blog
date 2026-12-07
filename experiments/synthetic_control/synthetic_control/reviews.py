@@ -191,6 +191,14 @@ class GameResult:
     # Days with a count before the review (at most the window's days before it)
     history_days: int
     short_history: bool
+    # Count at the review relative to the first count in the window
+    growth_ratio: float
+    launch_phase: bool
+    # RMSE of the gap between the game's and the synthetic count before the
+    # review, relative to the game's increase over that time
+    count_gap: float
+    poor_count_fit: bool
+    few_controls: bool
     model: dict[int, float]
     model_str: str
     plot_path_ratings: os.PathLike | None
@@ -198,5 +206,7 @@ class GameResult:
     # Placebo test, only for the games it was run for
     placebo_games: int | None = None
     placebo_larger_effect: int | None = None
+    # Another review of the same game falls into the window, set by __main__
+    other_review_in_window: bool = False
     plot_path_effect: os.PathLike | None = None
     plot_path_placebo: os.PathLike | None = None
