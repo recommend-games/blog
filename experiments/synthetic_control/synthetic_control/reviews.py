@@ -182,7 +182,10 @@ class GameResult:
     new_ratings: int
     new_ratings_predicted: int
     susd_effect: int
-    susd_effect_rel: float
+    # Effect relative to the predicted new ratings after the review, None if the
+    # synthetic game predicted none (the 2024 article's results: relative to the
+    # actual new ratings)
+    susd_effect_rel: float | None
     # RMSE of the daily rates before the review relative to the game's mean rate
     fit_error: float
     poor_fit: bool
@@ -197,6 +200,8 @@ class GameResult:
     # RMSE of the gap between the game's and the synthetic count before the
     # review, relative to the game's increase over that time
     count_gap: float
+    # The same in ratings
+    count_gap_ratings: float
     poor_count_fit: bool
     few_controls: bool
     model: dict[int, float]

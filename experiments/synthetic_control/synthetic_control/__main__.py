@@ -120,6 +120,13 @@ def _arg_parse():
         help="Flag few control games below this effective number of control games",
     )
     parser.add_argument(
+        "--min-count-gap",
+        type=float,
+        default=5.0,
+        help="Flag a poor fit of the counts only if the gap is also more than this "
+        "many ratings",
+    )
+    parser.add_argument(
         "--placebo",
         type=int,
         action="append",
@@ -267,6 +274,7 @@ def _main():
                 "min_history_days": args.min_history_days,
                 "max_growth_ratio": args.max_growth_ratio,
                 "max_count_gap": args.max_count_gap,
+                "min_count_gap": args.min_count_gap,
                 "few_controls_below": args.few_controls_below,
                 "placebo_games": (
                     args.placebo_games

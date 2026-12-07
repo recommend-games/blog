@@ -189,6 +189,7 @@ def process_game(
     min_history_days: int = 30,
     max_growth_ratio: float = 2.0,
     max_count_gap: float = 0.05,
+    min_count_gap: float = 5.0,
     few_controls_below: float = 1.5,
     placebo_games: int = 0,
     placebo_max_error: float = 0.5,
@@ -212,8 +213,9 @@ def process_game(
       ratings only just before the review, so its trend is unstable and the
       review may coincide with its release;
     * a poor fit of the counts: the RMSE of the gap between the game's and the
-      synthetic count is more than max_count_gap times the game's increase,
-      i.e. the synthetic game drifts away from the game, as in the plots;
+      synthetic count is more than max_count_gap times the game's increase and
+      more than min_count_gap ratings, i.e. the synthetic game visibly drifts
+      away from the game in the plots;
     * few control games: fewer than few_controls_below effective control games.
     """
 
@@ -301,16 +303,20 @@ def process_game(
             growth_ratio,
             max_growth_ratio,
         )
+    count_gap_ratings = float(np.sqrt(np.mean((y_train - y_pred_train) ** 2)))
     # The game grew before the review, else there would be no control games
-    count_gap = float(
-        np.sqrt(np.mean((y_train - y_pred_train) ** 2)) / (y_train[-1] - y_train[0])
-    )
-    poor_count_fit = count_gap > max_count_gap
+    count_gap = float(count_gap_ratings / (y_train[-1] - y_train[0]))
+    # For games with few ratings, a gap of a few ratings is a large share of their
+    # increase, but invisible in the plots
+    poor_count_fit = count_gap > max_count_gap and count_gap_ratings > min_count_gap
     if poor_count_fit:
         LOGGER.warning(
-            "Poor fit of the counts for %s: gap %.3f of the increase, above %.3f",
+            "Poor fit of the counts for %s: gap %.1f ratings, %.3f of the increase, "
+            "above %.1f ratings and %.3f",
             game.name,
+            count_gap_ratings,
             count_gap,
+            min_count_gap,
             max_count_gap,
         )
     few_controls = effective_controls < few_controls_below
@@ -339,7 +345,14 @@ def process_game(
     ratings_test = y_test[-1]
     susd_effect = ratings_test - y_pred[-1]
     new_ratings = ratings_test - ratings_train
-    pct_new_ratings = susd_effect / new_ratings
+    new_ratings_predicted = y_pred[-1] - ratings_train
+    # Relative to the predicted new ratings, which the review can't affect: from
+    # -100% (no new ratings at all) upwards, +100% means twice the prediction
+    susd_effect_rel = (
+        float(susd_effect / new_ratings_predicted)
+        if new_ratings_predicted > 0
+        else None
+    )
 
     placebo_results = []
     placebo_larger_effect = None
@@ -412,9 +425,9 @@ def process_game(
         game_data=game,
         num_ratings_before_review=ratings_train,
         new_ratings=int(new_ratings),
-        new_ratings_predicted=int(y_pred[-1] - ratings_train),
+        new_ratings_predicted=int(new_ratings_predicted),
         susd_effect=int(susd_effect),
-        susd_effect_rel=pct_new_ratings,
+        susd_effect_rel=susd_effect_rel,
         fit_error=train_error,
         poor_fit=poor_fit,
         effective_controls=effective_controls,
@@ -423,6 +436,7 @@ def process_game(
         growth_ratio=growth_ratio,
         launch_phase=launch_phase,
         count_gap=count_gap,
+        count_gap_ratings=count_gap_ratings,
         poor_count_fit=poor_count_fit,
         few_controls=few_controls,
         model=model,

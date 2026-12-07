@@ -19,7 +19,12 @@ import seaborn as sns
 from matplotlib import dates as mdates
 from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
-from matplotlib.ticker import PercentFormatter
+from matplotlib.ticker import (
+    FixedLocator,
+    FuncFormatter,
+    NullLocator,
+    PercentFormatter,
+)
 from scipy.stats import norm
 
 from synthetic_control.data import DEFAULT_RANKINGS_DIR
@@ -148,6 +153,7 @@ def load_results(
                 "fit_error": result.get("fit_error"),
                 "growth_ratio": result.get("growth_ratio"),
                 "count_gap": result.get("count_gap"),
+                "count_gap_ratings": result.get("count_gap_ratings"),
                 "effective_controls": result.get("effective_controls"),
                 **{flag: result.get(flag, False) for flag, _ in EXCLUSIONS},
                 "exclusion": ", ".join(
@@ -178,9 +184,11 @@ def load_results(
         rows,
         schema_overrides={
             "video_id": pl.String,
+            "susd_effect_rel": pl.Float64,
             "fit_error": pl.Float64,
             "growth_ratio": pl.Float64,
             "count_gap": pl.Float64,
+            "count_gap_ratings": pl.Float64,
             "effective_controls": pl.Float64,
             "placebo_games": pl.Int64,
             "placebo_larger_effect": pl.Int64,
@@ -188,7 +196,10 @@ def load_results(
             "placebo_p_value_lower": pl.Float64,
             "plot_path_synthetic_control": pl.String,
         },
-    ).with_columns(in_summary=pl.col("exclusion") == "")
+    ).with_columns(
+        # Without a predicted increase, there's no relative effect
+        in_summary=(pl.col("exclusion") == "") & pl.col("susd_effect_rel").is_not_null()
+    )
 
 
 def bootstrap_median(
@@ -420,20 +431,27 @@ def plot_trend(
     first_review = summary["review_date"].min()
     assert isinstance(first_review, date)
 
-    ax_effects.axhline(0, color="grey", lw=1)
+    # The effect relative to the prediction on a log scale of actual / predicted
+    # new ratings, so that half and twice the prediction are equally far from it
+    ax_effects.axhline(1, color="grey", lw=1)
     for significance, colour in SIGNIFICANCE_COLOURS.items():
         reviews = summary.filter(pl.col("significance") == significance)
         ax_effects.scatter(
             reviews["review_date"],
-            reviews["susd_effect_rel"],
+            1 + reviews["susd_effect_rel"].to_numpy(),
             s=20,
             color=colour,
             alpha=0.7,
             label=f"{significance} ({len(reviews)})",
         )
     _mark_eras(ax_effects, first_review, labels=True)
-    ax_effects.yaxis.set_major_formatter(PercentFormatter(1.0))
-    ax_effects.set_ylabel("SU&SD effect\n(share of new ratings)")
+    ax_effects.set_yscale("log")
+    ax_effects.yaxis.set_major_locator(FixedLocator([0.5, 0.75, 1, 1.5, 2, 4, 8, 16]))
+    ax_effects.yaxis.set_minor_locator(NullLocator())
+    ax_effects.yaxis.set_major_formatter(
+        FuncFormatter(lambda ratio, _: f"{ratio - 1:+.0%}".replace("+0%", "0%"))
+    )
+    ax_effects.set_ylabel("SU&SD effect\n(relative to the predicted new ratings)")
     ax_effects.set_title("The SU&SD effect over time", pad=32)
     ax_effects.legend(
         title="Review, by placebo test", loc="center left", bbox_to_anchor=(1.01, 0.5)
@@ -660,6 +678,7 @@ CSV_COLUMNS = (
     "fit_error",
     "growth_ratio",
     "count_gap",
+    "count_gap_ratings",
     "effective_controls",
     "exclusion",
     "placebo_games",
