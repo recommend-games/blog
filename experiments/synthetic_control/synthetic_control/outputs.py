@@ -395,8 +395,10 @@ def rolling_significance(
 # Colours of the reviews by their placebo test: the effect on the ratings is
 # larger (smaller) than nearly all placebo effects, or neither
 SIGNIFICANCE_COLOURS = {
-    "Significantly more ratings": "crimson",
-    "Significantly fewer ratings": "royalblue",
+    # Okabe-Ito bluish green and vermillion: green for more, red for fewer, and
+    # apart for colour-blind readers too
+    "Significantly more ratings": "#009E73",
+    "Significantly fewer ratings": "#D55E00",
     "No significant effect": "grey",
 }
 SIGNIFICANCE_TITLE = "Effect of the review\n(placebo test)"
