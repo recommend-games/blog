@@ -187,7 +187,9 @@ class GameResult:
     # actual new ratings)
     susd_effect_rel: float | None
     # RMSE of the daily rates before the review relative to the game's mean rate
+    # and in ratings per day
     fit_error: float
+    fit_error_ratings: float
     poor_fit: bool
     # 1 / sum(weights**2): k for equal weights on k control games
     effective_controls: float

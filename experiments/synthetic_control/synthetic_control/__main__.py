@@ -96,6 +96,13 @@ def _arg_parse():
         f"{DEFAULT_CHECKS.max_fit_error})",
     )
     parser.add_argument(
+        "--min-fit-error",
+        type=float,
+        default=DEFAULT_CHECKS.min_fit_error,
+        help="Flag a poor fit only if the RMSE of the daily rates is also more than "
+        f"this many ratings per day (default: {DEFAULT_CHECKS.min_fit_error})",
+    )
+    parser.add_argument(
         "--min-history-days",
         type=int,
         default=DEFAULT_CHECKS.min_history_days,
@@ -262,6 +269,7 @@ def _main():
                 "min_effective_controls": args.min_effective_controls,
                 "checks": FitChecks(
                     max_fit_error=args.max_fit_error,
+                    min_fit_error=args.min_fit_error,
                     min_history_days=args.min_history_days,
                     max_count_gap=args.max_count_gap,
                     min_count_gap=args.min_count_gap,

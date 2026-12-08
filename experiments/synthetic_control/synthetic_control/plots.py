@@ -379,6 +379,7 @@ def process_game(
         susd_effect=int(susd_effect),
         susd_effect_rel=susd_effect_rel,
         fit_error=measures.fit_error,
+        fit_error_ratings=measures.fit_error_ratings,
         effective_controls=measures.effective_controls,
         history_days=measures.history_days,
         growth_ratio=measures.growth_ratio,

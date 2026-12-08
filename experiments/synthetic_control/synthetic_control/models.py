@@ -171,12 +171,17 @@ def weights_and_predictions(
     )
 
 
+def fit_error_ratings(y_train: np.ndarray, y_pred_train: np.ndarray) -> float:
+    """RMSE of the daily rates before the review, in ratings per day."""
+
+    rates = daily_rates(y_train)
+    return float(np.sqrt(np.mean((rates - daily_rates(y_pred_train)) ** 2)))
+
+
 def fit_error(y_train: np.ndarray, y_pred_train: np.ndarray) -> float:
     """RMSE of the daily rates before the review, relative to the game's mean rate."""
 
-    rates = daily_rates(y_train)
-    rmse = np.sqrt(np.mean((rates - daily_rates(y_pred_train)) ** 2))
-    return float(rmse / rates.mean())
+    return fit_error_ratings(y_train, y_pred_train) / float(daily_rates(y_train).mean())
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -184,6 +189,7 @@ class FitChecks:
     """Thresholds for the flags of a fit, see FitMeasures.flags."""
 
     max_fit_error: float = 0.7
+    min_fit_error: float = 0.5
     min_history_days: int = 25
     max_count_gap: float = 0.03
     min_count_gap: float = 10.0
@@ -194,8 +200,10 @@ class FitChecks:
 class FitMeasures:
     """How well the synthetic game follows the game before the review."""
 
-    # RMSE of the daily rates relative to the game's mean rate, see fit_error
+    # RMSE of the daily rates relative to the game's mean rate and in ratings
+    # per day, see fit_error and fit_error_ratings
     fit_error: float
+    fit_error_ratings: float
     # Days with a count before the review
     history_days: int
     # Count at the review relative to the first count in the window
@@ -219,6 +227,7 @@ class FitMeasures:
         count_gap_ratings = float(np.sqrt(np.mean((y_train - y_pred_train) ** 2)))
         return cls(
             fit_error=fit_error(y_train, y_pred_train),
+            fit_error_ratings=fit_error_ratings(y_train, y_pred_train),
             history_days=len(y_train),
             growth_ratio=float(y_train[-1] / max(y_train[0], 1)),
             count_gap_ratings=count_gap_ratings,
@@ -229,7 +238,10 @@ class FitMeasures:
     def flags(self, checks: FitChecks) -> dict[str, bool]:
         """Whether the fit can't measure an effect, by reason:
 
-        * poor_fit: fit error above max_fit_error;
+        * poor_fit: the fit error is above max_fit_error and the RMSE of the
+          daily rates above min_fit_error ratings per day (for games with few
+          ratings per day, the fit error is mostly single ratings arriving a day
+          earlier or later, which no synthetic game can or should follow);
         * short_history: fewer than min_history_days days with a count;
         * poor_count_fit: the count gap is more than max_count_gap times the
           game's increase and more than min_count_gap ratings, i.e. the synthetic
@@ -240,7 +252,10 @@ class FitMeasures:
         """
 
         return {
-            "poor_fit": self.fit_error > checks.max_fit_error,
+            "poor_fit": (
+                self.fit_error > checks.max_fit_error
+                and self.fit_error_ratings > checks.min_fit_error
+            ),
             "short_history": self.history_days < checks.min_history_days,
             "poor_count_fit": (
                 self.count_gap > checks.max_count_gap
