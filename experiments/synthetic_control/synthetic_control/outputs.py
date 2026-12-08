@@ -730,45 +730,75 @@ def plot_views(results: pl.DataFrame, *, paths: tuple[os.PathLike, ...]) -> None
     _save(fig, paths, [legend], "views chart")
 
 
-# Measures the effect is compared to (all on a log scale): column, axis label,
-# ticks
+@dataclass(frozen=True, kw_only=True)
+class Factor:
+    """A measure the effect is compared to, on a log scale."""
+
+    column: str
+    label: str
+    ticks: tuple[float, ...]
+    # File name of its chart (without the extension) and the chart's title
+    name: str
+    title: str
+
+
 FACTORS = (
-    ("num_ratings_before_review", "Ratings before the review", (100, 1_000, 10_000)),
-    ("duration_minutes", "Length of the review (minutes)", (5, 10, 20, 40)),
-    ("views", "YouTube views", (100_000, 300_000, 1_000_000)),
+    Factor(
+        column="num_ratings_before_review",
+        label="Ratings before the review",
+        ticks=(100, 1_000, 10_000),
+        name="susd_effect_by_size",
+        title="The SU&SD effect by the game's size",
+    ),
+    Factor(
+        column="duration_minutes",
+        label="Length of the review (minutes)",
+        ticks=(5, 10, 20, 40),
+        name="susd_effect_by_length",
+        title="The SU&SD effect by the length of the review",
+    ),
+    Factor(
+        column="views",
+        label="YouTube views",
+        ticks=(100_000, 300_000, 1_000_000),
+        name="susd_effect_by_views",
+        title="The SU&SD effect by YouTube views",
+    ),
 )
 
 
-def plot_factors(results: pl.DataFrame, *, paths: tuple[os.PathLike, ...]) -> None:
-    """The relative effect of the reviews in the summaries against the game's
-    size before the review, the review's length and its views, the dots as in
-    the main chart, with Spearman's rank correlation."""
+def plot_factor(
+    results: pl.DataFrame,
+    factor: Factor,
+    *,
+    paths: tuple[os.PathLike, ...],
+) -> None:
+    """The relative effect of the reviews in the summaries against the factor,
+    the dots as in the main chart, with Spearman's rank correlation."""
 
     sns.set_style("dark")
     summary = results.filter("in_summary").with_columns(
         effect_ratio=1 + pl.col("susd_effect_rel")
     )
-    fig, axes = plt.subplots(1, len(FACTORS), figsize=(13, 4.5), sharey=True)
-    for ax, (column, label, ticks) in zip(axes, FACTORS, strict=True):
-        ax.axhline(1, color="grey", lw=1)
-        _scatter_reviews(ax, summary, column, "effect_ratio")
-        valid = summary.drop_nulls(column)
-        rho = spearmanr(valid[column], valid["susd_effect_rel"]).statistic
-        ax.set_title(f"Spearman's ρ = {rho:+.2f}", fontsize=10)
-        ax.set_xscale("log")
-        ax.xaxis.set_major_locator(FixedLocator(ticks))
-        ax.xaxis.set_minor_formatter(NullFormatter())
-        ax.xaxis.set_major_formatter(
-            FuncFormatter(lambda v, _: _views_label(v))
-            if column == "views"
-            else FuncFormatter(lambda v, _: f"{v:,g}")
-        )
-        ax.set_xlabel(label)
-    _effect_axis(axes[0])
-    legend = _review_legends(axes[-1])
-    fig.suptitle("What goes with a larger SU&SD effect?")
+    fig, ax = plt.subplots(figsize=(8, 5.5))
+    ax.axhline(1, color="grey", lw=1)
+    _scatter_reviews(ax, summary, factor.column, "effect_ratio")
+    valid = summary.drop_nulls(factor.column)
+    rho = spearmanr(valid[factor.column], valid["susd_effect_rel"]).statistic
+    ax.set_title(f"{factor.title}\n(Spearman's ρ = {rho:+.2f})")
+    ax.set_xscale("log")
+    ax.xaxis.set_major_locator(FixedLocator(factor.ticks))
+    ax.xaxis.set_minor_formatter(NullFormatter())
+    ax.xaxis.set_major_formatter(
+        FuncFormatter(lambda v, _: _views_label(v))
+        if factor.column == "views"
+        else FuncFormatter(lambda v, _: f"{v:,g}")
+    )
+    ax.set_xlabel(factor.label)
+    _effect_axis(ax)
+    legend = _review_legends(ax)
 
-    _save(fig, paths, [legend], "factors chart")
+    _save(fig, paths, [legend], f"chart {factor.name}")
 
 
 @dataclass(frozen=True, kw_only=True)
@@ -852,7 +882,7 @@ def angles_markdown(results: pl.DataFrame) -> str:
             lambda frame, column=column: frame[column].to_numpy(),
             lambda frame: frame["susd_effect_rel"].to_numpy(),
         )
-        for column, label, _ in FACTORS
+        for column, label in ((factor.column, factor.label) for factor in FACTORS)
     ] + [
         (
             "Relative effect",
@@ -1278,10 +1308,15 @@ def _main():
         results,
         paths=(output_dir / "susd_views.svg", output_dir / "susd_views.png"),
     )
-    plot_factors(
-        results,
-        paths=(output_dir / "susd_factors.svg", output_dir / "susd_factors.png"),
-    )
+    for factor in FACTORS:
+        plot_factor(
+            results,
+            factor,
+            paths=(
+                output_dir / f"{factor.name}.svg",
+                output_dir / f"{factor.name}.png",
+            ),
+        )
     (output_dir / "angles.md").write_text(angles_markdown(results) + "\n")
 
     summary = results.filter("in_summary")
