@@ -1,12 +1,11 @@
 ---
-title: "Creative differences: has the Shut Up & Sit Down effect waned?"
+title: "Creative differences, same Shut Up & Sit Down effect"
 subtitle: "Measuring the SU&SD effect, part 2: 206 reviews, four line-ups, one shrinking audience"
 slug: susd-effect-2
 share_img: /posts/susd-effect-2/susd_effect_trend.png
 author: Markus Shepherd
 type: post
-date: 2026-12-08T21:00:00+02:00
-draft: true
+date: 2026-12-09T00:29:06+02:00
 tags:
   - Shut Up & Sit Down
   - SU&SD
