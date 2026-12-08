@@ -471,7 +471,11 @@ def trend_chart(reviews: pl.DataFrame, rolling: pl.DataFrame):
             formatters={"@month": "datetime"},
             tooltips=[
                 ("Month", "@month{%B %Y}"),
-                ("@series", "@share{0%} (95% interval @low{0%} to @high{0%})"),
+                # Labels are plain text, only the values fill in fields
+                (
+                    "Share",
+                    "@series: @share{0%} (95% interval @low{0%} to @high{0%})",
+                ),
                 ("Reviews in the window", "@reviews"),
             ],
         )
