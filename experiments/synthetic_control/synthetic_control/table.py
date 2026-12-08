@@ -1,26 +1,38 @@
 import polars as pl
 
 
+def _cell(value: float | None, spec: str) -> str:
+    return "–" if value is None else format(value, spec)
+
+
+def _link(text: str, path: str | None) -> str:
+    return "–" if path is None else f"[{text}]({path})"
+
+
 def result_table(results: pl.DataFrame) -> str:
     """Per-review results in Markdown, from outputs.load_results()."""
 
-    header = "| Game | Review date | Era | SU&SD effect | Placebo p | Left out | Plot |"
+    header = (
+        "| Game | Review date | Era | SU&SD effect | Placebo p (larger)"
+        " | Placebo p (smaller) | Left out | Synthetic control | Placebo test |"
+    )
     separator = (
-        "| :--- | :---------: | :-- | -----------: | --------: | :------- | :--: |"
+        "| :--- | :---------: | :-- | -----------: | ---------: | ---------: | :------- "
+        "| :--: | :--: |"
     )
     rows = []
 
     for result in results.iter_rows(named=True):
-        p_value = result["placebo_p_value"]
-        note = result["exclusion"]
         row = (
             f"| {{{{% game {result['bgg_id']} %}}}}{result['game']}{{{{% /game %}}}}"
             + f" | {result['review_date'].isoformat()}"
             + f" | {result['era']}"
-            + f" | **{result['susd_effect_rel']:+.1%}**"
-            + f" | {'–' if p_value is None else f'{p_value:.2f}'}"
-            + f" | {note}"
-            + f" | [[link]]({result['plot_path_synthetic_control']}) |"
+            + f" | **{_cell(result['susd_effect_rel'], '+.1%')}**"
+            + f" | {_cell(result['placebo_p_value'], '.2f')}"
+            + f" | {_cell(result['placebo_p_value_lower'], '.2f')}"
+            + f" | {result['exclusion']}"
+            + f" | {_link('plot', result['plot_path_synthetic_control'])}"
+            + f" | {_link('plot', result['plot_path_placebo'])} |"
         )
         rows.append(row)
 

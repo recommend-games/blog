@@ -114,8 +114,9 @@ def load_results(
     *,
     names: dict[int, str] | None = None,
 ) -> pl.DataFrame:
-    """One row per review, with the game's name, era, placebo p-value and whether
-    it counts for the summaries (no poor fit and no short history).
+    """One row per review, with the game's name, era, placebo p-values, the reasons
+    it's left out of the summaries (any flag, see EXCLUSIONS) and whether it
+    counts for them.
 
     Without names, or for a game without one, the name in the results is used
     (the game's name, or the video title in 2026 results written before the
@@ -177,6 +178,7 @@ def load_results(
                 "plot_path_synthetic_control": result.get(
                     "plot_path_synthetic_control"
                 ),
+                "plot_path_placebo": result.get("plot_path_placebo"),
             }
         )
 
@@ -195,6 +197,7 @@ def load_results(
             "placebo_p_value": pl.Float64,
             "placebo_p_value_lower": pl.Float64,
             "plot_path_synthetic_control": pl.String,
+            "plot_path_placebo": pl.String,
         },
     ).with_columns(
         # Without a predicted increase, there's no relative effect
@@ -547,6 +550,7 @@ def compare_2023(
                 "in_summary": new_review.get("in_summary"),
                 "exclusion": new_review.get("exclusion"),
                 "placebo_p_value": new_review.get("placebo_p_value"),
+                "placebo_p_value_lower": new_review.get("placebo_p_value_lower"),
             }
         )
     return pl.DataFrame(
@@ -557,6 +561,7 @@ def compare_2023(
             "in_summary": pl.Boolean,
             "exclusion": pl.String,
             "placebo_p_value": pl.Float64,
+            "placebo_p_value_lower": pl.Float64,
         },
     )
 
@@ -653,12 +658,21 @@ def compare_2023_markdown(comparison: pl.DataFrame) -> str:
             _percent(row["susd_effect_rel"])
             + ("" if row["in_summary"] in (True, None) else f" ({row['exclusion']})"),
             _p_value(row["placebo_p_value"]),
+            _p_value(row["placebo_p_value_lower"]),
         ]
         for row in comparison.iter_rows(named=True)
     ]
     return _markdown(
-        ["Game", "2024 date", "2024 effect", "Review", "New effect", "Placebo p"],
-        [":---", ":---:", "---:", ":---:", "---:", "---:"],
+        [
+            "Game",
+            "2024 date",
+            "2024 effect",
+            "Review",
+            "New effect",
+            "Placebo p (larger)",
+            "Placebo p (smaller)",
+        ],
+        [":---", ":---:", "---:", ":---:", "---:", "---:", "---:"],
         rows,
     )
 
