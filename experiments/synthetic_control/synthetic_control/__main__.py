@@ -13,6 +13,7 @@ import polars as pl
 
 from synthetic_control import init_logging
 from synthetic_control.data import DEFAULT_RANKINGS_DIR, load_counts
+from synthetic_control.models import FitChecks
 from synthetic_control.outputs import game_names
 from synthetic_control.plots import process_game
 from synthetic_control.reviews import REVIEWS_2023, load_reviews
@@ -21,6 +22,7 @@ LOGGER = logging.getLogger(__name__)
 PROJECT_DIR = Path(__file__).resolve().parent.parent
 DEFAULT_OUTPUT_DIR = "./results-2026"
 DEFAULT_RANDOM_SEED = 11
+DEFAULT_CHECKS = FitChecks()
 
 
 def _arg_parse():
@@ -88,43 +90,39 @@ def _arg_parse():
     parser.add_argument(
         "--max-fit-error",
         type=float,
-        default=0.5,
+        default=DEFAULT_CHECKS.max_fit_error,
         help="Flag a poor fit above this fit error (RMSE of the daily rates before the "
-        "review, relative to the game's mean daily rate)",
+        f"review, relative to the game's mean daily rate, default: "
+        f"{DEFAULT_CHECKS.max_fit_error})",
     )
     parser.add_argument(
         "--min-history-days",
         type=int,
-        default=30,
-        help="Flag a short history if the game has counts on fewer days before the review",
-    )
-    parser.add_argument(
-        "--max-growth-ratio",
-        type=float,
-        default=2.0,
-        help="Flag the launch phase if the game's count at the review is more than this "
-        "times its first count in the window",
+        default=DEFAULT_CHECKS.min_history_days,
+        help="Flag a short history if the game has counts on fewer days before the "
+        f"review (default: {DEFAULT_CHECKS.min_history_days})",
     )
     parser.add_argument(
         "--max-count-gap",
         type=float,
-        default=0.05,
+        default=DEFAULT_CHECKS.max_count_gap,
         help="Flag a poor fit of the counts if the RMSE of the gap between the game's and "
         "the synthetic count before the review is more than this times the game's "
-        "increase over that time",
+        f"increase over that time (default: {DEFAULT_CHECKS.max_count_gap})",
     )
     parser.add_argument(
         "--few-controls-below",
         type=float,
-        default=1.5,
-        help="Flag few control games below this effective number of control games",
+        default=DEFAULT_CHECKS.few_controls_below,
+        help="Flag few control games below this effective number of control games "
+        f"(default: {DEFAULT_CHECKS.few_controls_below})",
     )
     parser.add_argument(
         "--min-count-gap",
         type=float,
-        default=5.0,
+        default=DEFAULT_CHECKS.min_count_gap,
         help="Flag a poor fit of the counts only if the gap is also more than this "
-        "many ratings",
+        f"many ratings (default: {DEFAULT_CHECKS.min_count_gap})",
     )
     parser.add_argument(
         "--placebo",
@@ -143,16 +141,8 @@ def _arg_parse():
         "--placebo-games",
         type=int,
         default=128,
-        help="Number of placebo games with a good fit to compare the effect to",
-    )
-    parser.add_argument(
-        "--placebo-max-error",
-        type=float,
-        default=0.5,
-        help=(
-            "Ignore placebo games whose fit error is above this "
-            "and draw another control game instead"
-        ),
+        help="Number of placebo games without flags to compare the effect to "
+        "(placebo games get the same flags as reviews)",
     )
     parser.add_argument(
         "--output-dir",
@@ -270,18 +260,18 @@ def _main():
                 "exclude_ids": reviewed_ids,
                 "match_trend": args.match_trend,
                 "min_effective_controls": args.min_effective_controls,
-                "max_fit_error": args.max_fit_error,
-                "min_history_days": args.min_history_days,
-                "max_growth_ratio": args.max_growth_ratio,
-                "max_count_gap": args.max_count_gap,
-                "min_count_gap": args.min_count_gap,
-                "few_controls_below": args.few_controls_below,
+                "checks": FitChecks(
+                    max_fit_error=args.max_fit_error,
+                    min_history_days=args.min_history_days,
+                    max_count_gap=args.max_count_gap,
+                    min_count_gap=args.min_count_gap,
+                    few_controls_below=args.few_controls_below,
+                ),
                 "placebo_games": (
                     args.placebo_games
                     if args.placebo_all or game.bgg_id in args.placebo
                     else 0
                 ),
-                "placebo_max_error": args.placebo_max_error,
                 # "y_label": "Num Collections" if args.mode == "collections" else "Num Ratings",
                 "rng": np.random.default_rng(random_seed),
             }

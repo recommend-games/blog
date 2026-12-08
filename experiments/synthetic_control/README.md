@@ -49,12 +49,13 @@ The model fits the game's new ratings per day before the review (averaged over t
 * **Flags:** a review only measures the SU&SD effect if the game had a stable trend before the review and the synthetic game followed it. `results.json` stores the measures and flags for this, all from the time before the review, so they can't select by the effect:
   * a poor fit (`poor_fit`): the fit error, the RMSE of the daily rates divided by the game's mean daily rate, is above `--max-fit-error`;
   * a short history (`short_history`): counts on fewer than `--min-history-days` days;
-  * the launch phase (`launch_phase`): the count at the review is more than `--max-growth-ratio` times the first count in the window (`growth_ratio`), i.e. the game got most of its ratings just before the review. Its trend is unstable then, so no mix of other games predicts it reliably, and the review may coincide with the release, whose effect can't be told apart from the review's;
   * a poor fit of the counts (`poor_count_fit`): the RMSE of the gap between the game's and the synthetic count is more than `--max-count-gap` times the game's increase (`count_gap`) and more than `--min-count-gap` ratings (`count_gap_ratings`), i.e. the synthetic game visibly drifts away from the game, although the daily rates may fit well enough on average. (For games with few ratings, a gap of a few ratings is a large share of their increase, but invisible in the plots.);
   * few control games (`few_controls`): fewer than `--few-controls-below` effective control games, i.e. the synthetic game is essentially one other game;
   * another review of the same game in the window (`other_review_in_window`).
 
-  Flagged results are kept, the log warns about them.
+  Flagged results are kept, the log warns about them. The thresholds were set by looking at the plots of the reviews closest to them on either side, so that the flags leave out the reviews whose plots show no defensible measure, and only those.
+
+  Reviews shortly after a game's release are not flagged as such: where the synthetic game follows the game's steep rise and slowdown before the review, the effect is as clear as for any other review. `results.json` keeps the count at the review relative to the first count in the window (`growth_ratio`) as a measure of how recently the game took off. For these reviews, the effect of the review can't be fully told apart from the effect of the release, if the two coincide.
 
 Games that didn't grow before the review, or have no control games, are skipped. With `--reviews-2023`, it runs the 22 reviews from the 2024 article instead (hard-coded in `synthetic_control/reviews.py`), e.g. to compare with that article's numbers.
 
@@ -72,23 +73,21 @@ Main options:
 | `--days-before`, `--days-after` | 90, 60 | Window around the review |
 | `--match-trend`, `--no-match-trend` | on | Also draw control games by their trend before the review |
 | `--min-effective-controls` | 1 | Spread the weights over at least this effective number of control games (1: no constraint) |
-| `--max-fit-error` | 0.5 | Flag a poor fit above this fit error |
-| `--min-history-days` | 30 | Flag a short history if the game has counts on fewer days before the review |
-| `--max-growth-ratio` | 2 | Flag the launch phase if the count at the review is more than this times the window's first count |
-| `--max-count-gap` | 0.05 | Flag a poor fit of the counts above this gap relative to the game's increase |
-| `--min-count-gap` | 5 | ... and only if the gap is also more than this many ratings |
-| `--few-controls-below` | 1.5 | Flag few control games below this effective number of control games |
+| `--max-fit-error` | 0.7 | Flag a poor fit above this fit error |
+| `--min-history-days` | 25 | Flag a short history if the game has counts on fewer days before the review |
+| `--max-count-gap` | 0.03 | Flag a poor fit of the counts above this gap relative to the game's increase |
+| `--min-count-gap` | 10 | ... and only if the gap is also more than this many ratings |
+| `--few-controls-below` | 1.25 | Flag few control games below this effective number of control games |
 | `--placebo BGG_ID` | none | Run the placebo test for this review (repeat for several) |
 | `--placebo-all` | off | Run the placebo test for every review |
-| `--placebo-games` | 128 | Number of placebo games with a good fit in the placebo test |
-| `--placebo-max-error` | 0.5 | Ignore placebo games with a fit error above this and draw another control game instead |
+| `--placebo-games` | 128 | Number of placebo games without flags in the placebo test |
 | `--jobs` | 1 | Number of reviews to process in parallel (0: one per CPU); the results are the same |
 | `--output-dir` | `results-2026` | Where to write plots and results |
 | `--plot-dir`, `--results-path` | the output directory | Override where plots and results go |
 
 ### Placebo test
 
-The placebo test ([Abadie, Diamond & Hainmueller 2010](https://doi.org/10.1198/jasa.2009.ap08746)) pretends that games from the control group got the same review on the same day, and fits the same model for each of them. If the real game's effect is large compared to these placebo effects, it is unlikely to be down to chance. Placebo games are drawn from the control group in random order until `--placebo-games` of them have a fit error of at most `--placebo-max-error` (the others are ignored, as their effect is mostly noise), or the control group is used up. The comparison is in extra ratings: the control games are of a similar size anyway. For each game passed with `--placebo` (or every review with `--placebo-all`), the log reports how many placebo games show a larger effect (the others show a smaller one), `results.json` stores both counts (`placebo_games`, `placebo_larger_effect`), and one more plot is written: `<bgg_id>_<video_id>_susd_effect_placebo.svg` (the effect over time with the placebo effects behind it).
+The placebo test ([Abadie, Diamond & Hainmueller 2010](https://doi.org/10.1198/jasa.2009.ap08746)) pretends that games from the control group got the same review on the same day, and fits the same model for each of them. If the real game's effect is large compared to these placebo effects, it is unlikely to be down to chance. Placebo games are drawn from the control group in random order until `--placebo-games` of them have none of the flags a review would get with the same thresholds (the others are ignored: a placebo fit that couldn't measure the effect of a review would only add noise to the comparison), or the control group is used up. As the control games had a count on every day before the review, a short history doesn't occur for them, nor do other reviews. The comparison is in extra ratings: the control games are of a similar size anyway. For each game passed with `--placebo` (or every review with `--placebo-all`), the log reports how many placebo games show a larger effect (the others show a smaller one), `results.json` stores both counts (`placebo_games`, `placebo_larger_effect`), and one more plot is written: `<bgg_id>_<video_id>_susd_effect_placebo.svg` (the effect over time with the placebo effects behind it).
 
 ## 3. Article outputs
 

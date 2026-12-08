@@ -194,9 +194,9 @@ class GameResult:
     # Days with a count before the review (at most the window's days before it)
     history_days: int
     short_history: bool
-    # Count at the review relative to the first count in the window
+    # Count at the review relative to the first count in the window: how
+    # recently the game took off (a measure only, not a flag)
     growth_ratio: float
-    launch_phase: bool
     # RMSE of the gap between the game's and the synthetic count before the
     # review, relative to the game's increase over that time
     count_gap: float

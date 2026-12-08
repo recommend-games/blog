@@ -15,8 +15,9 @@ from matplotlib.axes import Axes
 
 from synthetic_control.data import window_counts
 from synthetic_control.models import (
+    FitChecks,
+    FitMeasures,
     PlaceboResult,
-    fit_error,
     placebo_test,
     sample_control_group,
     train_test_split,
@@ -185,14 +186,8 @@ def process_game(
     exclude_ids: Collection[int] = (),
     match_trend: bool = True,
     min_effective_controls: float = 1.0,
-    max_fit_error: float = 0.5,
-    min_history_days: int = 30,
-    max_growth_ratio: float = 2.0,
-    max_count_gap: float = 0.05,
-    min_count_gap: float = 5.0,
-    few_controls_below: float = 1.5,
+    checks: FitChecks | None = None,
     placebo_games: int = 0,
-    placebo_max_error: float = 0.5,
     y_label: str = "Num Ratings",
     rng: np.random.Generator | None = None,
 ) -> GameResult | None:
@@ -205,20 +200,13 @@ def process_game(
     for min_effective_controls. Returns None if the game has no count before the
     review, didn't grow before the review or there are no control games.
 
-    The result flags, all from the time before the review:
-    * a poor fit: fit error above max_fit_error, see models.fit_error;
-    * a short history: fewer than min_history_days days with a count;
-    * the launch phase: the count at the review is more than max_growth_ratio
-      times the first count in the window, i.e. the game got most of its
-      ratings only just before the review, so its trend is unstable and the
-      review may coincide with its release;
-    * a poor fit of the counts: the RMSE of the gap between the game's and the
-      synthetic count is more than max_count_gap times the game's increase and
-      more than min_count_gap ratings, i.e. the synthetic game visibly drifts
-      away from the game in the plots;
-    * few control games: fewer than few_controls_below effective control games.
+    The result flags reviews whose fit can't measure an effect, all from the
+    time before the review, see models.FitMeasures.flags for the flags and
+    checks for their thresholds (default: FitChecks()). The placebo test (placebo_games > 0) only
+    counts placebo games without any of these flags.
     """
 
+    checks = FitChecks() if checks is None else checks
     rng = np.random.default_rng() if rng is None else rng
     LOGGER.info("Processing game %s", game)
 
@@ -271,61 +259,14 @@ def process_game(
         X_test=X_test,
         min_effective_controls=min_effective_controls,
     )
-    effective_controls = float(1 / np.sum(weights**2))
-
-    train_error = fit_error(y_train, y_pred_train)
-    poor_fit = train_error > max_fit_error
-    if poor_fit:
+    measures = FitMeasures.of(y_train, y_pred_train, weights)
+    flags = measures.flags(checks)
+    if any(flags.values()):
         LOGGER.warning(
-            "Poor fit for %s: fit error %.3f above %.3f",
+            "Flags for %s: %s (%s)",
             game.name,
-            train_error,
-            max_fit_error,
-        )
-    # Days with a count before the review, at most the days before the review
-    # in the window
-    history_days = len(data_train)
-    short_history = history_days < min_history_days
-    if short_history:
-        LOGGER.warning(
-            "Short history for %s: counts on %d days before the review, fewer than %d",
-            game.name,
-            history_days,
-            min_history_days,
-        )
-    growth_ratio = float(y_train[-1] / max(y_train[0], 1))
-    launch_phase = growth_ratio > max_growth_ratio
-    if launch_phase:
-        LOGGER.warning(
-            "Launch phase for %s: %.1f times the ratings of the window's start, "
-            "more than %.1f",
-            game.name,
-            growth_ratio,
-            max_growth_ratio,
-        )
-    count_gap_ratings = float(np.sqrt(np.mean((y_train - y_pred_train) ** 2)))
-    # The game grew before the review, else there would be no control games
-    count_gap = float(count_gap_ratings / (y_train[-1] - y_train[0]))
-    # For games with few ratings, a gap of a few ratings is a large share of their
-    # increase, but invisible in the plots
-    poor_count_fit = count_gap > max_count_gap and count_gap_ratings > min_count_gap
-    if poor_count_fit:
-        LOGGER.warning(
-            "Poor fit of the counts for %s: gap %.1f ratings, %.3f of the increase, "
-            "above %.1f ratings and %.3f",
-            game.name,
-            count_gap_ratings,
-            count_gap,
-            min_count_gap,
-            max_count_gap,
-        )
-    few_controls = effective_controls < few_controls_below
-    if few_controls:
-        LOGGER.warning(
-            "Few control games for %s: %.2f effective control games, fewer than %.2f",
-            game.name,
-            effective_controls,
-            few_controls_below,
+            ", ".join(flag for flag, is_set in flags.items() if is_set),
+            measures,
         )
 
     y_pred = np.concatenate((y_pred_train, y_pred_test))
@@ -363,7 +304,7 @@ def process_game(
             data_test=data_test,
             control_ids=control_ids,
             num_games=placebo_games,
-            max_error=placebo_max_error,
+            checks=checks,
             exclude_ids=exclude_ids,
             match_trend=match_trend,
             min_effective_controls=min_effective_controls,
@@ -372,7 +313,7 @@ def process_game(
         placebo_results = [
             placebo_result
             for placebo_result in all_placebo_results
-            if placebo_result.train_error <= placebo_max_error
+            if not placebo_result.flags
         ]
         placebo_larger_effect = sum(
             placebo_result.effect[-1] >= susd_effect
@@ -380,12 +321,11 @@ def process_game(
         )
         LOGGER.info(
             "%s: %d out of %d placebo games have a larger effect "
-            "(%d ignored for a fit error above %.3f)",
+            "(%d ignored for flags)",
             game.name,
             placebo_larger_effect,
             len(placebo_results),
             len(all_placebo_results) - len(placebo_results),
-            placebo_max_error,
         )
 
     plot_path_placebo = None
@@ -428,17 +368,13 @@ def process_game(
         new_ratings_predicted=int(new_ratings_predicted),
         susd_effect=int(susd_effect),
         susd_effect_rel=susd_effect_rel,
-        fit_error=train_error,
-        poor_fit=poor_fit,
-        effective_controls=effective_controls,
-        history_days=history_days,
-        short_history=short_history,
-        growth_ratio=growth_ratio,
-        launch_phase=launch_phase,
-        count_gap=count_gap,
-        count_gap_ratings=count_gap_ratings,
-        poor_count_fit=poor_count_fit,
-        few_controls=few_controls,
+        fit_error=measures.fit_error,
+        effective_controls=measures.effective_controls,
+        history_days=measures.history_days,
+        growth_ratio=measures.growth_ratio,
+        count_gap=measures.count_gap,
+        count_gap_ratings=measures.count_gap_ratings,
+        **flags,
         model=model,
         model_str=model_str,
         plot_path_ratings=plot_path_ratings,

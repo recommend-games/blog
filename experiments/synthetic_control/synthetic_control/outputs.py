@@ -47,7 +47,6 @@ ROLLING_WINDOW_MONTHS = 24
 EXCLUSIONS = (
     ("poor_fit", "poor fit"),
     ("short_history", "short history"),
-    ("launch_phase", "launch phase"),
     ("poor_count_fit", "poor fit of the counts"),
     ("few_controls", "few control games"),
     ("other_review_in_window", "another review in the window"),

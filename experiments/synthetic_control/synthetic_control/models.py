@@ -179,6 +179,77 @@ def fit_error(y_train: np.ndarray, y_pred_train: np.ndarray) -> float:
     return float(rmse / rates.mean())
 
 
+@dataclass(frozen=True, kw_only=True)
+class FitChecks:
+    """Thresholds for the flags of a fit, see FitMeasures.flags."""
+
+    max_fit_error: float = 0.7
+    min_history_days: int = 25
+    max_count_gap: float = 0.03
+    min_count_gap: float = 10.0
+    few_controls_below: float = 1.25
+
+
+@dataclass(frozen=True, kw_only=True)
+class FitMeasures:
+    """How well the synthetic game follows the game before the review."""
+
+    # RMSE of the daily rates relative to the game's mean rate, see fit_error
+    fit_error: float
+    # Days with a count before the review
+    history_days: int
+    # Count at the review relative to the first count in the window
+    growth_ratio: float
+    # RMSE of the gap between the game's and the synthetic count, in ratings
+    # and relative to the game's increase
+    count_gap_ratings: float
+    count_gap: float
+    # 1 / sum(weights**2): equal weights on k games give k
+    effective_controls: float
+
+    @classmethod
+    def of(
+        cls,
+        y_train: np.ndarray,
+        y_pred_train: np.ndarray,
+        weights: np.ndarray,
+    ) -> FitMeasures:
+        """The game must have grown before the review (as control games have to)."""
+
+        count_gap_ratings = float(np.sqrt(np.mean((y_train - y_pred_train) ** 2)))
+        return cls(
+            fit_error=fit_error(y_train, y_pred_train),
+            history_days=len(y_train),
+            growth_ratio=float(y_train[-1] / max(y_train[0], 1)),
+            count_gap_ratings=count_gap_ratings,
+            count_gap=float(count_gap_ratings / (y_train[-1] - y_train[0])),
+            effective_controls=float(1 / np.sum(weights**2)),
+        )
+
+    def flags(self, checks: FitChecks) -> dict[str, bool]:
+        """Whether the fit can't measure an effect, by reason:
+
+        * poor_fit: fit error above max_fit_error;
+        * short_history: fewer than min_history_days days with a count;
+        * poor_count_fit: the count gap is more than max_count_gap times the
+          game's increase and more than min_count_gap ratings, i.e. the synthetic
+          game visibly drifts away from the game in the plots (for games with
+          few ratings, a gap of a few ratings is a large share of their
+          increase, but invisible);
+        * few_controls: fewer than few_controls_below effective control games.
+        """
+
+        return {
+            "poor_fit": self.fit_error > checks.max_fit_error,
+            "short_history": self.history_days < checks.min_history_days,
+            "poor_count_fit": (
+                self.count_gap > checks.max_count_gap
+                and self.count_gap_ratings > checks.min_count_gap
+            ),
+            "few_controls": self.effective_controls < checks.few_controls_below,
+        }
+
+
 def sample_control_and_predict(
     game: GameData,
     data_train: pl.DataFrame,
@@ -188,8 +259,9 @@ def sample_control_and_predict(
     match_trend: bool = True,
     min_effective_controls: float = 1.0,
     rng: np.random.Generator | None = None,
-) -> tuple[np.ndarray, np.ndarray] | None:
-    """Predictions before and after the review, None without control games."""
+) -> tuple[np.ndarray, np.ndarray, np.ndarray] | None:
+    """Weights and predictions before and after the review (see
+    weights_and_predictions), None without control games."""
 
     rng = np.random.default_rng() if rng is None else rng
 
@@ -207,21 +279,21 @@ def sample_control_and_predict(
     y_train = data_train[str(game.bgg_id)].to_numpy()
     X_test = data_test.select(*control_ids).to_numpy()
 
-    _, y_pred_train, y_pred_test = weights_and_predictions(
+    return weights_and_predictions(
         X_train,
         y_train,
         X_test,
         min_effective_controls=min_effective_controls,
     )
 
-    return y_pred_train, y_pred_test
-
 
 @dataclass(frozen=True, kw_only=True)
 class PlaceboResult:
     bgg_id: str
     effect: np.ndarray
-    train_error: float
+    measures: FitMeasures
+    # Flags that are set, see FitMeasures.flags; empty if the placebo game counts
+    flags: tuple[str, ...]
 
 
 def placebo_test(
@@ -231,7 +303,7 @@ def placebo_test(
     control_ids: np.ndarray,
     *,
     num_games: int = 128,
-    max_error: float | None = None,
+    checks: FitChecks | None = None,
     exclude_ids: Collection[int] = (),
     match_trend: bool = True,
     min_effective_controls: float = 1.0,
@@ -247,17 +319,19 @@ def placebo_test(
     section of https://matheusfacure.github.io/python-causality-handbook/15-Synthetic-Control.html
     (which calls it "Fisher's Exact Test").
 
-    Stops once num_games placebo games have a fit error of at most max_error
-    (any fit error if None), or the control group is used up. Returns every
-    fitted placebo game, including those above max_error.
+    A placebo game only counts if the fit could measure an effect, i.e. it has
+    none of the flags a review would get with checks (see FitMeasures.flags;
+    every placebo game counts if None). Stops once num_games placebo games count
+    or the control group is used up. Returns every fitted placebo game,
+    including those with flags.
     """
 
     rng = np.random.default_rng() if rng is None else rng
 
     results: list[PlaceboResult] = []
-    good_fits = 0
+    counted = 0
     for bgg_id in rng.permutation(control_ids):
-        if good_fits >= num_games:
+        if counted >= num_games:
             break
         placebo_game = replace(game, bgg_id=int(bgg_id), name=str(bgg_id))
         predictions = sample_control_and_predict(
@@ -271,19 +345,27 @@ def placebo_test(
         )
         if predictions is None:
             continue
-        y_pred_train, y_pred_test = predictions
+        weights, y_pred_train, y_pred_test = predictions
         y_train = data_train[str(bgg_id)].to_numpy()
         y_test = data_test[str(bgg_id)].to_numpy()
         effect = np.concatenate((y_train - y_pred_train, y_test - y_pred_test))
-        train_error = fit_error(y_train, y_pred_train)
+        measures = FitMeasures.of(y_train, y_pred_train, weights)
+        flags = (
+            ()
+            if checks is None
+            else tuple(
+                flag for flag, is_set in measures.flags(checks).items() if is_set
+            )
+        )
         results.append(
             PlaceboResult(
                 bgg_id=str(bgg_id),
                 effect=effect,
-                train_error=train_error,
+                measures=measures,
+                flags=flags,
             )
         )
-        if max_error is None or train_error <= max_error:
-            good_fits += 1
+        if not flags:
+            counted += 1
 
     return results
