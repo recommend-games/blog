@@ -19,13 +19,17 @@ import seaborn as sns
 from matplotlib import dates as mdates
 from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
+from matplotlib.collections import PathCollection
+from matplotlib.legend import Legend
 from matplotlib.ticker import (
     FixedLocator,
     FuncFormatter,
+    NullFormatter,
     NullLocator,
     PercentFormatter,
 )
-from scipy.stats import norm
+from scipy.stats import norm, spearmanr
+from scipy.stats import t as t_dist
 
 from synthetic_control.data import DEFAULT_RANKINGS_DIR
 from synthetic_control.table import result_table
@@ -41,6 +45,9 @@ MIN_PLACEBO_GAMES = 20
 # Window of the rolling shares in the main chart: with about 10 reviews a year in
 # the summaries, a shorter one often holds too few reviews
 ROLLING_WINDOW_MONTHS = 24
+# Window of the rolling medians in the views chart: with all reviews, there are
+# about 20 a year
+VIEWS_WINDOW_MONTHS = 12
 
 # Flags in results.json that leave a review out of the summaries, with the reason
 # in the outputs, see plots.process_game and __main__
@@ -60,18 +67,26 @@ class Era:
     end: date | None = None
     # Still running, so its numbers can change
     preliminary: bool = False
+    # Label in the charts at the era's start (default: its name)
+    chart_label: str | None = None
 
 
+# By the team, Matt was there throughout (his first post on the website is from
+# 2013): Paul left in October 2018 (last post 2018-10-08, resigned as director
+# 2018-10-31), Tom's first post is from 2020-05-20, Quinns scaled down at the
+# start of 2024 ("Quinns Quest" post on 2024-02-01) and Tom left at the end of
+# September 2026. The last era is too short for a row in the era table, so the
+# charts only mark its start
 ERAS = (
-    Era(name="Paul & Quinns", end=date(2018, 11, 1)),
-    Era(name="Quinns as editor", end=date(2024, 2, 1)),
-    Era(name="Tom as editor", end=date(2026, 2, 1)),  # end is an estimate
-    Era(name="No named editor", preliminary=True),
+    Era(name="Quinns, Paul & Matt", end=date(2018, 11, 1)),
+    Era(name="Quinns & Matt", end=date(2020, 5, 20)),
+    Era(name="Quinns, Matt & Tom", end=date(2024, 2, 1)),
+    Era(name="Matt & Tom", end=date(2026, 10, 1)),
+    Era(name="Matt", preliminary=True, chart_label="Tom leaves"),
 )
-
-# Staff changes within an era, too recent for an era of their own, marked in the
-# main chart
-STAFF_CHANGES = ((date(2026, 10, 1), "Tom leaves"),)
+# Eras with fewer reviews in the summaries get no row in the era table and stay
+# out of the permutation test (they still count for all reviews)
+MIN_ERA_REVIEWS = 5
 
 
 def era_of(day: date) -> str:
@@ -206,6 +221,19 @@ def load_results(
     )
 
 
+def load_views(videos_file: os.PathLike) -> pl.DataFrame:
+    """Views (when the video table was built, so older videos had longer to
+    collect them) and length in minutes of every video in the video table."""
+
+    return pl.read_csv(
+        Path(videos_file), columns=["video_id", "view_count", "duration_s"]
+    ).select(
+        pl.col("video_id").cast(pl.String),
+        pl.col("view_count").cast(pl.Int64).alias("views"),
+        (pl.col("duration_s") / 60).alias("duration_minutes"),
+    )
+
+
 def bootstrap_median(
     values: np.ndarray,
     *,
@@ -268,7 +296,7 @@ def era_table(
         *((era.name, summary.filter(pl.col("era") == era.name)) for era in ERAS),
         ("All", summary),
     ):
-        if era_results.is_empty():
+        if len(era_results) < (MIN_ERA_REVIEWS if name != "All" else 1):
             continue
         effects = era_results["susd_effect_rel"].to_numpy()
         low, high = bootstrap_median(effects, resamples=resamples, rng=rng)
@@ -318,8 +346,8 @@ def rolling_significance(
     window_months: int = ROLLING_WINDOW_MONTHS,
     min_reviews: int = 10,
 ) -> pl.DataFrame:
-    """Shares of the reviews with a significantly positive and a significantly
-    negative effect in a window centred on the first of each month, with Wilson
+    """Shares of the reviews with significantly more and significantly fewer
+    ratings in a window centred on the first of each month, with Wilson
     intervals; null for months with fewer than min_reviews placebo-tested
     reviews."""
 
@@ -364,26 +392,55 @@ def rolling_significance(
     )
 
 
-# Colours of the reviews by their placebo test
+# Colours of the reviews by their placebo test: the effect on the ratings is
+# larger (smaller) than nearly all placebo effects, or neither
 SIGNIFICANCE_COLOURS = {
-    "Significantly positive": "crimson",
-    "Significantly negative": "royalblue",
-    "Neither": "grey",
+    "Significantly more ratings": "crimson",
+    "Significantly fewer ratings": "royalblue",
+    "No significant effect": "grey",
 }
+SIGNIFICANCE_TITLE = "Effect of the review\n(placebo test)"
+
+
+def with_significance(results: pl.DataFrame) -> pl.DataFrame:
+    """Adds the column significance: the review's placebo test result, see
+    SIGNIFICANCE_COLOURS."""
+
+    more, fewer, neither = SIGNIFICANCE_COLOURS
+    return results.with_columns(
+        significance=pl.when(pl.col("placebo_p_value") < SIGNIFICANCE_LEVEL)
+        .then(pl.lit(more))
+        .when(pl.col("placebo_p_value_lower") < SIGNIFICANCE_LEVEL)
+        .then(pl.lit(fewer))
+        .otherwise(pl.lit(neither))
+    )
 
 
 def _mark_eras(ax: Axes, first_review: date, *, labels: bool) -> None:
-    """Dashed lines between the eras and dotted ones at the staff changes, with
-    the eras' names above the plot area and the staff changes at its bottom."""
+    """Dashed lines between the eras, with labels the eras' names (or their
+    chart labels) above the plot area."""
 
     starts = [first_review, *(era.end for era in ERAS[:-1])]
     for start, era in zip(starts, ERAS, strict=True):
         assert start is not None
         if era is not ERAS[0]:
             ax.axvline(mdates.date2num(start), color="purple", linestyle="--", lw=1.5)
-        if labels:
+        if labels and era.chart_label:
+            # An event rather than an era: along the line, inside the plot area
             ax.annotate(
-                era.name + ("\n(preliminary)" if era.preliminary else ""),
+                era.chart_label,
+                xy=(start, 1),
+                xycoords=("data", "axes fraction"),
+                xytext=(-3, -4),
+                textcoords="offset points",
+                ha="right",
+                va="top",
+                rotation=90,
+                fontsize=9,
+            )
+        elif labels:
+            ax.annotate(
+                era.name,
                 xy=(start, 1),
                 xycoords=("data", "axes fraction"),
                 xytext=(3, 3),
@@ -391,19 +448,131 @@ def _mark_eras(ax: Axes, first_review: date, *, labels: bool) -> None:
                 va="bottom",
                 fontsize=9,
             )
-    for day, label in STAFF_CHANGES:
-        ax.axvline(mdates.date2num(day), color="purple", linestyle=":", lw=1.5)
-        if labels:
-            ax.annotate(
-                label,
-                xy=(day, 0),
-                xycoords=("data", "axes fraction"),
-                xytext=(3, 3),
-                textcoords="offset points",
-                va="bottom",
-                fontsize=9,
-                rotation=90,
-            )
+
+
+# Dot area in points² per view: the median review (about 200,000 views) gets
+# about the size of a plain dot
+VIEWS_PER_POINT = 10_000
+VIEWS_LEGEND = (100_000, 500_000, 2_000_000)
+
+
+def _dot_sizes(views: pl.Series) -> np.ndarray:
+    """Dot areas proportional to the views (a small dot without views)."""
+
+    return np.maximum(views.fill_null(0).to_numpy() / VIEWS_PER_POINT, 4)
+
+
+def _views_label(views: float) -> str:
+    """Rounded views: 192k, 2.1M."""
+
+    return f"{views / 1e6:.2g}M" if views >= 1e6 else f"{round(views / 1e3):,}k"
+
+
+def _scatter_reviews(
+    ax: Axes,
+    reviews: pl.DataFrame,
+    x: str,
+    y: str,
+    *,
+    left_out: bool = False,
+) -> None:
+    """One dot per review in the summaries, coloured by its placebo test, its
+    area by the video's views; with left_out, the reviews left out of the
+    summaries too, as rings."""
+
+    reviews = with_significance(reviews)
+    if left_out:
+        others = reviews.filter(~pl.col("in_summary"))
+        ax.scatter(
+            others[x],
+            others[y],
+            s=_dot_sizes(others["views"]),
+            facecolors="none",
+            edgecolors="grey",
+            linewidths=0.8,
+            alpha=0.7,
+            label=f"Left out of the summaries ({len(others)})",
+        )
+    summary = reviews.filter("in_summary")
+    for significance, colour in SIGNIFICANCE_COLOURS.items():
+        significance_reviews = summary.filter(pl.col("significance") == significance)
+        ax.scatter(
+            significance_reviews[x],
+            significance_reviews[y],
+            s=_dot_sizes(significance_reviews["views"]),
+            color=colour,
+            alpha=0.6,
+            edgecolors="white",
+            linewidths=0.5,
+            label=f"{significance} ({len(significance_reviews)})",
+        )
+
+
+def _review_legends(ax: Axes, *, sizes_ax: Axes | None = None) -> Legend:
+    """The legend of ax's dots (and lines) at the top right of ax, the dot
+    sizes at the bottom right of sizes_ax (default: ax). Returns the first
+    legend, which savefig needs to know about (bbox_extra_artists)."""
+
+    legend = ax.legend(
+        title=SIGNIFICANCE_TITLE, loc="upper left", bbox_to_anchor=(1.01, 1)
+    )
+    # The dots in the legend get one size, the sizes have their own legend
+    for handle in legend.legend_handles:
+        if isinstance(handle, PathCollection):
+            handle.set_sizes([30])
+    ax.add_artist(legend)
+
+    sizes_ax = sizes_ax or ax
+    handles = [
+        sizes_ax.scatter(
+            [],
+            [],
+            s=views / VIEWS_PER_POINT,
+            color="grey",
+            alpha=0.6,
+            edgecolors="white",
+            linewidths=0.5,
+            label=_views_label(views),
+        )
+        for views in VIEWS_LEGEND
+    ]
+    sizes_ax.legend(
+        handles=handles,
+        title="YouTube views",
+        labelspacing=1.5,
+        borderpad=1,
+        loc="lower left",
+        bbox_to_anchor=(1.01, 0),
+    )
+    return legend
+
+
+def _effect_axis(ax: Axes) -> None:
+    """The effect relative to the prediction on a log scale of actual /
+    predicted new ratings, so that half and twice the prediction are equally far
+    from it."""
+
+    ax.set_yscale("log")
+    ax.yaxis.set_major_locator(FixedLocator([0.5, 0.75, 1, 1.5, 2, 4, 8, 16]))
+    ax.yaxis.set_minor_locator(NullLocator())
+    ax.yaxis.set_major_formatter(
+        FuncFormatter(lambda ratio, _: f"{ratio - 1:+.0%}".replace("+0%", "0%"))
+    )
+    ax.set_ylabel("SU&SD effect\n(relative to the predicted new ratings)")
+
+
+def _save(fig, paths: tuple[os.PathLike, ...], legends: list[Legend], name: str):
+    fig.tight_layout()
+    for path in paths:
+        # The tight box leaves out legends added as artists unless named
+        fig.savefig(
+            path,
+            dpi=200,
+            bbox_inches="tight",
+            bbox_extra_artists=[*fig.get_default_bbox_extra_artists(), *legends],
+        )
+        LOGGER.info("Saved the %s to <%s>", name, path)
+    plt.close(fig)
 
 
 def plot_trend(
@@ -412,18 +581,14 @@ def plot_trend(
     *,
     paths: tuple[os.PathLike, ...],
 ) -> None:
-    """Top: one dot per review in the summaries, coloured by its placebo test.
-    Bottom: the rolling shares of reviews with a significantly positive and a
-    significantly negative effect, against what chance alone gives. Both with the
-    eras and staff changes."""
+    """Top: one dot per review in the summaries, coloured by its placebo test,
+    its area by the video's views. Bottom: the rolling shares of reviews with
+    significantly more and significantly fewer ratings, against what chance
+    alone gives. Both with the eras."""
 
     sns.set_style("dark")
     summary = results.filter("in_summary").with_columns(
-        significance=pl.when(pl.col("placebo_p_value") < SIGNIFICANCE_LEVEL)
-        .then(pl.lit("Significantly positive"))
-        .when(pl.col("placebo_p_value_lower") < SIGNIFICANCE_LEVEL)
-        .then(pl.lit("Significantly negative"))
-        .otherwise(pl.lit("Neither"))
+        effect_ratio=1 + pl.col("susd_effect_rel")
     )
     fig, (ax_effects, ax_shares) = plt.subplots(
         2,
@@ -435,38 +600,18 @@ def plot_trend(
     first_review = summary["review_date"].min()
     assert isinstance(first_review, date)
 
-    # The effect relative to the prediction on a log scale of actual / predicted
-    # new ratings, so that half and twice the prediction are equally far from it
     ax_effects.axhline(1, color="grey", lw=1)
-    for significance, colour in SIGNIFICANCE_COLOURS.items():
-        reviews = summary.filter(pl.col("significance") == significance)
-        ax_effects.scatter(
-            reviews["review_date"],
-            1 + reviews["susd_effect_rel"].to_numpy(),
-            s=20,
-            color=colour,
-            alpha=0.7,
-            label=f"{significance} ({len(reviews)})",
-        )
+    _scatter_reviews(ax_effects, summary, "review_date", "effect_ratio")
     _mark_eras(ax_effects, first_review, labels=True)
-    ax_effects.set_yscale("log")
-    ax_effects.yaxis.set_major_locator(FixedLocator([0.5, 0.75, 1, 1.5, 2, 4, 8, 16]))
-    ax_effects.yaxis.set_minor_locator(NullLocator())
-    ax_effects.yaxis.set_major_formatter(
-        FuncFormatter(lambda ratio, _: f"{ratio - 1:+.0%}".replace("+0%", "0%"))
-    )
-    ax_effects.set_ylabel("SU&SD effect\n(relative to the predicted new ratings)")
+    _effect_axis(ax_effects)
     ax_effects.set_title("The SU&SD effect over time", pad=32)
-    ax_effects.legend(
-        title="Review, by placebo test", loc="center left", bbox_to_anchor=(1.01, 0.5)
-    )
+    legend = _review_legends(ax_effects)
 
     # Months with too few reviews are NaN, which leaves gaps in the lines and the
     # intervals instead of bridging them
     months = rolling["month"].to_numpy()
-    for name, label, colour in (
-        ("above", "Significantly positive", "crimson"),
-        ("below", "Significantly negative", "royalblue"),
+    for name, (label, colour) in zip(
+        ("above", "below"), list(SIGNIFICANCE_COLOURS.items())[:2], strict=True
     ):
         ax_shares.fill_between(
             months,
@@ -493,11 +638,329 @@ def plot_trend(
         title="95% intervals shaded", loc="center left", bbox_to_anchor=(1.01, 0.5)
     )
 
-    fig.tight_layout()
-    for path in paths:
-        fig.savefig(path, dpi=200)
-        LOGGER.info("Saved the main chart to <%s>", path)
-    plt.close(fig)
+    _save(fig, paths, [legend], "main chart")
+
+
+def rolling_median(
+    reviews: pl.DataFrame,
+    column: str,
+    *,
+    window_months: int = VIEWS_WINDOW_MONTHS,
+    min_reviews: int = 5,
+) -> pl.DataFrame:
+    """Median of a column over the reviews in a window centred on the first of
+    each month; null for months with fewer than min_reviews reviews."""
+
+    reviews = reviews.drop_nulls(column)
+    days = reviews["review_date"].to_numpy().astype("datetime64[D]")
+    values = reviews[column].to_numpy()
+    half_window = np.timedelta64(round(window_months * 365.25 / 12 / 2), "D")
+    first = reviews["review_date"].min()
+    last = reviews["review_date"].max()
+    assert isinstance(first, date) and isinstance(last, date)
+    months = pl.date_range(first.replace(day=1), last, interval="1mo", eager=True)
+    medians = []
+    for month in months:
+        day = np.datetime64(month, "D")
+        in_window = (days >= day - half_window) & (days <= day + half_window)
+        medians.append(
+            float(np.median(values[in_window]))
+            if in_window.sum() >= min_reviews
+            else None
+        )
+    return pl.DataFrame(
+        {"month": months, "median": medians},
+        schema={"month": pl.Date, "median": pl.Float64},
+    )
+
+
+def _per_thousand_views(results: pl.DataFrame) -> pl.DataFrame:
+    return results.with_columns(
+        extra_ratings_per_1000_views=pl.col("susd_effect") / pl.col("views") * 1000
+    )
+
+
+def plot_views(results: pl.DataFrame, *, paths: tuple[os.PathLike, ...]) -> None:
+    """Top: the views of every review (the ones left out of the summaries as
+    rings: the views don't depend on the model) with their rolling median.
+    Bottom: the extra ratings per 1,000 views of the reviews in the summaries,
+    with their rolling median. The dots as in the main chart, both with the
+    eras."""
+
+    sns.set_style("dark")
+    reviews = _per_thousand_views(results.drop_nulls("views"))
+    summary = reviews.filter("in_summary")
+    fig, (ax_views, ax_ratio) = plt.subplots(2, 1, figsize=(11, 8), sharex=True)
+    first_review = reviews["review_date"].min()
+    assert isinstance(first_review, date)
+
+    median_label = f"Median ({VIEWS_WINDOW_MONTHS}-month window)"
+    _scatter_reviews(ax_views, reviews, "review_date", "views", left_out=True)
+    views_median = rolling_median(reviews, "views")
+    ax_views.plot(
+        views_median["month"],
+        views_median["median"],
+        color="black",
+        lw=3,
+        label=median_label,
+    )
+    _mark_eras(ax_views, first_review, labels=True)
+    ax_views.set_yscale("log")
+    ax_views.yaxis.set_major_formatter(FuncFormatter(lambda v, _: _views_label(v)))
+    ax_views.yaxis.set_minor_formatter(NullFormatter())
+    ax_views.set_ylabel("YouTube views\n(as of December 2026)")
+    ax_views.set_title("Reach and influence of SU&SD reviews", pad=32)
+
+    ax_ratio.axhline(0, color="grey", lw=1)
+    _scatter_reviews(ax_ratio, summary, "review_date", "extra_ratings_per_1000_views")
+    ratio_median = rolling_median(summary, "extra_ratings_per_1000_views")
+    ax_ratio.plot(
+        ratio_median["month"],
+        ratio_median["median"],
+        color="black",
+        lw=3,
+        label=median_label,
+    )
+    _mark_eras(ax_ratio, first_review, labels=False)
+    ax_ratio.set_ylabel("Extra ratings\nper 1,000 views")
+    legend = _review_legends(ax_views, sizes_ax=ax_ratio)
+
+    _save(fig, paths, [legend], "views chart")
+
+
+# Measures the effect is compared to (all on a log scale): column, axis label,
+# ticks
+FACTORS = (
+    ("num_ratings_before_review", "Ratings before the review", (100, 1_000, 10_000)),
+    ("duration_minutes", "Length of the review (minutes)", (5, 10, 20, 40)),
+    ("views", "YouTube views", (100_000, 300_000, 1_000_000)),
+)
+
+
+def plot_factors(results: pl.DataFrame, *, paths: tuple[os.PathLike, ...]) -> None:
+    """The relative effect of the reviews in the summaries against the game's
+    size before the review, the review's length and its views, the dots as in
+    the main chart, with Spearman's rank correlation."""
+
+    sns.set_style("dark")
+    summary = results.filter("in_summary").with_columns(
+        effect_ratio=1 + pl.col("susd_effect_rel")
+    )
+    fig, axes = plt.subplots(1, len(FACTORS), figsize=(13, 4.5), sharey=True)
+    for ax, (column, label, ticks) in zip(axes, FACTORS, strict=True):
+        ax.axhline(1, color="grey", lw=1)
+        _scatter_reviews(ax, summary, column, "effect_ratio")
+        valid = summary.drop_nulls(column)
+        rho = spearmanr(valid[column], valid["susd_effect_rel"]).statistic
+        ax.set_title(f"Spearman's ρ = {rho:+.2f}", fontsize=10)
+        ax.set_xscale("log")
+        ax.xaxis.set_major_locator(FixedLocator(ticks))
+        ax.xaxis.set_minor_formatter(NullFormatter())
+        ax.xaxis.set_major_formatter(
+            FuncFormatter(lambda v, _: _views_label(v))
+            if column == "views"
+            else FuncFormatter(lambda v, _: f"{v:,g}")
+        )
+        ax.set_xlabel(label)
+    _effect_axis(axes[0])
+    legend = _review_legends(axes[-1])
+    fig.suptitle("What goes with a larger SU&SD effect?")
+
+    _save(fig, paths, [legend], "factors chart")
+
+
+@dataclass(frozen=True, kw_only=True)
+class Coefficient:
+    term: str
+    estimate: float
+    low: float
+    high: float
+    p_value: float
+
+
+def effect_regression(
+    results: pl.DataFrame, *, confidence: float = 0.95
+) -> tuple[list[Coefficient], int, float]:
+    """Least squares of log(1 + relative effect) on log10 of the ratings before
+    the review, of the review's length and of its views, and the years since
+    the first review, over the reviews in the summaries. Returns the
+    coefficients (without the intercept) with their intervals and p-values, the
+    number of reviews and R².
+
+    A coefficient b on a log10 term means: ten times as much goes with
+    exp(b) times the actual / predicted new ratings, the rest being equal.
+    """
+
+    summary = results.filter("in_summary").drop_nulls(
+        ["views", "duration_minutes", "num_ratings_before_review"]
+    )
+    first = summary["review_date"].min()
+    assert isinstance(first, date)
+    terms = {
+        "log10 ratings before the review": np.log10(
+            summary["num_ratings_before_review"].to_numpy().astype(float)
+        ),
+        "log10 length (minutes)": np.log10(summary["duration_minutes"].to_numpy()),
+        "log10 views": np.log10(summary["views"].to_numpy().astype(float)),
+        "Years since the first review": np.array(
+            [(day - first).days / 365.25 for day in summary["review_date"]]
+        ),
+    }
+    y = np.log1p(summary["susd_effect_rel"].to_numpy())
+    x = np.column_stack([np.ones(len(y)), *terms.values()])
+    coefficients, _, _, _ = np.linalg.lstsq(x, y, rcond=None)
+    residuals = y - x @ coefficients
+    degrees = len(y) - x.shape[1]
+    variance = residuals @ residuals / degrees
+    errors = np.sqrt(np.diag(variance * np.linalg.inv(x.T @ x)))
+    quantile = float(t_dist.ppf(1 - (1 - confidence) / 2, degrees))
+    r_squared = 1 - residuals @ residuals / np.sum((y - y.mean()) ** 2)
+    return (
+        [
+            Coefficient(
+                term=term,
+                estimate=float(estimate),
+                low=float(estimate - quantile * error),
+                high=float(estimate + quantile * error),
+                p_value=float(2 * t_dist.sf(abs(estimate / error), degrees)),
+            )
+            for term, estimate, error in zip(
+                terms, coefficients[1:], errors[1:], strict=True
+            )
+        ],
+        len(y),
+        float(r_squared),
+    )
+
+
+def angles_markdown(results: pl.DataFrame) -> str:
+    """Rank correlations, the regression and the views per era."""
+
+    summary = _per_thousand_views(results.filter("in_summary"))
+    reviews = results.drop_nulls("views")
+
+    def days(frame: pl.DataFrame) -> np.ndarray:
+        return frame["review_date"].to_numpy().astype("datetime64[D]").astype(int)
+
+    correlations = [
+        (
+            "Relative effect",
+            label,
+            summary.drop_nulls(column),
+            lambda frame, column=column: frame[column].to_numpy(),
+            lambda frame: frame["susd_effect_rel"].to_numpy(),
+        )
+        for column, label, _ in FACTORS
+    ] + [
+        (
+            "Relative effect",
+            "Review date",
+            summary,
+            days,
+            lambda frame: frame["susd_effect_rel"].to_numpy(),
+        ),
+        (
+            "Views (all reviews)",
+            "Review date",
+            reviews,
+            days,
+            lambda frame: frame["views"].to_numpy(),
+        ),
+        (
+            "Extra ratings per 1,000 views",
+            "Review date",
+            summary.drop_nulls("extra_ratings_per_1000_views"),
+            days,
+            lambda frame: frame["extra_ratings_per_1000_views"].to_numpy(),
+        ),
+    ]
+    correlation_rows = []
+    for measure, other, frame, x_values, y_values in correlations:
+        result = spearmanr(x_values(frame), y_values(frame))
+        correlation_rows.append(
+            [
+                measure,
+                other,
+                str(len(frame)),
+                f"**{result.statistic:+.2f}**",
+                f"{result.pvalue:.3f}",
+            ]
+        )
+    correlation_table = _markdown(
+        ["Measure", "Against", "Reviews", "Spearman's ρ", "p"],
+        [":---", ":---", "---:", "---:", "---:"],
+        correlation_rows,
+    )
+
+    coefficients, num_reviews, r_squared = effect_regression(results)
+    regression_table = _markdown(
+        ["Term", "Coefficient", "95% interval", "p"],
+        [":---", "---:", ":---:", "---:"],
+        [
+            [
+                coefficient.term,
+                f"**{coefficient.estimate:+.3f}**",
+                f"{coefficient.low:+.3f} to {coefficient.high:+.3f}",
+                f"{coefficient.p_value:.3f}",
+            ]
+            for coefficient in coefficients
+        ],
+    )
+
+    preliminary = {era.name for era in ERAS if era.preliminary}
+    era_rows = []
+    for name, era_reviews, era_summary in (
+        *(
+            (
+                era.name,
+                reviews.filter(pl.col("era") == era.name),
+                summary.filter(pl.col("era") == era.name),
+            )
+            for era in ERAS
+        ),
+        ("All", reviews, summary),
+    ):
+        if len(era_reviews) < (MIN_ERA_REVIEWS if name != "All" else 1):
+            continue
+        ratio = era_summary["extra_ratings_per_1000_views"].drop_nulls()
+        era_rows.append(
+            [
+                name + (" *(preliminary)*" if name in preliminary else ""),
+                str(len(era_reviews)),
+                _views_label(float(np.median(era_reviews["views"].to_numpy()))),
+                str(len(era_summary)),
+                f"{float(np.median(ratio.to_numpy())):+.2f}" if len(ratio) else "–",
+            ]
+        )
+    era_table_md = _markdown(
+        [
+            "Era",
+            "Reviews",
+            "Median views",
+            "In the summaries",
+            "Median extra ratings per 1,000 views",
+        ],
+        [":---", "---:", "---:", "---:", "---:"],
+        era_rows,
+    )
+
+    return (
+        "## Rank correlations\n\n"
+        f"{correlation_table}\n\n"
+        "The relative effect, the length and the extra ratings per 1,000 views "
+        "are for the reviews in the summaries, the views over time for all "
+        "reviews. The views are those as of December 2026: older videos had "
+        "longer to collect them.\n\n"
+        "## Regression\n\n"
+        f"log(1 + relative effect) on these terms, least squares over "
+        f"{num_reviews} reviews in the summaries, R² = {r_squared:.2f}:\n\n"
+        f"{regression_table}\n\n"
+        "For a log10 term, ten times as much goes with exp(coefficient) times "
+        "the actual / predicted new ratings, the other terms being equal.\n\n"
+        "## Views per era\n\n"
+        f"{era_table_md}\n\n"
+        f"Eras with fewer than {MIN_ERA_REVIEWS} reviews have no row."
+    )
 
 
 def top_effects(
@@ -587,8 +1050,22 @@ def _game(row: dict) -> str:
     return f"{{{{% game {row['bgg_id']} %}}}}{row['game']}{{{{% /game %}}}}"
 
 
-def era_markdown(eras: pl.DataFrame, permutation_p_value: float) -> str:
+def era_markdown(
+    eras: pl.DataFrame,
+    permutation_p_value: float,
+    *,
+    small_eras: dict[str, int] | None = None,
+) -> str:
+    """The era table; small_eras are the eras without a row, with their number
+    of reviews in the summaries."""
+
     preliminary = {era.name for era in ERAS if era.preliminary}
+    small = "".join(
+        f"{name}{' *(preliminary)*' if name in preliminary else ''}: "
+        f"{count} review{'' if count == 1 else 's'}, too few for a row of its own "
+        "(counted in All).\n\n"
+        for name, count in (small_eras or {}).items()
+    )
     rows = [
         [
             row["era"] + (" *(preliminary)*" if row["era"] in preliminary else ""),
@@ -613,9 +1090,9 @@ def era_markdown(eras: pl.DataFrame, permutation_p_value: float) -> str:
             "Median effect",
             "95% interval",
             "Median extra ratings",
-            "Positive",
-            "Significantly positive",
-            "Significantly negative",
+            "Any increase",
+            "Significantly more ratings",
+            "Significantly fewer ratings",
             "Either",
         ],
         [":---", "---:", "---:", ":---:", "---:", "---:", "---:", "---:", "---:"],
@@ -623,7 +1100,8 @@ def era_markdown(eras: pl.DataFrame, permutation_p_value: float) -> str:
     )
     return (
         f"{table}\n\n"
-        "Significantly positive (negative): the effect is larger (smaller) than "
+        f"{small}"
+        "Significantly more (fewer) ratings: the effect is larger (smaller) than "
         f"nearly all placebo effects, p < {SIGNIFICANCE_LEVEL} "
         f"(by chance alone: {SIGNIFICANCE_LEVEL:.0%} each).\n\n"
         f"Permutation test on the era labels: p = {permutation_p_value:.3f}"
@@ -690,6 +1168,8 @@ CSV_COLUMNS = (
     "new_ratings_predicted",
     "susd_effect",
     "susd_effect_rel",
+    "views",
+    "duration_minutes",
     "fit_error",
     "fit_error_ratings",
     "growth_ratio",
@@ -727,6 +1207,13 @@ def _main():
         help="Ranking snapshots, for the game names",
     )
     parser.add_argument(
+        "--videos-file",
+        type=Path,
+        default=Path("videos/shutupandsitdown.csv"),
+        help="Video table with the views and lengths of the videos "
+        "(default: videos/shutupandsitdown.csv)",
+    )
+    parser.add_argument(
         "--old-results",
         type=Path,
         default=Path("results/results.json"),
@@ -762,6 +1249,12 @@ def _main():
         len(results),
         results["in_summary"].sum(),
     )
+    results = results.join(load_views(args.videos_file), on="video_id", how="left")
+    LOGGER.info(
+        "Views for %d reviews from <%s>",
+        results["views"].is_not_null().sum(),
+        args.videos_file,
+    )
 
     csv_path = output_dir / "susd_effect.csv"
     results.select(CSV_COLUMNS).write_csv(csv_path)
@@ -779,14 +1272,33 @@ def _main():
         ),
     )
 
+    plot_views(
+        results,
+        paths=(output_dir / "susd_views.svg", output_dir / "susd_views.png"),
+    )
+    plot_factors(
+        results,
+        paths=(output_dir / "susd_factors.svg", output_dir / "susd_factors.png"),
+    )
+    (output_dir / "angles.md").write_text(angles_markdown(results) + "\n")
+
     summary = results.filter("in_summary")
+    era_counts = dict(summary["era"].value_counts().iter_rows())
+    small_eras = {
+        era.name: era_counts[era.name]
+        for era in ERAS
+        if 0 < era_counts.get(era.name, 0) < MIN_ERA_REVIEWS
+    }
+    tested = summary.filter(~pl.col("era").is_in(list(small_eras)))
     permutation_p_value = era_permutation_test(
-        summary["susd_effect_rel"].to_numpy(),
-        summary["era"].to_numpy(),
+        tested["susd_effect_rel"].to_numpy(),
+        tested["era"].to_numpy(),
         rng=rng,
     )
     eras = era_table(results, rng=rng)
-    (output_dir / "eras.md").write_text(era_markdown(eras, permutation_p_value) + "\n")
+    (output_dir / "eras.md").write_text(
+        era_markdown(eras, permutation_p_value, small_eras=small_eras) + "\n"
+    )
 
     top = top_effects(results, min_new_ratings=args.min_new_ratings)
     (output_dir / "top_effects.md").write_text(top_effects_markdown(top) + "\n")
