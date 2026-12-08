@@ -1317,6 +1317,11 @@ def _main():
                 output_dir / f"{factor.name}.png",
             ),
         )
+    # Interactive versions of the same charts; imported here as the module
+    # builds on this one
+    from synthetic_control.interactive import write_charts
+
+    write_charts(results, rolling, output_dir)
     (output_dir / "angles.md").write_text(angles_markdown(results) + "\n")
 
     summary = results.filter("in_summary")

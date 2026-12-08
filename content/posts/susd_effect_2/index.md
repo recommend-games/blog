@@ -18,6 +18,11 @@ tags:
   - Quintin Smith
 ---
 
+<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-3.10.2.min.js" ></script>
+<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-widgets-3.10.2.min.js" ></script>
+<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-tables-3.10.2.min.js" ></script>
+<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-api-3.10.2.min.js" ></script>
+
 At the end of September, Tom Brewster left [Shut Up & Sit Down](https://www.shutupandsitdown.com/) (SU&SD). Nobody outside the company knew until this month, when he [announced his new channel](https://boardgamewire.com/index.php/2026/12/02/tom-brewster-leaves-shut-up-sit-down-after-disagreement-over-business-direction-unveils-new-channel-trusty-store/), Trusty Store, and explained why he'd left: he had disagreed with the direction of the business while being publicly responsible for it, and being editor "did not afford much control". Matt Lees [replied on the SU&SD website](https://www.shutupandsitdown.com/update-regarding-toms-departure/), disputing that Tom had lacked control and adding that, for a long time, Tom had made it clear that the style of videos Matt was making was "actively detracting from his vision for the future of the channel".
 
 The details of their disagreement are none of my business. But two of the people who've made SU&SD what it is for the past years have told us, in their own words, that they wanted to make rather different things – the kind of "creative differences" that are usually just a polite phrase in a press release, spelled out in public. Which makes me wonder: if the people behind the channel have been pulling in different directions for a while, would we be able to see it in the channel's influence?
@@ -61,9 +66,9 @@ So the effect from the 2024 article holds up. Let's see if it's the same for all
 
 We ran the same analysis on 206 reviews from January 2017 to October 2026. For 151 of them, the synthetic twin tracks the game well enough before the review to measure an effect; the other 55 are left out of everything below.[^flags] Here are all 151, with the size of each dot showing how many views the video got on YouTube:
 
-{{< img src="susd_effect_trend" alt="The SU&SD effect of every review from 2017 to 2026, with the shares of reviews with significantly more and significantly fewer ratings" >}}
+{{% bokeh "susd_effect_trend.json" %}}
 
-The top part shows the effect of each review. The colour tells us if the effect stands out against the placebo games: **green** means the game got significantly more ratings than nearly all the placebo games, **orange** significantly fewer, **grey** neither. The bottom part shows the share of green and orange reviews over a sliding two-year window.
+The top part shows the effect of each review. The colour tells us if the effect stands out against the placebo games: **green** means the game got significantly more ratings than nearly all the placebo games, **orange** significantly fewer, **grey** neither. The bottom part shows the share of green and orange reviews over a sliding two-year window. This is an interactive plot, as are all the others below: hover over a dot for the details of the review, click it to watch the review on YouTube, and click an entry in the legend to hide those reviews.
 
 Over the whole period, the median review increased the new ratings in the following two months by **42%** (95% interval: 25% to 50%), or about 42 extra ratings. 82% of the reviews brought more ratings than predicted, and **64% significantly more** – by chance alone, we'd expect 5%. Only 7% brought significantly fewer ratings, close to what chance alone gives.
 
@@ -86,9 +91,9 @@ So whatever happened behind the scenes, **a SU&SD review moved as many ratings u
 
 ## Reach and influence
 
-The same can't be said about the size of the audience. Here are the YouTube views of each review over time (including the 55 left out above: the views don't depend on our model), and below them the extra ratings per 1,000 views:
+The same can't be said about the size of the audience. Here are the YouTube views of each review over time (including the 55 left out above, as rings: the views don't depend on our model), and below them the extra ratings per 1,000 views:
 
-{{< img src="susd_views" alt="YouTube views of the SU&SD reviews over time, and the extra ratings per 1,000 views" >}}
+{{% bokeh "susd_views.json" %}}
 
 The median review in the Quinns, Paul & Matt days has 266,000 views by now. The median Matt & Tom review: 127,000. **The audience per review has more than halved.** To be fair, older videos have had more time to gather views, so the decline isn't quite as steep as it looks, and with only today's view counts, we can't tell how much of it is down to that.[^views] Still, the decline is steady over the years rather than a gap between old and new, and it does tell a story.
 
@@ -110,15 +115,15 @@ With 151 reviews, we can also go beyond single examples and ask what goes with a
 
 **Small games get the biggest lift.** The fewer ratings a game had before the review, the larger the effect (Spearman's ρ = −0.44). The 2024 article could only show this with examples like {{% game 311031 %}}Five Three Five{{% /game %}} and {{% game 331571 %}}My Gold Mine{{% /game %}}; now it's clear across all reviews. Taking all factors together,[^regression] a game with ten times as many ratings ends up with about 40% less of an uplift on its prediction: where the smaller game would get twice its predicted ratings, the bigger one gets 1.2 times. For an established game, a review is one more voice among many; for a hidden gem, it might be the first time most people hear about it.
 
-{{< img src="susd_effect_by_size" alt="The SU&SD effect against the number of ratings before the review" >}}
+{{% bokeh "susd_effect_by_size.json" %}}
 
 **Length doesn't matter.** Short reviews and long video essays have the same effect, give or take (ρ = −0.04). Depth might win hearts, but it doesn't win more BGG ratings than a shorter video does.
 
-{{< img src="susd_effect_by_length" alt="The SU&SD effect against the length of the review" >}}
+{{% bokeh "susd_effect_by_length.json" %}}
 
 **Views help, but less than you'd think.** On their own, views have hardly anything to do with the effect (ρ = +0.07), partly because the more watched reviews tend to be of bigger games (ρ = +0.24), which get smaller effects. Comparing games of the same size and time, ten times the views go with about 80% more uplift on the prediction.
 
-{{< img src="susd_effect_by_views" alt="The SU&SD effect against the YouTube views of the review" >}}
+{{% bokeh "susd_effect_by_views.json" %}}
 
 The biggest effects – among reviews with at least 100 new ratings afterwards, so we aren't just looking at tiny games – are mostly games with only a few hundred ratings or fewer before the review:
 
