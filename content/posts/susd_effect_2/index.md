@@ -43,10 +43,7 @@ Quintin Smith ("Quinns") and Paul Dean founded SU&SD in 2011, and Matt Lees join
 
 Of course, other people presented videos, too, but these are the faces of the channel. Alongside the line-ups, the business changed. From 2017 to 2019, SU&SD ran SHUX, its own convention in Vancouver, with sponsored previews of upcoming games; it went online as AwSHUX during the pandemic, returned in person one last time in 2022, and hasn't been held since. In November 2024, SU&SD [partnered with the publisher Play to Z](https://www.shutupandsitdown.com/were-partnering-with-play-to-z-to-launch-exciting-new-games/) on a line of games called "SU&SD Presents". In April 2025, they published their first sponsored video about a single game, along with a [post explaining their approach to sponsored content](https://www.shutupandsitdown.com/susd-tariffs-and-sponsored-content/), and in August 2025 and July 2026, the "Board Games Direct" events brought several dozen sponsored preview videos each.
 
-<!-- TODO Markus: your own line on Play to Z, e.g. -->
-For what it's worth, the Play to Z partnership is where I personally got off the bus. Sponsored previews, especially as a companion to SHUX, I could live with – but a reviewer doing editorial work for a publisher was a dealbreaker for me, and I've stopped watching since. Which is also why I'd rather let the data speak in what follows. 🤷
-
-The plots below only mark the line-up changes: the other milestones are too many and too close together to read anything into the scattered dots around them.
+For what it's worth, the Play to Z partnership is where I personally got off the bus. The sponsored SHUX previews I mostly ignored, and I found their partnership with CMYK a bit cringe, but I could live with both. I understand the financial strain, and that a channel like this needs revenue beyond what its patrons can give. But doing marketing for the companies you're meant to critique is one thing – becoming a competitor in the field instead of an outside observer is another. For me, a critic's integrity matters enough that I simply lose interest once it's compromised, however understandable the reasons. Tom's reasons for leaving seem to point in a similar direction: sponsorship, he said, raises "very reasonable concerns about the validity of all your coverage". Since I've stopped watching myself, I'd rather let the data speak in what follows. 🤷
 
 
 ## John Company, revisited
@@ -159,17 +156,16 @@ The idea is the same as in the [2024 article]({{<ref "posts/susd_effect/index.md
 
 Individual numbers moved quite a bit compared to the 2024 article – {{% game 351538 %}}Bamboo{{% /game %}}, for instance, went from +50% to no effect at all – while others, like {{% game 11 %}}Bohnanza{{% /game %}} at +20%, barely changed. That's a good reminder that a single review's number comes with a lot of uncertainty. The overall picture, on the other hand, is very stable.
 
+As in 2024, some caveats apply: ratings on BGG are a coarse measure of interest, positive or negative, and we can't rule out that something else happened on the same day as a review.
+
 
 ## Conclusion: smaller audience, same influence
 
-<!-- TODO: settle the conclusion -->
 So, has the SU&SD effect waned? Not as far as BGG ratings are concerned. A review moved as many ratings when Matt and Tom ran the show as it did when Quinns and Paul were still around, and nearly two thirds of all reviews stand out clearly against games that weren't reviewed. Whatever the creative differences behind the scenes, they didn't show up in what a review does for a game.
 
 What has waned is the audience: half as many views per review as in the early days. That the effect held up anyway suggests the people who stayed are the ones who care most – and, from a game's point of view, the ones that matter.
 
-It's too early to tell what Tom's departure means. Only a single review in our data comes after it. If the people who listen most closely follow Tom to Trusty Store, SU&SD might lose more than its audience numbers suggest; if they stay, Matt's SU&SD can keep moving games as before. Ask me again in two years. 🎲
-
-As before, some caveats: ratings on BGG are a coarse measure of interest, positive or negative; we can't rule out that something else happened on the same day as a review; and a single review's number is much less certain than the overall picture.
+It's too early to tell what Tom's departure means: only a single review in our data comes after it. But it needn't be a story with a winner and a loser. If anything, the creative differences that have now played out in public suggest that both sides can finally follow their own editorial voice, without compromising for the other, and there's no reason why SU&SD and Trusty Store couldn't both thrive. Tom is betting on depth: a handful of long, dense videos a year, very much in the spirit of {{% game 332686 %}}John Company{{% /game %}}. Our data adds a small twist to that, as the length of a review made no difference to how many ratings it moved. But a 48 minute video essay was never really about BGG ratings anyway. Once Trusty Store has a few reviews out, we can measure their effect, too – so ask me again in two years. 🎲
 
 
 ## Postscriptum: the technical details
