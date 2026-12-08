@@ -6,6 +6,7 @@ from collections.abc import Iterable
 from datetime import date
 from pathlib import Path
 
+import numpy as np
 import polars as pl
 from tqdm import tqdm
 
@@ -94,6 +95,40 @@ def window_counts(
         ],
         how="horizontal",
     )
+
+
+# A game's count is irregular if, from one day to the next, it rises by more than
+# IRREGULAR_JUMP_FACTOR times its typical new ratings per day plus
+# IRREGULAR_MIN_JUMP, or falls by more than IRREGULAR_MAX_DROP
+IRREGULAR_JUMP_FACTOR = 10
+IRREGULAR_MIN_JUMP = 20
+IRREGULAR_MAX_DROP = 20
+
+
+def irregular_games(window: pl.DataFrame) -> list[int]:
+    """Games whose count jumps or drops in the window in a way new ratings don't
+    explain, e.g. when BGG merges two entries (a jump that stays) or removes a
+    burst of spam ratings (a drop), see the IRREGULAR_* constants.
+
+    window as returned by window_counts(). A game's typical new ratings per day
+    are the median over the window. Games without a count on every day are left
+    out (they can't be control games anyway).
+    """
+
+    counts = window.drop("timestamp")
+    complete = [column for column in counts.columns if counts[column].null_count() == 0]
+    if len(window) < 2 or not complete:
+        return []
+
+    values = counts.select(complete).to_numpy().astype(float)
+    num_days = window["timestamp"].diff().dt.total_days().to_numpy()[1:]
+    steps = np.diff(values, axis=0)
+    rates = steps / num_days.reshape(-1, 1)
+    typical = np.median(np.abs(rates), axis=0)
+    irregular = (rates > IRREGULAR_JUMP_FACTOR * typical + IRREGULAR_MIN_JUMP).any(
+        axis=0
+    ) | (steps < -IRREGULAR_MAX_DROP).any(axis=0)
+    return [int(column) for column in np.array(complete)[irregular]]
 
 
 def rankings_files(

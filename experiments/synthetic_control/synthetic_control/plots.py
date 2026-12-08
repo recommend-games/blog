@@ -13,7 +13,7 @@ from matplotlib import dates as mdates
 from matplotlib import pyplot as plt
 from matplotlib.axes import Axes
 
-from synthetic_control.data import window_counts
+from synthetic_control.data import irregular_games, window_counts
 from synthetic_control.models import (
     FitChecks,
     FitMeasures,
@@ -195,7 +195,9 @@ def process_game(
 
     rating_data has one row per game and day with the count in the values column,
     as returned by data.load_counts(). Control games come from the other games,
-    except those in exclude_ids (e.g. other reviewed games). See
+    except those in exclude_ids (e.g. other reviewed games) and those whose count
+    jumps or drops in the window (see data.irregular_games); the same goes for
+    the placebo games and their control games. See
     models.sample_control_group for match_trend and models.train_weights_slsqp
     for min_effective_controls. Returns None if the game has no count before the
     review, didn't grow before the review or there are no control games.
@@ -228,6 +230,14 @@ def process_game(
     if data.filter(pl.col("timestamp") < game.date_review).is_empty():
         LOGGER.warning("No counts before the review for %s, skipping", game)
         return None
+
+    irregular_ids = irregular_games(data)
+    LOGGER.info(
+        "%s: %d games with irregular counts in the window aren't control games",
+        game.name,
+        len(irregular_ids),
+    )
+    exclude_ids = {*exclude_ids, *irregular_ids}
 
     data_train, data_test = train_test_split(
         data=data,
