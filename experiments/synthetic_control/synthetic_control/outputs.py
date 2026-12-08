@@ -223,14 +223,17 @@ def load_results(
 
 def load_views(videos_file: os.PathLike) -> pl.DataFrame:
     """Views (when the video table was built, so older videos had longer to
-    collect them) and length in minutes of every video in the video table."""
+    collect them), length in minutes and the page on the SU&SD website of
+    every video in the video table."""
 
     return pl.read_csv(
-        Path(videos_file), columns=["video_id", "view_count", "duration_s"]
+        Path(videos_file),
+        columns=["video_id", "view_count", "duration_s", "website_url"],
     ).select(
         pl.col("video_id").cast(pl.String),
         pl.col("view_count").cast(pl.Int64).alias("views"),
         (pl.col("duration_s") / 60).alias("duration_minutes"),
+        pl.col("website_url").cast(pl.String),
     )
 
 

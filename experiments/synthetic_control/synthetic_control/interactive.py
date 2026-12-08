@@ -2,8 +2,10 @@
 
 Built from the same data as the matplotlib charts in outputs.py: one dot per
 review, coloured by its placebo test, its area by the video's YouTube views,
-with a tooltip on hover and the review on YouTube on click. Each chart is
-written as a JSON file (bokeh.embed.json_item) next to the static ones.
+with a tooltip on hover; a click on a dot puts links to the review on YouTube
+and on the SU&SD website and to the game on Recommend.Games in a line under
+the chart (hover tooltips can't hold clickable links). Each chart is written
+as a JSON file (bokeh.embed.json_item) next to the static ones.
 """
 
 import json
@@ -25,11 +27,12 @@ from bokeh.models import (
     FixedTicker,
     HoverTool,
     NumeralTickFormatter,
-    OpenURL,
     TapTool,
 )
 from bokeh.models.annotations import Label, Legend, LegendItem, Span, Title
+from bokeh.models.callbacks import CustomJS
 from bokeh.models.renderers import DataRenderer, GlyphRenderer
+from bokeh.models.widgets import Div
 from bokeh.plotting import figure
 from scipy.stats import spearmanr
 
@@ -168,6 +171,7 @@ def _source(frame: pl.DataFrame) -> ColumnDataSource:
         "num_ratings_before_review",
         "extra_ratings_per_1000_views",
         "size",
+        "website_url",
     ]
     data: dict[str, Any] = {}
     for name in columns:
@@ -189,6 +193,18 @@ def _figure(**kwargs) -> figure:
     assert isinstance(plot.title, Title)
     plot.title.text_font_size = "12pt"
     return plot
+
+
+def selection_style(style: dict[str, Any]) -> dict[str, Any]:
+    """The selected review (see _link_panel) gets a black outline, the others
+    keep their look."""
+
+    return {
+        "selection_line_color": "black",
+        "selection_line_width": 2,
+        "selection_line_alpha": 1,
+        **{f"nonselection_{key}": value for key, value in style.items()},
+    }
 
 
 def _scatter_reviews(
@@ -226,6 +242,7 @@ def _scatter_reviews(
             source=_source(frame),
             hover_fill_alpha=1,
             hover_line_color="black",
+            **selection_style(style),
             **style,
         )
         groups_renderers[group] = (renderer, len(frame))
@@ -233,13 +250,66 @@ def _scatter_reviews(
         renderer for renderer, _ in groups_renderers.values()
     ]
     plot.add_tools(HoverTool(renderers=renderers, tooltips=TOOLTIPS))
-    plot.add_tools(
-        TapTool(
-            renderers=renderers,
-            callback=OpenURL(url="https://www.youtube.com/watch?v=@video_id"),
-        )
-    )
+    plot.add_tools(TapTool(renderers=renderers))
     return groups_renderers
+
+
+LINK_PANEL_DEFAULT = (
+    "Click a dot for links to the review on YouTube and on shutupandsitdown.com, "
+    "and to the game on Recommend.Games."
+)
+LINK_PANEL_CODE = """
+const escape = (text) => String(text).replace(
+    /[&<>"]/g, (c) => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"})[c]
+);
+const link = (url, text) =>
+    `<a href="${escape(url)}" target="_blank" rel="noopener">${text}</a>`;
+let html = default_text;
+for (const source of sources) {
+    const indices = source.selected.indices;
+    if (indices.length === 0) {
+        continue;
+    }
+    const data = source.data;
+    const i = indices[0];
+    const links = [
+        link(`https://www.youtube.com/watch?v=${data.video_id[i]}`, "Watch on YouTube"),
+    ];
+    if (data.website_url[i]) {
+        links.push(link(data.website_url[i], "Read on shutupandsitdown.com"));
+    }
+    links.push(
+        link(`https://recommend.games/#/game/${data.bgg_id[i]}`, "Game on Recommend.Games")
+    );
+    html = `<b>${escape(data.game[i])}</b>, reviewed on ${escape(data.review_label[i])}: `
+        + links.join(" · ");
+    break;
+}
+div.text = html;
+"""
+
+
+def _link_panel(*groups_renderers: dict[str, tuple[GlyphRenderer, int]]) -> Div:
+    """A line under the chart with the links of the review selected by a click
+    in any of the given renderers (the default text without a selection)."""
+
+    sources = [
+        renderer.data_source
+        for groups in groups_renderers
+        for renderer, _ in groups.values()
+    ]
+    div = Div(
+        text=LINK_PANEL_DEFAULT,
+        sizing_mode="stretch_width",
+        styles={"font-size": "13px", "padding": "4px 8px"},
+    )
+    callback = CustomJS(
+        args={"sources": sources, "div": div, "default_text": LINK_PANEL_DEFAULT},
+        code=LINK_PANEL_CODE,
+    )
+    for source in sources:
+        source.selected.js_on_change("indices", callback)
+    return div
 
 
 def _legend_items(
@@ -420,7 +490,7 @@ def trend_chart(reviews: pl.DataFrame, rolling: pl.DataFrame):
             text_color="black",
         )
     )
-    return column(effects, shares, sizing_mode="stretch_width")
+    return column(effects, _link_panel(groups), shares, sizing_mode="stretch_width")
 
 
 def views_chart(reviews: pl.DataFrame):
@@ -481,7 +551,9 @@ def views_chart(reviews: pl.DataFrame):
     )
     _mark_eras(ratio, first_review, labels=False)
     ratio.yaxis.axis_label = "Extra ratings per 1,000 views"
-    return column(views, ratio, sizing_mode="stretch_width")
+    return column(
+        views, ratio, _link_panel(groups, ratio_groups), sizing_mode="stretch_width"
+    )
 
 
 def factor_chart(reviews: pl.DataFrame, factor: Factor):
@@ -507,7 +579,7 @@ def factor_chart(reviews: pl.DataFrame, factor: Factor):
     )
     plot.xaxis.axis_label = factor.label
     _legend(plot, _legend_items(groups))
-    return plot
+    return column(plot, _link_panel(groups), sizing_mode="stretch_width")
 
 
 def write_charts(

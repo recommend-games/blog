@@ -68,7 +68,7 @@ We ran the same analysis on 206 reviews from January 2017 to October 2026. For 1
 
 {{% bokeh "susd_effect_trend.json" %}}
 
-The top part shows the effect of each review. The colour tells us if the effect stands out against the placebo games: **green** means the game got significantly more ratings than nearly all the placebo games, **orange** significantly fewer, **grey** neither. The bottom part shows the share of green and orange reviews over a sliding two-year window. This is an interactive plot, as are all the others below: hover over a dot for the details of the review, click it to watch the review on YouTube, and click an entry in the legend to hide those reviews.
+The top part shows the effect of each review. The colour tells us if the effect stands out against the placebo games: **green** means the game got significantly more ratings than nearly all the placebo games, **orange** significantly fewer, **grey** neither. The bottom part shows the share of green and orange reviews over a sliding two-year window. This is an interactive plot, as are all the others below: hover over a dot for the details of the review, click it for links to the review on YouTube and on the SU&SD website and to the game, and click an entry in the legend to hide those reviews.
 
 Over the whole period, the median review increased the new ratings in the following two months by **42%** (95% interval: 25% to 50%), or about 42 extra ratings. 82% of the reviews brought more ratings than predicted, and **64% significantly more** – by chance alone, we'd expect 5%. Only 7% brought significantly fewer ratings, close to what chance alone gives.
 
