@@ -59,7 +59,7 @@ So the effect from the 2024 article holds up. Let's see if it's the same for all
 
 ## The SU&SD effect over time
 
-We ran the same analysis on 206 reviews from February 2017 to October 2026. For 151 of them, the synthetic twin tracks the game well enough before the review to measure an effect; the other 55 are left out of everything below.[^flags] Here are all 151, with the size of each dot showing how many views the video got on YouTube:
+We ran the same analysis on 206 reviews from January 2017 to October 2026. For 151 of them, the synthetic twin tracks the game well enough before the review to measure an effect; the other 55 are left out of everything below.[^flags] Here are all 151, with the size of each dot showing how many views the video got on YouTube:
 
 {{< img src="susd_effect_trend" alt="The SU&SD effect of every review from 2017 to 2026, with the shares of reviews with significantly more and significantly fewer ratings" >}}
 
