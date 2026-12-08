@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-07T23:27:48.516584</dc:date>
+    <dc:date>2026-12-08T13:54:09.429861</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -891,10 +891,10 @@ L 414.630229 55.141076
 L 419.22039 52.650152 
 L 421.515471 51.084427 
 L 421.515471 51.084427 
-" clip-path="url(#p02b9c01d2f)" style="fill: none; stroke: #800080; stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#p8b08e40367)" style="fill: none; stroke: #800080; stroke-width: 3; stroke-linecap: round"/>
    </g>
    <g id="line2d_2">
-    <path d="M 77.253378 279.247003 
+    <path d="M 77.253378 279.247002 
 L 79.548459 277.545537 
 L 81.843539 275.641619 
 L 84.13862 274.120954 
@@ -911,7 +911,7 @@ L 123.15499 251.254138
 L 127.745152 251.254138 
 L 130.040232 247.944486 
 L 132.335313 246.684249 
-L 143.810716 241.194178 
+L 143.810716 241.194177 
 L 146.105797 239.785005 
 L 148.400877 237.647786 
 L 152.991038 232.58101 
@@ -1000,12 +1000,12 @@ L 416.925309 64.083209
 L 419.22039 62.816656 
 L 421.515471 60.767521 
 L 421.515471 60.767521 
-" clip-path="url(#p02b9c01d2f)" style="fill: none; stroke: #dc143c; stroke-width: 3; stroke-linecap: round"/>
+" clip-path="url(#p8b08e40367)" style="fill: none; stroke: #dc143c; stroke-width: 3; stroke-linecap: round"/>
    </g>
    <g id="LineCollection_1">
     <path d="M 283.810634 282.847194 
 L 283.810634 51.084427 
-" clip-path="url(#p02b9c01d2f)" style="fill: none; stroke-dasharray: 2,3.3; stroke-dashoffset: 0; stroke: #800080; stroke-width: 2"/>
+" clip-path="url(#p8b08e40367)" style="fill: none; stroke-dasharray: 2,3.3; stroke-dashoffset: 0; stroke: #800080; stroke-width: 2"/>
    </g>
    <g id="patch_3">
     <path d="M 60.040273 294.435332 
@@ -1505,7 +1505,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="p02b9c01d2f">
+  <clipPath id="p8b08e40367">
    <rect x="60.040273" y="39.496289" width="378.688302" height="254.939043"/>
   </clipPath>
  </defs>
