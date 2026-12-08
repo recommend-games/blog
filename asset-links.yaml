@@ -607,8 +607,6 @@ links:
     dst: "content/posts/susd_effect_2/susd_effect_by_size.json"
   - src: "experiments/synthetic_control/results-2026/susd_effect_by_length.json"
     dst: "content/posts/susd_effect_2/susd_effect_by_length.json"
-  - src: "experiments/synthetic_control/results-2026/susd_effect_by_views.json"
-    dst: "content/posts/susd_effect_2/susd_effect_by_views.json"
   - src: "experiments/synthetic_control/results-2026/susd_effect.csv"
     dst: "content/posts/susd_effect_2/susd_effect.csv"
   - src: "experiments/synthetic_control/results-2026/332686_ykrqCX2_mhU_synthetic_control.svg"
