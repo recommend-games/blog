@@ -5,7 +5,7 @@ slug: susd-effect-2
 share_img: /posts/susd-effect-2/susd_effect_trend.png
 author: Markus Shepherd
 type: post
-date: 2026-12-09T00:29:06+02:00
+date: 2026-12-09T01:44:20+02:00
 tags:
   - Shut Up & Sit Down
   - SU&SD
