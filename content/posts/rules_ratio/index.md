@@ -31,7 +31,7 @@ The basic idea behind the Rules Ratio is to look at how many rules questions a g
   \text{RR} = \frac{\text{rules threads}}{\text{total threads}}.
 \\]
 
-Concretely, consider one of my favourite games: {{% game 51 %}}Ricochet Robots{{% /game %}}. As of the time of writing, there are a total of [183 forum threads](https://boardgamegeek.com/boardgame/51/ricochet-robots/forums/0), 22 of which concern rules:
+Concretely, consider one of my favourite games: {{% game 51 %}}Ricochet Robots{{% /game %}}. As of the time of writing, there are a total of [183 forum threads](https://boardgamegeek.com/boardgame/51/ricochet-robots/forums/0) [🗄️](https://web.archive.org/web/https://boardgamegeek.com/boardgame/51/ricochet-robots/forums/0), 22 of which concern rules:
 
 {{% img src="ricochet_robots" alt="Screenshot of Ricochet Robots forums, highlighting the total thread count (183) and the number of rules questions (22)." %}}
 

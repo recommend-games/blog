@@ -34,6 +34,12 @@ Missing values are only filled in when the model reads the days around a review:
 uv run python -m synthetic_control --placebo 332686
 ```
 
+The results in `results-2026/` come from a run with the placebo test for every review and 100 placebo games each:
+
+```bash
+uv run python -m synthetic_control --placebo-all --placebo-games 100 --jobs 0
+```
+
 Fits a synthetic control for every review selected in the video table (`include` is true, see [`videos/README.md`](videos/README.md)) and writes to `results-2026/`:
 
 * `results.json`: effect, fit and model weights per review;
@@ -117,3 +123,20 @@ uv run python -m synthetic_control.markdown  # model weights of John Company
 ```
 
 Both read `results-2026/results.json` by default and the game names from the ranking snapshots; pass another results file (e.g. `results/results.json` for the 2024 article) as an argument to `table` or with `--results-file` to `markdown`. The plots and results get into the article via [`asset-links.yaml`](../../asset-links.yaml) and [`sync_assets.py`](../../sync_assets.py) at the root of the repository.
+
+## 4. Robustness and BGG's own growth
+
+Two checks behind statements in the article.
+
+```bash
+uv run python -m synthetic_control.robustness run --seeds 101 202 303 404 505
+uv run python -m synthetic_control.robustness compare
+```
+
+The control games of each synthetic twin are drawn at random, with a seed from the review's position. `run` reruns the model once per seed, without the placebo test (it doesn't change the effects or the flags), into `runs/robustness/<seed>/`, which isn't tracked; with one process per CPU, a run takes a few minutes. `compare` compares every run there with `results-2026/results.json` and writes `results-2026/robustness.md`: per run the reviews in the summaries, the median effect, the share with any increase, the permutation test across the eras and the eras' median effects, and per review against the main results how often the effect keeps its sign, its median relative change and the correlation, on the scale of actual / predicted new ratings.
+
+```bash
+uv run python -m synthetic_control.growth
+```
+
+Counts BGG's new ratings per year and per era from `data/num_ratings.parquet` and writes `results-2026/bgg_growth.md`, with the median extra ratings per 1,000 views per era as they are and divided by BGG's growth since the first era. Only the ratings beyond each game's 30th count: from September 2024 on, the data dumps add the games with fewer than 30 ratings, which the ranking snapshots before them didn't have, so this keeps the coverage the same over the years.
