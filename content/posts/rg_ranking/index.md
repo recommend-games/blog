@@ -10,6 +10,7 @@ tags:
   - ranking
   - highest rated games
   - alternative rankings
+bgg_data: true
 ---
 
 We have some pretty exciting news! 🤩 Since 2022-02-22, we've been using a new and improved ranking as the default sorting for our front page at [Recommend.Games](https://recommend.games/).

@@ -1,0 +1,15 @@
+{{- /* Credit required by BGG's XML API terms of use: https://boardgamegeek.com/wiki/page/XML_API_Terms_of_Use */ -}}
+{{- if .Params.bgg_data }}
+<div class="powered-by-bgg" style="margin-top: 2em;">
+  <p>
+    Game data from <a href="https://boardgamegeek.com/">BoardGameGeek</a>.
+    <br />
+    <a href="https://boardgamegeek.com/">
+      <img src="{{ "img/powered-by-bgg.svg" | relURL }}"
+        alt="Powered by BoardGameGeek"
+        title="Powered by BoardGameGeek"
+        style="height: 48px; width: auto;" />
+    </a>
+  </p>
+</div>
+{{- end }}

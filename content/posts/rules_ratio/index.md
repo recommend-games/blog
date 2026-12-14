@@ -13,6 +13,7 @@ tags:
   - BoardGameGeek
   - Rulebooks
   - Regression
+bgg_data: true
 ---
 
 <script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.2.min.js" ></script>

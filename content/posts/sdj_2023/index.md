@@ -23,6 +23,7 @@ tags:
   - Kennerspiel predictions
   - Kennerspiel des Jahres predictions
   - Kennerspiel des Jahres 2023 predictions
+bgg_data: true
 ---
 
 {{< img src="sdj-all" size="x300" alt="Spiel des Jahres" >}}

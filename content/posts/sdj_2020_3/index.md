@@ -28,6 +28,7 @@ tags:
   - Kennerspiel predictions
   - Kennerspiel des Jahres predictions
   - Kennerspiel des Jahres 2020 predictions
+bgg_data: true
 ---
 
 {{% color "#E30613" %}}***Spiel des Jahres***{{% /color %}} and {{% color "#193F4A" %}}***Kennerspiel des Jahres***{{% /color %}} winners are due to be announced on Monday, July 20. I promised [last time]({{<ref "posts/sdj_2020_2/index.md">}}) I'd be back with more detailed analyses and predictions. So here we go!

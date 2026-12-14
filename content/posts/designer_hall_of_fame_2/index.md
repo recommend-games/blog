@@ -17,6 +17,7 @@ tags:
   - Statistics
   - Wolfgang Kramer
   - Reiner Knizia
+bgg_data: true
 ---
 
 When I first put together a [Designer Hall of Fame]({{<ref "posts/designer_hall_of_fame/index.md">}}) in 2024, one entry in the record books was still blank: no designer had ever won the {{% sdj %}}red{{% /sdj %}}, the {{% kdj %}}anthracite{{% /kdj %}} and the {{% kindersdj %}}blue meeple{{% /kindersdj %}}. This July, the blank got filled. [Reiner Knizia](https://recommend.games/#/?designer=2) took the {{% kdj %}}Kennerspiel des Jahres 2026{{% /kdj %}} with {{% game 417197 %}}Rebirth{{% /game %}} (more on all of this year's [winners]({{<ref "posts/sdj_2026_4/index.md">}}) and how our [predictions]({{<ref "posts/sdj_2026_3/index.md">}}) fared) and is now the first designer to have won all three awards.
