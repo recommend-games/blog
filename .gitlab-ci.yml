@@ -1,6 +1,6 @@
 default:
   image:
-    name: ghcr.io/gohugoio/hugo:v0.170.1
+    name: ghcr.io/gohugoio/hugo:v0.172.3
     entrypoint: [""]
   before_script:
     - wget -qO- "https://astral.sh/uv/${UV_VERSION}/install.sh" | sh
@@ -10,7 +10,7 @@ default:
 
 variables:
   GIT_SUBMODULE_STRATEGY: recursive
-  UV_VERSION: "0.13.9"
+  UV_VERSION: "0.13.15"
   UV_PYTHON: "3.13"
 
 workflow:

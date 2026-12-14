@@ -8,11 +8,11 @@ Source of [Analysis Paralysis](https://analysisparalysis.games/), built with
 
 | Tool               | Version   | Pinned in                          |
 | ------------------ | --------- | ---------------------------------- |
-| Hugo (standard)    | 0.170.1   | `.gitlab-ci.yml` (`default.image`) |
-| Beautiful Hugo     | v5.2.1    | `themes/beautifulhugo` submodule   |
-| uv                 | 0.13.9    | `.gitlab-ci.yml` (`UV_VERSION`)    |
+| Hugo (standard)    | 0.172.3   | `.gitlab-ci.yml` (`default.image`) |
+| Beautiful Hugo     | v5.3.0    | `themes/beautifulhugo` submodule   |
+| uv                 | 0.13.15   | `.gitlab-ci.yml` (`UV_VERSION`)    |
 | Python (via uv)    | 3.13      | `.gitlab-ci.yml` (`UV_PYTHON`)     |
-| PyYAML (via uv)    | 6.0.3     | `sync_assets.py.lock`              |
+| PyYAML (via uv)    | 6.0.4     | `sync_assets.py.lock`              |
 
 Use the same Hugo version locally (`hugo version`). CI fails on any build
 warning (`--panicOnWarning`), so check a local build for warnings before
