@@ -66,5 +66,5 @@ But before we go there, what users *do* we trust the most? Many of the highest s
 
 My opinions on board games having more weight than Quintin Smith's sure feels good. 🧐
 
-[^stochastic]: In case you're curious: The reason why the recommendations are so swingy is because they aren't precisely calculated, but merely approximated by an algorithm called [stochastic gradient descent](https://recommend.games/#/faq#the-1-game-keeps-changing-cant-you-make-up-your-mind), which is inherently non-deterministic.
+[^stochastic]: In case you're curious: The reason why the recommendations are so swingy is because they aren't precisely calculated, but merely approximated by an algorithm called <a href="https://recommend.games/#/faq#the-1-game-keeps-changing-cant-you-make-up-your-mind">stochastic gradient descent</a>, which is inherently non-deterministic.
 [^smoothed]: And this is even a smoothed version of the rankings: It uses the average score of one week to determine the ranking in that plot.
