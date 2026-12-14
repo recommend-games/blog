@@ -29,6 +29,7 @@ tags:
   - Daybreak
   - The Guild of Merchant Explorers
   - 'Ticket to Ride Legacy: Legends of the West'
+bgg_data: true
 ---
 
 {{< img src="sdj-all" size="x300" alt="Spiel des Jahres" >}}

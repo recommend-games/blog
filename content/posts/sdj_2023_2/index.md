@@ -30,6 +30,7 @@ tags:
   - IKI
   - Planet Unknown
   - 'Unlock!'
+bgg_data: true
 ---
 
 {{< img src="sdj-all" size="x300" alt="Spiel des Jahres" >}}

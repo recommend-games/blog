@@ -12,6 +12,7 @@ tags:
   - Gini coefficient
   - Inequality
   - Asmodee
+bgg_data: true
 ---
 
 

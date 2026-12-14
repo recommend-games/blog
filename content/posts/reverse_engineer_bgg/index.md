@@ -17,6 +17,7 @@ tags:
   - dummy ratings
   - highest rated games
   - alternative rankings
+bgg_data: true
 ---
 
 ***TL;DR***: *BoardGameGeek calculates its ranking by adding around **1500-1600 dummy ratings of 5.5** to the regular users' ratings. They called it their geek score, statisticians call it a Bayesian average. We use this knowledge to calculate some [alternative rankings](#alternative-rankings).*

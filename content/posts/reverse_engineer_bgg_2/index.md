@@ -17,6 +17,7 @@ tags:
   - dummy ratings
   - highest rated games
   - circle of hype
+bgg_data: true
 ---
 
 *This is the second part of a series explaining and analysing the BoardGameGeek rankings. Read the [first part here]({{<ref "posts/reverse_engineer_bgg/index.md">}}).*

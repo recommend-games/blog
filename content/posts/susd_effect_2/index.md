@@ -15,6 +15,7 @@ tags:
   - Tom Brewster
   - Matt Lees
   - Quintin Smith
+bgg_data: true
 ---
 
 <script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-3.10.2.min.js" ></script>

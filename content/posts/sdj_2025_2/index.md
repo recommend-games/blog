@@ -29,6 +29,7 @@ tags:
   - 'Endeavor: Deep Sea'
   - Faraway
   - Looot
+bgg_data: true
 ---
 
 {{< img src="sdj-all" size="x300" alt="Spiel des Jahres" >}}

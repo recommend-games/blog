@@ -14,6 +14,7 @@ tags:
   - Board Games Insider
   - Golden age
   - Cult of the new
+bgg_data: true
 ---
 
 Corey Thompson (of [Above Board TV](https://www.youtube.com/@aboveboardTV) and [Dice Tower Dish](https://dicetowerdish.com/) fame) recently raised an interesting [question](https://boardgamegeek.com/thread/3336646/playtesting-327) on the [Board Games Insider podcast](https://boardgamesinsider.com/):
