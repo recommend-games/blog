@@ -15,6 +15,7 @@ tags:
   - dummy ratings
   - highest rated games
   - alternative rankings
+bgg_data: true
 ---
 
 <script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-3.4.1.min.js" ></script>

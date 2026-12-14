@@ -17,6 +17,7 @@ tags:
   - Statistics
   - Wolfgang Kramer
   - Reiner Knizia
+bgg_data: true
 ---
 
 *Update: Reiner Knizia has since become the first designer to win all three awards, and [part 2]({{<ref "posts/designer_hall_of_fame_2/index.md">}}) brings all the numbers up to date.*

@@ -12,6 +12,7 @@ tags:
   - Synthetic Control
   - John Company
   - Cole Wehrle
+bgg_data: true
 ---
 
 *Update: [part 2]({{<ref "posts/susd_effect_2/index.md">}}) revisits the SU&SD effect with every review since 2017 – and asks whether it has waned as the team behind the channel changed.*

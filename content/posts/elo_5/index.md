@@ -10,6 +10,7 @@ tags:
   - Elo rating
   - board games
   - luck vs skill
+bgg_data: true
 ---
 
 <script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.1.min.js" ></script>

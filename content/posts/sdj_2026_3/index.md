@@ -30,6 +30,7 @@ tags:
   - Boss Fighters QR
   - Moon Colony Bloodbath
   - Rebirth
+bgg_data: true
 ---
 
 {{< img src="sdj-all" size="x300" alt="Spiel des Jahres" >}}
