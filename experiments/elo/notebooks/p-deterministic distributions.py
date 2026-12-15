@@ -100,7 +100,7 @@ data = (
         ]
     )
     .select(
-        pl.col("p_deterministic").round(1).cast(pl.String),
+        pl.col("p_deterministic").round(1).cast(pl.String).alias("p"),
         pl.col("elo_rating").alias("Elo rating"),
     )
     .collect()
@@ -110,7 +110,7 @@ data.shape
 # %%
 palette = sns.dark_palette(
     "purple",
-    n_colors=data.select(pl.n_unique("p_deterministic")).item(),
+    n_colors=data.select(pl.n_unique("p")).item(),
     reverse=True,
 )
 data.shape
@@ -120,13 +120,13 @@ _, ax = plt.subplots()
 sns.kdeplot(
     data=data,
     x="Elo rating",
-    hue="p_deterministic",
+    hue="p",
     palette=palette,
     common_norm=False,
     ax=ax,
 )
 ax.grid(True)
-ax.set_title("Elo ratings distributions of p_deterministic games")
+ax.set_title("Elo ratings distributions of p-deterministic games")
 plt.tight_layout()
 plt.savefig(plot_dir / "elo_distribution_p_deterministic.png")
 plt.savefig(plot_dir / "elo_distribution_p_deterministic.svg")
