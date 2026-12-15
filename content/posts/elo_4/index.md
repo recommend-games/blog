@@ -122,7 +122,7 @@ There is one big catch we've glossed over so far. To calculate the entries of th
 
 Does this mean the whole approach is doomed? Luckily, not quite. Most board games have at most five or six players, and \\(6! = 720\\) is big but still perfectly manageable on a modern computer. That covers the vast majority of situations we care about in tabletop gaming.
 
-For higher player counts there are more efficient tricks (for example dynamic programming and Monte Carlo approximations) that avoid looping over all permutations explicitly. I'm not going to go into the details here; if you're curious, you can have a look at the [implementation](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/elo/rust) in the code for this article – but for our purposes it's enough to know that the full model is tractable for realistic games.
+For higher player counts there are more efficient tricks (for example dynamic programming and Monte Carlo approximations) that avoid looping over all permutations explicitly. I'm not going to go into the details here; if you're curious, you can have a look at the [implementation](https://gitlab.com/recommend.games/blog/-/tree/228ef428f5b4694839247dbe265621b5843309cc/experiments/elo/rust) in the code for this article – but for our purposes it's enough to know that the full model is tractable for realistic games.
 
 
 ### Multiplayer p-deterministic games
