@@ -44,7 +44,7 @@ Let's look at some examples. Before the very first match in the database, Ray Re
 
 \\[ r_{\text{JS}} \leftarrow 0 + 42 \cdot (1 - 0.5) = 21. \\]
 
-His opponent got his rating reduced by the same amount[^zero-sum]: \\(r_{\text{RR}}\leftarrow-21\\). I wrote a simple [Python script](https://gitlab.com/recommend.games/blog/-/blob/master/experiments/elo/Snooker%20data.py) to carry out these calculations for all 68,259 matches that followed.
+His opponent got his rating reduced by the same amount[^zero-sum]: \\(r_{\text{RR}}\leftarrow-21\\). I wrote a simple [Python script](https://gitlab.com/recommend.games/blog/-/blob/0c0403fb4a97ef11b59d41b831f72c3e1593e707/experiments/elo/Snooker%20data.py) to carry out these calculations for all 68,259 matches that followed.
 
 Let's take a look at one more match: the final of the most recent tournament, the 2025 Tour Championship, played between snooker legends John Higgins and Mark Selby, both with four world titles to their name. They went into the match with Elo ratings of 718.3 and 714.5, respectively. This means we would've predicted Higgins' win probability to be 50.5%. The match was indeed won by John Higgins, who gained \\(42\cdot(1-0.505)=20.8\\) points, whilst Mark Selby lost the same amount, for a new (and current) rating of 739.0 and 693.7, respectively.
 

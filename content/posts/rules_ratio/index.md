@@ -63,12 +63,12 @@ WEM already gave quite a few interesting examples of RRs, especially for popular
 
 One surprisingly high RR belongs to {{% game 399088 %}}UNO: Show 'Em No Mercy{{% /game %}}: 24 out of the 31 threads (RR: 77%) are about the rules. I don't know what's more surprising: that the 'geeks take such an interest in an UNO variant at all, or how much they seem to struggle with its rules.
 
-The highest RR amongst the highly rated games (ranked amongst the top 1000 games) is that of {{% game 408180 %}}Shackleton Base{{% /game %}} at 69%. When looking at very popular games (more than 10k ratings), we find another unexpected title in this field: {{% game 234190 %}}Unstable Unicorns{{% /game %}} at a whopping 64%. Apparently players really struggle with *neighing* — and now I feel like I need to play the game just to find out what that means. 🦄
+The highest RR amongst the highly rated games (ranked amongst the top 1000 games) is that of {{% game 408180 %}}Shackleton Base{{% /game %}} at 69%. When looking at very popular games (more than 10k ratings), we find another unexpected title in this field: {{% game 234190 %}}Unstable Unicorns{{% /game %}} at a whopping 64%. Apparently players really struggle with *neighing* – and now I feel like I need to play the game just to find out what that means. 🦄
 
 
 ### Low RR: when rules barely show up
 
-The other extreme — extremely low RRs — is dominated by games without any rules questions. WEM already mentioned one example ({{% game 318977 %}}MicroMacro{{% /game %}}, which is also the highest ranked and most popular game with such a low RR), but there is one game with an even lower RR after smoothing: {{% game 155250 %}}TseuQuesT{{% /game %}}. Of its 221 threads, not a single one deals with rules questions. What sounds like a great achievement is actually quite the opposite: almost all that forum chatter is about its unfulfilled crowdfunding campaign — a typical Kickstarter drama. Note: treat extreme RRs with caution.
+The other extreme – extremely low RRs – is dominated by games without any rules questions. WEM already mentioned one example ({{% game 318977 %}}MicroMacro{{% /game %}}, which is also the highest ranked and most popular game with such a low RR), but there is one game with an even lower RR after smoothing: {{% game 155250 %}}TseuQuesT{{% /game %}}. Of its 221 threads, not a single one deals with rules questions. What sounds like a great achievement is actually quite the opposite: almost all that forum chatter is about its unfulfilled crowdfunding campaign – a typical Kickstarter drama. Note: treat extreme RRs with caution.
 
 Most other games with low RR are fairly simple party or storytelling games, but there are also war games without rules questions (who would've thought?!), e.g., {{% game 36241 %}}Israeli Independence: The First Arab-Israeli War{{% /game %}} (0 rules questions out of 35 threads).
 
@@ -82,7 +82,7 @@ Low RRs are where smoothing matters most. While said war game {{% game 36241 %}}
 
 Readers of this blog will be familiar with BGG's *complexity* (or *weight*) rating: a number between 1 (*light*) and 5 (*heavy*) based on user votes. It’s an imperfect measure, but it's still an interesting and widely quoted data point to characterise a game.
 
-For this article, the intuition is simple: heavier games should generate more rules questions. Designers sometimes talk about a game’s complexity budget — depending on the intended audience, you can “spend” complexity on more mechanisms, more edge cases and more interactions. The more moving parts players have to keep straight, the more clarifications they may need.
+For this article, the intuition is simple: heavier games should generate more rules questions. Designers sometimes talk about a game’s complexity budget – depending on the intended audience, you can “spend” complexity on more mechanisms, more edge cases and more interactions. The more moving parts players have to keep straight, the more clarifications they may need.
 
 
 ### The trend: heavier games, more rules threads
@@ -93,7 +93,7 @@ Let's visualise this:
 
 Every dot represents a game, positioned by its complexity (x-axis) and RR (y-axis). Games with more ratings will be larger, while the colour encodes the game type. This is an interactive plot, so I'll invite you to explore it by hovering over the dots and finding your favourite game. (For readability, the plot only includes games in the BGG top 1000 or with ≥10k ratings.)
 
-The trend is clear: higher complexity tends to mean higher RR — but with plenty of spread.
+The trend is clear: higher complexity tends to mean higher RR – but with plenty of spread.
 
 
 ### WEM's RRW (and why I’m not dividing by weight)
@@ -104,7 +104,7 @@ WEM’s suggestion to account for complexity when reasoning about RR is RRW: **R
   \text{RRW} = \frac{\text{RR}}{\text{complexity}}.
 \\]
 
-Taking complexity into account is exactly the right instinct — I just don’t love plain division here. BGG weight is a bounded, subjective 1–5 score; it’s useful, but it’s not a ratio scale where “4” is meaningfully “twice” a “2”. Dividing RR by weight implicitly assumes that kind of multiplicative structure, and I’d rather avoid baking that assumption into the metric.
+Taking complexity into account is exactly the right instinct – I just don’t love plain division here. BGG weight is a bounded, subjective 1–5 score; it’s useful, but it’s not a ratio scale where “4” is meaningfully “twice” a “2”. Dividing RR by weight implicitly assumes that kind of multiplicative structure, and I’d rather avoid baking that assumption into the metric.
 
 
 ### RRR: Residual Rules Ratio
@@ -122,7 +122,7 @@ where \\(\sigma\\) is the [sigmoid function](https://en.wikipedia.org/wiki/Sigmo
 
 #### Interpreting the fitted curve
 
-Let’s build an intuition for what this fitted curve is saying. The model works in *odds*: for each +1 step on the BGG weight scale (say, from 2 to 3), the odds that a random forum thread is about rules are multiplied by \\(e^{0.3381} \approx 1.40\\) — about a 40% increase.
+Let’s build an intuition for what this fitted curve is saying. The model works in *odds*: for each +1 step on the BGG weight scale (say, from 2 to 3), the odds that a random forum thread is about rules are multiplied by \\(e^{0.3381} \approx 1.40\\) – about a 40% increase.
 
 Odds aren’t everyone’s favourite unit, so here are a few concrete values of the expected RR implied by the curve:
 
@@ -149,7 +149,7 @@ The intuition behind RRR is that it measures how much more (or less) rules-focus
 
 > **1 wem = 1 percentage point of RRR**.
 
-In theory, RRR ranges from −100 to +100 wem (a game can’t have less than 0% or more than 100% rules threads). In practice, values are much less extreme — and should be interpreted as a behavioural proxy, not a definitive verdict on rulebook quality.
+In theory, RRR ranges from −100 to +100 wem (a game can’t have less than 0% or more than 100% rules threads). In practice, values are much less extreme – and should be interpreted as a behavioural proxy, not a definitive verdict on rulebook quality.
 
 
 #### Above and below the line
@@ -228,7 +228,7 @@ Time to look at some top 10 lists! Across 6596 games in the sample (min 25 threa
 
 ## A proxy, not a verdict
 
-Does it mean anything? Perhaps not as a definitive quality metric, but it's a fascinating proxy for *rules friction*. A heavyweight like {{% game 120677 %}}Terra Mystica{{% /game %}} (-21 wem) sitting well below the regression line suggests its rules, despite asymmetric factions and depth, are remarkably coherent. Conversely, a light game like {{% game 234190 %}}Unstable Unicorns{{% /game %}} (+39 wem) has a high "rulebook debt" — it triggers far more rules questions than its weight peers.
+Does it mean anything? Perhaps not as a definitive quality metric, but it's a fascinating proxy for *rules friction*. A heavyweight like {{% game 120677 %}}Terra Mystica{{% /game %}} (-21 wem) sitting well below the regression line suggests its rules, despite asymmetric factions and depth, are remarkably coherent. Conversely, a light game like {{% game 234190 %}}Unstable Unicorns{{% /game %}} (+39 wem) has a high "rulebook debt" – it triggers far more rules questions than its weight peers.
 
 I mostly like RR and RRR as *outlier detectors*: they point at games that might have unusually clear rules, unusually fuzzy edge cases or simply unusually passionate forum cultures.
 
@@ -262,4 +262,4 @@ The scatter plots show a readability subset (top 1000 by rank or ≥10k ratings)
 [^threads]: WEM mentions forum posts in his article, but from the screenshot and numbers it's evident he's using threads. I think this is the correct choice for what we're interested in: every distinct rules question typically goes into its own thread, and we want to know how many rules questions a given game triggers, not how many posts it takes to resolve them.
 [^ratio]: Ackshually… 🤓 Calling this metric a "ratio" isn't technically wrong, but "share", "proportion" or "fraction" would be more accurate. WEM told us to geek out, so please indulge me in this little pedantry.
 [^3b1b]: If you want to learn more about this technique, I highly recommend the always excellent Grant Sanderson and his [3blue1brown video](https://youtu.be/8idr1WZ1A7Q) on the topic.
-[^forums]: Almost all games have exactly 10 standard subforums, but a handful — like {{% game 3076 %}}Puerto Rico{{% /game %}} — have special additional forums. Have fun finding them all! 😎
+[^forums]: Almost all games have exactly 10 standard subforums, but a handful – like {{% game 3076 %}}Puerto Rico{{% /game %}} – have special additional forums. Have fun finding them all! 😎

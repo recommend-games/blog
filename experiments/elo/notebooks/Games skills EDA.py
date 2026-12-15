@@ -277,7 +277,7 @@ p = figure(
     x_axis_label="Skill sensitivity p",
     y_axis_label="BGG complexity",
     tools="pan,wheel_zoom,box_zoom,reset,save",
-    title="Skill vs complexity for BGA games",
+    title="Complexity vs skill for BGA games",
 )
 
 # Median lines
