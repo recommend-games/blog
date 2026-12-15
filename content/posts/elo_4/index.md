@@ -53,7 +53,7 @@ In [part 3]({{<ref "posts/elo_3/index.md">}}), we already leaned on a neat idea 
 
 ### From table results to expected payoffs
 
-Dürsch et al suggest a more principled way to deal with multiplayer tables. Let \\(n\\) be the number of players in the match. Instead of pretending everyone played everyone else in separate duels, they directly model the whole finishing order at once.
+Dürsch et al. suggest a more principled way to deal with multiplayer tables. Let \\(n\\) be the number of players in the match. Instead of pretending everyone played everyone else in separate duels, they directly model the whole finishing order at once.
 
 The first ingredient is an \\(n\\times n\\) matrix of probabilities:
 
@@ -91,7 +91,7 @@ Formally, we write a possible ranking as a permutation \\(\tau\\) of \\(\{0, \do
   = \prod_{j=0}^{n-1} P(\text{player $\tau(j)$ on position $j$} \mid \text{players $\tau(0), \dots, \tau(j - 1)$ fixed above}).
 \\]
 
-To estimate those conditional probabilities, Dürsch et al use the [softmax](https://en.wikipedia.org/wiki/Softmax_function) over Elo ratings. Softmax is just the multiplayer cousin of the Elo win-probability formula: you take a "strength score" for each player, exponentiate it, and then divide by the sum so that everything adds up to 1. At each step \\(j\\), we look at the players who haven't been placed yet and assign probabilities proportional to \\(10^{r / 400}\\), just like in the two-player Elo formula. If we write \\(r_i\\) for the current rating of player \\(i\\), this gives:
+To estimate those conditional probabilities, Dürsch et al. use the [softmax](https://en.wikipedia.org/wiki/Softmax_function) over Elo ratings. Softmax is just the multiplayer cousin of the Elo win-probability formula: you take a "strength score" for each player, exponentiate it, and then divide by the sum so that everything adds up to 1. At each step \\(j\\), we look at the players who haven't been placed yet and assign probabilities proportional to \\(10^{r / 400}\\), just like in the two-player Elo formula. If we write \\(r_i\\) for the current rating of player \\(i\\), this gives:
 
 \\[
   P(\text{player $\tau(j)$ on position $j$} \mid \text{players $\tau(0), \dots, \tau(j - 1)$ fixed above}) \\\\
@@ -160,5 +160,5 @@ Put together, this gives us the toolset we wanted: given real multiplayer game l
 Next time, we'll finally unleash this machinery on actual board games. We'll look at real play logs, see which games behave more like 30%-skill worlds and which ones look closer to 80% skill, and maybe settle a few pub arguments along the way. 🤓
 
 
-[^flexible-payoff]: Dürsch et al use a flexible payoff structure which makes the formulae and implementation more confusing. For our purposes, the fixed payoff based on ranks is enough, so I tried to keep things simple.
+[^flexible-payoff]: Dürsch et al. use a flexible payoff structure which makes the formulae and implementation more confusing. For our purposes, the fixed payoff based on ranks is enough, so I tried to keep things simple.
 [^exercise]: If you're itching to do the algebra yourself, be my guest – that's the unofficial "exercise to the reader" for this section. I decided you didn't need to watch me juggle minus signs for a page.

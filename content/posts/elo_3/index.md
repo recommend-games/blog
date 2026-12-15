@@ -67,7 +67,7 @@ So we'll follow their lead and focus on the *spread* of the Elo distribution as 
 
 ### Standard deviation of Elo ratings
 
-The mathematical measure for the spread of a distribution is its *standard deviation* \\(\sigma\\). The wider the distribution, the larger its standard deviation. Roughly speaking, it's the expected (squared) difference from the mean. In our setting, that means \\(\sigma\\) tells us how far, on average, players' skills lie from the "average" player: a bigger \\(\sigma\\) means the field is more spread out, with larger typical gaps between players – exactly the sort of quantity we want to look at.
+The mathematical measure for the spread of a distribution is its *standard deviation* \\(\sigma\\). The wider the distribution, the larger its standard deviation. Roughly speaking, it's the average distance from the mean. In our setting, that means \\(\sigma\\) tells us how far, on average, players' skills lie from the "average" player: a bigger \\(\sigma\\) means the field is more spread out, with larger typical gaps between players – exactly the sort of quantity we want to look at.
 
 So from now on, whenever I talk about the "amount of skill" we see in a game, I'll use the standard deviation of its Elo ratings, \\(\sigma\\), as the proxy.
 
@@ -81,7 +81,7 @@ A natural idea would be to just fix one \\(K\\) for all games. Unfortunately, th
 
 ### Calibrating K from the data
 
-What Dürsch et al suggest instead is to calibrate \\(K\\) from the data, so that the Elo ratings are as good as possible at the job they were designed for: predicting who wins. Remember how Elo works: we take the pre-match ratings \\(r_A\\) and \\(r_B\\) of two players *A* and *B*, and feed the difference into a logistic formula to get the predicted win probability for *A*:
+What Dürsch et al. suggest instead is to calibrate \\(K\\) from the data, so that the Elo ratings are as good as possible at the job they were designed for: predicting who wins. Remember how Elo works: we take the pre-match ratings \\(r_A\\) and \\(r_B\\) of two players *A* and *B*, and feed the difference into a logistic formula to get the predicted win probability for *A*:
 
 \\[ p_A = \frac{1}{1 + 10^{-(r_A - r_B) / 400}}. \\]
 
@@ -89,7 +89,7 @@ After the match, we compare this prediction with \\(s_A\\), the actual outcome o
 
 \\[ r_A \leftarrow r_A + K (s_A - p_A). \\]
 
-The basic assumption in DLO's approach is that \\(K\\) is "optimal" if these prediction errors \\(s_A - p_A\\) are, on average, as small as possible. For a given \\(K\\) and a set of matches \\(t \in \{1, …, T\}\\), we look at the squared errors and minimise their mean:
+The basic assumption in DLO's approach is that \\(K\\) is "optimal" if these prediction errors \\(s_A - p_A\\) are, on average, as small as possible. For a given \\(K\\) and a set of matches \\(t \in \\{1, …, T\\}\\), we look at the squared errors and minimise their mean:
 
 \\[ K^\* = \argmin_K \frac{1}{T} \sum_{t=1}^T (s^{(t)} - p^{(t)})^2. \\]
 
@@ -100,7 +100,7 @@ This mean squared error is a standard loss for training machine learning models;
 
 Before we happily run Elo with \\(K^\*\\) and stare at the resulting distributions, let's pause and ask what \\(K^\*\\) itself is telling us. Earlier I compared \\(K\\) to a step size in an iterative learning process: a larger \\(K\\) means we take bigger steps on each update and let a single match pull the ratings around more. If the "optimal" \\(K^\*\\) is large, doesn't that mean each game is very informative about the players' skills? That sounds suspiciously close to what we're trying to measure. Can we just use \\(K^\*\\) as our coveted luck–skill number?
 
-Not quite. First of all, as we've already discussed above, the optimal \\(K\\) depends strongly on the player population. Larger sets of matches will tend to have smaller \\(K^\*\\), even if the underlying skill levels are exactly the same, simply because with more data you don't need to react as violently to each individual result. That's why we have to calibrate \\(K^\*\\) on the exact dataset we're using.
+Not quite. First of all, as we've already discussed above, the optimal \\(K\\) depends strongly on the player population. Larger sets of matches will tend to have smaller \\(K^\*\\), even if the underlying skill levels are exactly the same, simply because with more data you don't need to react as violently to each individual result. So comparing \\(K^\*\\) between games would tell us as much about their datasets as about the games themselves.
 
 Second, two games might demand the same underlying skills, but still have very different learning curves: some are slow and steady, others click after a single "epiphany". Those learning dynamics also feed into \\(K^\*\\): in a game where people improve in big jumps, you'll see a different "optimal" step size than in a game where everyone creeps up gradually. So even if two games are equally skill-based in the end, their \\(K^\*\\) values can be quite different, and comparing them would be misleading.
 
