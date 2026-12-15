@@ -8,17 +8,17 @@ type: post
 date: 2025-12-12T12:00:00+02:00
 tags:
   - Elo rating
-  - board games
-  - luck vs skill
-  - game analytics
-  - rating systems
-  - probability
-  - statistics
-  - skill measurement
-  - simulation
+  - Board games
+  - Luck vs skill
+  - Game analytics
+  - Rating systems
+  - Probability
+  - Statistics
+  - Skill measurement
+  - Simulation
   - p-deterministic games
-  - machine learning
-  - multiplayer games
+  - Machine learning
+  - Multiplayer games
 ---
 
 At some point this year, I let my laptop run flat-out for almost two weeks just to answer one question: *how much of a four-player board game is "skill" and how much is "luck"?* That sounds excessive, but there was a catch: before I could even start those simulations, I had to fix a basic problem. Elo – the rating system we've been happily using so far – only really knows how to handle one-on-one duels.
@@ -37,7 +37,7 @@ Elo designed his system for chess, so naturally it was only concerned with two-p
 
 ## How people fake multiplayer Elo (and why it's not quite right)
 
-If you're like me and spend a slightly embarrassing amount of your free time on [Board Game Arena](https://boardgamearena.com/), you might have noticed their Elo implementation. They simply treat multiplayer games as a collection of 1‑vs‑1 battles. So if Alice, Bob and Carol play a game, their Elo calculations treat this as *three* matches: Alice vs Bob, Alice vs Carol and Bob vs Carol. If Alice indeed won the game, Bob came in second and Carol last, Alice would win both her "virtual" matches and Bob his against Carol. Elo ratings would then be updated according to the regular formula, with \\(K\\) "adjusted for player count" (I didn't find an up-to-date source as to the details).
+If you're like me and spend a slightly embarrassing amount of your free time on [Board Game Arena](https://boardgamearena.com/), you might have noticed their Elo implementation. They simply treat multiplayer games as a collection of 1-vs-1 battles. So if Alice, Bob and Carol play a game, their Elo calculations treat this as *three* matches: Alice vs Bob, Alice vs Carol and Bob vs Carol. If Alice indeed won the game, Bob came in second and Carol last, Alice would win both her "virtual" matches and Bob his against Carol. Elo ratings would then be updated according to the regular formula, with \\(K\\) "adjusted for player count" (I didn't find an up-to-date source as to the details).
 
 Conceptually, this is a neat hack but not quite right: it pretends Alice actually played two independent duels against Bob and Carol, even though in reality all three interacted in the same shared game state and their decisions affected each other at the same time.
 

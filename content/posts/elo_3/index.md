@@ -8,19 +8,19 @@ type: post
 date: 2025-12-05T12:00:00+02:00
 tags:
   - Elo rating
-  - board games
-  - luck vs skill
-  - game analytics
-  - rating systems
-  - probability
-  - statistics
-  - skill measurement
-  - snooker
-  - tennis
-  - sports analytics
-  - simulation
+  - Board games
+  - Luck vs skill
+  - Game analytics
+  - Rating systems
+  - Probability
+  - Statistics
+  - Skill measurement
+  - Snooker
+  - Tennis
+  - Sports analytics
+  - Simulation
   - p-deterministic games
-  - machine learning
+  - Machine learning
 ---
 
 Whether a game counts as "skill" or "chance" isn't just a pub argument – in many countries it's a legal distinction. Roulette and blackjack live on the "chance" side; tennis and chess are filed under "skill". Different rules, different taxes, different ways for people to lose money.
