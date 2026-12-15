@@ -76,7 +76,7 @@ TODO: Table
 ### Criterion for games included in the analysis
 
 - Enough regular players (100)
-- Corresponding BGG entry (drop BGA games which map to the same BGG entry — mostly traditional)
+- Corresponding BGG entry (drop BGA games which map to the same BGG entry – mostly traditional)
 - Competitive (let's remove: BGA rank locked AND coop on BGG)
 
 ### Notes on the method and the "skill fraction" / "p-deterministic" metric

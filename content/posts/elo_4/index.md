@@ -1,6 +1,6 @@
 ---
 title: Teaching Elo to Play with Friends
-subtitle: "Elo, part 4: How to rate everyone round the table — and keep our skill-o-meter honest"
+subtitle: "Elo, part 4: How to rate everyone round the table – and keep our skill-o-meter honest"
 slug: teaching-elo-to-play-with-friends
 share_img: /posts/teaching-elo-to-play-with-friends/p_deterministic_vs_sigma.png
 author: Markus Shepherd
@@ -80,7 +80,7 @@ The factor \\(1/(n-1)\\) just normalises things so that one whole game still cor
 
 ### From Elo ratings to ranking probabilities
 
-This is where things get a bit heavy. If you're mostly here for the big picture, feel free to skim or even skip the formulae in this section — I'll summarise the important part again at the end.
+This is where things get a bit heavy. If you're mostly here for the big picture, feel free to skim or even skip the formulae in this section – I'll summarise the important part again at the end.
 
 Conceptually, what we want is simple: for a given set of Elo ratings, we assign a probability to each possible finishing order of the players. Stronger players should be more likely to end up near the top, weaker ones near the bottom. Once we have those probabilities, we can add them up to get the chance that a particular player finishes in a particular position.
 
@@ -110,7 +110,7 @@ Now, to get the entries of our probability matrix, we just have to sum over all 
   p_{ij} = \sum_{\tau \text{ with } \tau(j) = i} P(\tau).
 \\]
 
-If the formulae lost you at some point, that's OK — the story is simple: we assign a probability to each possible finishing order based on the Elo ratings, and then sum those probabilities to find out how likely each player is to end up in each position. That's all you really need to remember from this section.
+If the formulae lost you at some point, that's OK – the story is simple: we assign a probability to each possible finishing order based on the Elo ratings, and then sum those probabilities to find out how likely each player is to end up in each position. That's all you really need to remember from this section.
 
 
 ### Does this really generalise two-player Elo?
@@ -142,7 +142,7 @@ With this multiplayer version of the \\(p\\)-deterministic game in hand, we can 
 
 All of these curves are smooth and strictly increasing: as we turn up \\(p\\) and let skill matter more often, the Elo spread \\(\\sigma\\) grows, just like in the two-player case. More interestingly, when we plot these player counts from 2 up to 15, the points for different player counts are essentially indistinguishable: for each value of \\(p\\), all the coloured dots sit almost exactly on top of each other. Any tiny visible wobble at very high \\(p\\) is well within the limits of simulation noise and numerical quirks.
 
-That's precisely the behaviour we were hoping to see. Empirically, in this toy universe \\(\\sigma\\) is effectively a function of \\(p\\) alone and — within our numerical precision — invariant to how many players sit at the table, even up to 15. In practical terms, this means that if we measure a standard deviation \\(\\sigma\\) in a real three-, four- or five-player game, we can safely read off a corresponding "\\(p\\)-skill world" from this benchmark without worrying about the exact player count.
+That's precisely the behaviour we were hoping to see. Empirically, in this toy universe \\(\\sigma\\) is effectively a function of \\(p\\) alone and – within our numerical precision – invariant to how many players sit at the table, even up to 15. In practical terms, this means that if we measure a standard deviation \\(\\sigma\\) in a real three-, four- or five-player game, we can safely read off a corresponding "\\(p\\)-skill world" from this benchmark without worrying about the exact player count.
 
 Talking of the computational effort: getting this last plot alone down to *only* about two weeks of wall-clock time on my poor laptop took a fair bit of optimisation. The result might look a little underwhelming after all that build-up, but that's exactly the point: after grinding through all those simulations, the curves stubbornly agree that player count basically doesn't matter. 🔥😅🤓
 
@@ -161,4 +161,4 @@ Next time, we'll finally unleash this machinery on actual board games. We'll loo
 
 
 [^flexible-payoff]: Dürsch et al use a flexible payoff structure which makes the formulae and implementation more confusing. For our purposes, the fixed payoff based on ranks is enough, so I tried to keep things simple.
-[^exercise]: If you're itching to do the algebra yourself, be my guest — that's the unofficial "exercise to the reader" for this section. I decided you didn't need to watch me juggle minus signs for a page.
+[^exercise]: If you're itching to do the algebra yourself, be my guest – that's the unofficial "exercise to the reader" for this section. I decided you didn't need to watch me juggle minus signs for a page.
