@@ -25,16 +25,14 @@ At some point this year, I let my laptop run flat-out for almost two weeks just 
 
 This article is the missing technical chapter in the series. In [part 1]({{<ref "posts/elo_1/index.md">}}) we met Elo and learned how it turns match results into skill ratings. In [part 2]({{<ref "posts/elo_2/index.md">}}) we sent those ratings to the Crucible to predict the next World Snooker Champion. And in [part 3]({{<ref "posts/elo_3/index.md">}}) we stole a clever idea from Dürsch, Lambrecht and Oechssler to turn the spread of Elo ratings in a two-player "toy universe" into a kind of skill-o-meter: a way to say whether a game behaves more like a 30%-skill world or an 80%-skill world.
 
-There's one obvious gap left: most modern board games aren't tidy head-to-head affairs. Around a real table you'll usually find three, four, sometimes five players battling it out in CATAN, Brass, Gaia Project or whatever your current obsession is. If we want to use our shiny skill-o-meter on those games, we first have to teach Elo how to cope with real multiplayer tables instead of just faking them as a stack of two-player matches.
+There's one obvious gap left: most modern board games aren't tidy head-to-head affairs. Around a real table you'll usually find three, four, sometimes more players battling it out in CATAN, Brass, Gaia Project, 7 Wonders or whatever your current obsession is. If we want to use our shiny skill-o-meter on those games, we first have to teach Elo how to cope with real multiplayer tables instead of just faking them as a stack of two-player matches.
 
 Fair warning: this part is even more technical than part 3. We'll talk about probability matrices, permutations and a scary-looking formula or two. If that's not your thing, you're still very welcome to skim the maths-heavy bits – I'll keep pointing out the important intuitions along the way. The payoff is worth it: by the end of this article, we'll have a principled multiplayer Elo system and a checked-and-calibrated skill-o-meter that still works when three, four or five people sit down to play.
 
 
 ## Why two-player Elo isn't enough for modern games
 
-Elo's original paper was targeted at chess, so naturally it was only concerned with two-player games. Likewise, everything I've talked about in this series so far has assumed a simple head-to-head match: one player vs another, winner takes the Elo chips.
-
-If we want to apply our shiny "skill-o-meter" from part 3 to the games we actually play, we need to teach Elo how to handle true multiplayer tables instead of just faking them as a bunch of two-player matches.
+Elo designed his system for chess, so naturally it was only concerned with two-player games. Likewise, everything I've talked about in this series so far has assumed a simple head-to-head match: one player vs another, winner takes the Elo chips.
 
 
 ## How people fake multiplayer Elo (and why it's not quite right)
@@ -48,12 +46,12 @@ Note that for an \\(n\\)-player game there are \\({n \choose 2} = \frac{n(n-1)}{
 
 ## A more principled multiplayer Elo: ranking probabilities
 
-In [part 3]({{<ref "posts/elo_3/index.md">}}), we already leaned on a neat idea by Peter Dürsch, Marco Lambrecht and Jörg Oechssler from their paper "[Measuring skill and chance in games](https://doi.org/10.1016/j.euroecorev.2020.103472)" (2020). There we used their framework to turn the spread of Elo ratings into a "skill-o-meter" for two-player games. In this article, we're going back to the same well: DLO also propose a way to run Elo on proper multiplayer tables, and that's exactly the tool we need for modern board games.
+In [part 3]({{<ref "posts/elo_3/index.md">}}), we already leaned on a neat idea by Peter Dürsch, Marco Lambrecht and Jörg Oechssler from their paper "[Measuring skill and chance in games](https://doi.org/10.1016/j.euroecorev.2020.103472)" (2020). There we used their framework to turn the spread of Elo ratings into a "skill-o-meter" for two-player games. In this article, we're going back to the same well: DLO also propose a more principled way to run Elo on proper multiplayer tables, and that's exactly the tool we need for modern board games.
 
 
 ### From table results to expected payoffs
 
-Dürsch et al. suggest a more principled way to deal with multiplayer tables. Let \\(n\\) be the number of players in the match. Instead of pretending everyone played everyone else in separate duels, they directly model the whole finishing order at once.
+Let \\(n\\) be the number of players in the match. Instead of pretending everyone played everyone else in separate duels, DLO directly model the whole finishing order at once.
 
 The first ingredient is an \\(n\\times n\\) matrix of probabilities:
 
@@ -69,7 +67,7 @@ Just like in the two-player case, we need a numerical payoff to compare expectat
   e_i = E[\text{payoff for player $i$}] = \sum_{j=0}^{n-1} p_{ij} (n - 1 - j).
 \\]
 
-Once we have that, the Elo update looks exactly like before. Let \\(a_i\\) be the actual payoff (from the final ranking, scaled in the same way). We compare \\(a_i\\) to \\(e_i\\), and shift the rating in the direction of the surprise:
+Once we have that, the Elo update looks exactly like before. Let \\(a_i\\) be the actual payoff (from the final ranking, computed in the same way). We compare \\(a_i\\) to \\(e_i\\), and shift the rating in the direction of the surprise:
 
 \\[
   r_i \leftarrow r_i + \frac{K}{n-1} (a_i - e_i).
@@ -91,7 +89,7 @@ Formally, we write a possible ranking as a permutation \\(\tau\\) of \\(\\{0, \d
   = \prod_{j=0}^{n-1} P(\text{player $\tau(j)$ on position $j$} \mid \text{players $\tau(0), \dots, \tau(j - 1)$ fixed above}).
 \\]
 
-To estimate those conditional probabilities, Dürsch et al. use the [softmax](https://en.wikipedia.org/wiki/Softmax_function) over Elo ratings. Softmax is just the multiplayer cousin of the Elo win-probability formula: you take a "strength score" for each player, exponentiate it, and then divide by the sum so that everything adds up to 1. At each step \\(j\\), we look at the players who haven't been placed yet and assign probabilities proportional to \\(10^{r / 400}\\), just like in the two-player Elo formula. If we write \\(r_i\\) for the current rating of player \\(i\\), this gives:
+To estimate those conditional probabilities, Dürsch et al. use the [softmax](https://en.wikipedia.org/wiki/Softmax_function) over Elo ratings (known to statisticians as the Plackett–Luce or rank-ordered logit model). Softmax is just the multiplayer cousin of the Elo win-probability formula: you take a "strength score" for each player, exponentiate it, and then divide by the sum so that everything adds up to 1. At each step \\(j\\), we look at the players who haven't been placed yet and assign probabilities proportional to \\(10^{r / 400}\\), just like in the two-player Elo formula. If we write \\(r_i\\) for the current rating of player \\(i\\), this gives:
 
 \\[
   P(\text{player $\tau(j)$ on position $j$} \mid \text{players $\tau(0), \dots, \tau(j - 1)$ fixed above}) \\\\
@@ -140,7 +138,7 @@ With this multiplayer version of the \\(p\\)-deterministic game in hand, we can 
 
 {{< img src="p_deterministic_vs_sigma" alt="p_deterministic vs σ for various player counts" >}}
 
-All of these curves are smooth and strictly increasing: as we turn up \\(p\\) and let skill matter more often, the Elo spread \\(\\sigma\\) grows, just like in the two-player case. More interestingly, when we plot these player counts from 2 up to 15, the points for different player counts are essentially indistinguishable: for each value of \\(p\\), all the coloured dots sit almost exactly on top of each other. Any tiny visible wobble at very high \\(p\\) is well within the limits of simulation noise and numerical quirks.
+All of these curves are smooth and strictly increasing: as we turn up \\(p\\) and let skill matter more often, the Elo spread \\(\\sigma\\) grows, just like in the two-player case. More interestingly, the points for different player counts are essentially indistinguishable: for each value of \\(p\\), all the coloured dots sit almost exactly on top of each other. Any tiny visible wobble at very high \\(p\\) is well within the limits of simulation noise and numerical quirks.
 
 That's precisely the behaviour we were hoping to see. Empirically, in this toy universe \\(\\sigma\\) is effectively a function of \\(p\\) alone and – within our numerical precision – invariant to how many players sit at the table, even up to 15. In practical terms, this means that if we measure a standard deviation \\(\\sigma\\) in a real three-, four- or five-player game, we can safely read off a corresponding "\\(p\\)-skill world" from this benchmark without worrying about the exact player count.
 
