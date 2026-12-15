@@ -63,7 +63,8 @@ sns.scatterplot(
     palette=palette,
 )
 ax.grid(True)
-ax.set_title("p_deterministic vs k*")
+ax.set_xlabel("p")
+ax.set_title("k* vs p")
 plt.tight_layout()
 plt.savefig(plot_dir / "p_deterministic_vs_k_star.png")
 plt.savefig(plot_dir / "p_deterministic_vs_k_star.svg")
@@ -79,7 +80,8 @@ sns.scatterplot(
     palette=palette,
 )
 ax.grid(True)
-ax.set_title("p_deterministic vs σ")
+ax.set_xlabel("p")
+ax.set_title("σ vs p")
 plt.tight_layout()
 plt.savefig(plot_dir / "p_deterministic_vs_sigma.png")
 plt.savefig(plot_dir / "p_deterministic_vs_sigma.svg")
@@ -112,7 +114,8 @@ sns.scatterplot(
     palette=palette,
 )
 ax.grid(True)
-ax.set_title("p_deterministic vs log(k*)")
+ax.set_xlabel("p")
+ax.set_title("log(k*) vs p")
 plt.tight_layout()
 plt.savefig(plot_dir / "p_deterministic_vs_log_k_star.png")
 plt.savefig(plot_dir / "p_deterministic_vs_log_k_star.svg")
@@ -128,7 +131,8 @@ sns.scatterplot(
     palette=palette,
 )
 ax.grid(True)
-ax.set_title("p_deterministic vs log(σ)")
+ax.set_xlabel("p")
+ax.set_title("log(σ) vs p")
 plt.tight_layout()
 plt.savefig(plot_dir / "p_deterministic_vs_log_sigma.png")
 plt.savefig(plot_dir / "p_deterministic_vs_log_sigma.svg")
@@ -156,7 +160,8 @@ sns.scatterplot(
     color="purple",
 )
 ax.grid(True)
-ax.set_title("p_deterministic vs σ")
+ax.set_xlabel("p")
+ax.set_title("σ vs p")
 plt.tight_layout()
 plt.savefig(plot_dir / "p_deterministic_vs_sigma_two_players.png")
 plt.savefig(plot_dir / "p_deterministic_vs_sigma_two_players.svg")
