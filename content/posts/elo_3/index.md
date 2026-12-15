@@ -50,7 +50,7 @@ Let's make this more concrete. We've already calculated Elo ratings for snooker,
 
 {{< img src="elo_distribution_snooker_tennis_wta" alt="The Elo distributions for Snooker and Tennis (WTA)" >}}
 
-According to this plot, the Elo ratings of snooker players have a much higher peak and shorter tails, which suggests that outcomes are more influenced by luck. Tennis – at least on the WTA, the women's tour[^tennis-atp] – seems to show a wider spread and therefore more room for skill. But how do we know these distributions are even comparable? And can we turn that vague "more luck, more skill" into an actual number?
+According to this plot, the Elo ratings of snooker players have a much higher peak and shorter tails, which suggests that outcomes are more influenced by luck. Tennis – at least on the WTA, the women's tour[^tennis-atp] – seems to show a wider spread and therefore more room for skill. But how do we know these distributions are even comparable? And can we turn that vague "more luck" or "more skill" into an actual number?
 
 
 ## Turning spread into a skill measure
@@ -98,7 +98,7 @@ This mean squared error is a standard loss for training machine learning models;
 
 ### Why K* is not our skill metric
 
-Before we happily run Elo with \\(K^\*\\) and stare at the resulting distributions, let's pause and ask what \\(K^\*\\) itself is telling us. Earlier I compared \\(K\\) to a step size in an iterative learning process: a larger \\(K\\) means we take bigger steps on each update and let a single match pull the ratings around more. If the "optimal" \\(K^\*\\) is large, doesn't that mean each game is very informative about the players' skills? That sounds suspiciously close to what we're trying to measure. Can we just use \\(K^\*\\) as our coveted luck–skill number?
+Before we happily run Elo with \\(K^\*\\) and stare at the resulting distributions, let's pause and ask what \\(K^\*\\) itself is telling us. In [part 1]({{<ref "posts/elo_1/index.md">}}), I compared \\(K\\) to a step size in an iterative learning process: a larger \\(K\\) means we take bigger steps on each update and let a single match pull the ratings around more. If the "optimal" \\(K^\*\\) is large, doesn't that mean each game is very informative about the players' skills? That sounds suspiciously close to what we're trying to measure. Can we just use \\(K^\*\\) as our coveted luck–skill number?
 
 Not quite. First of all, as we've already discussed above, the optimal \\(K\\) depends strongly on the player population. Larger sets of matches will tend to have smaller \\(K^\*\\), even if the underlying skill levels are exactly the same, simply because with more data you don't need to react as violently to each individual result. So comparing \\(K^\*\\) between games would tell us as much about their datasets as about the games themselves.
 
@@ -118,7 +118,7 @@ Before we get there, though, I want to take a closer look at a synthetic example
 
 Let's start with two extreme scenarios. First, a game of pure chance, where the winner is literally decided by a coin toss. Second, a game of pure skill, where there is some fixed underlying skill ranking and the stronger player always beats the weaker one. What would the Elo distributions look like in those two imagined worlds?
 
-In the totally random case, no player ever has any real advantage over another, so the "skill chips" just get tossed back and forth. Some winning streaks will occur, of course, but in the long run they're balanced by losing streaks. Elo will keep nudging ratings back towards the middle, and everyone's rating will hover near 0. The overall spread \\(\sigma\\) settles into a very narrow band around 0.
+In the totally random case, no player ever has any real advantage over another, so the "skill chips" just get tossed back and forth. Some winning streaks will occur, of course, but in the long run they're balanced by losing streaks. Elo will keep nudging ratings back towards the middle, and everyone's rating will hover near 0. The ratings squeeze into a tall, narrow band around 0, so the overall spread \\(\sigma\\) stays tiny.
 
 In the opposite extreme, there is a fixed skill ranking, and the strongest player always beats everyone else. This top player will keep siphoning rating points from their opponents and never really settle at a final value. Elo is designed so that very large skill differences lead to only tiny rating changes, but in a world of perfect skill, there is always at least one opponent – the second-best player – who still gives them a little positive update every time they meet. The second-best player in turn keeps gaining points from everyone below them, and so on down the ladder. As a result, the strongest players drift further and further away from the pack, while the weakest ones sink lower and lower. In principle, the spread of ratings can grow without bound.
 
@@ -144,5 +144,5 @@ The result is a smooth, monotone curve: higher \\(p\\) consistently leads to a l
 There's still one big limitation left: everything so far has assumed two-player games. In the next part of this series, we'll teach Elo to handle real multiplayer tables – the kind we actually have in modern board games – and only then move on to real-world data.
 
 
-[^tennis-atp]: Interestingly, the Elo distribution for men's tennis (ATP) looks more similar to the one for snooker than women's tennis.
-[^snooker]: Remember that \\(K=42\\) I used in the [snooker article]({{<ref "posts/elo_2/index.md">}}#how-elo-predicts-the-winners)? I promised I'll explain in excruciating depth where it came from and I think I kept my promise.
+[^tennis-atp]: Interestingly, the Elo distribution for men's tennis (ATP) looks more similar to the one for snooker than to the one for women's tennis.
+[^snooker]: Remember that \\(K=42\\) I used in the [snooker article]({{<ref "posts/elo_2/index.md">}}#how-elo-predicts-the-winners)? I promised I'd explain in excruciating depth where it came from and I think I kept my promise.
