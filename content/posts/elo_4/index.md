@@ -75,7 +75,7 @@ Once we have that, the Elo update looks exactly like before. Let \\(a_i\\) be th
   r_i \leftarrow r_i + \frac{K}{n-1} (a_i - e_i).
 \\]
 
-The factor \\(1/(n-1)\\) just normalises things so that one whole game still corresponds to about \\(K\\) "chips" moving around, as in the two-player version.
+The factor \\(1/(n-1)\\) just normalises things so that, as in the two-player version, no single player can win or lose more than \\(K\\) points in one game. Calibrating \\(K\\) works just like in part 3: we minimise the squared differences between actual and expected payoffs (both divided by \\(n-1\\)), averaged over all players at the table and all matches.
 
 
 ### From Elo ratings to ranking probabilities
@@ -84,7 +84,7 @@ This is where things get a bit heavy. If you're mostly here for the big picture,
 
 Conceptually, what we want is simple: for a given set of Elo ratings, we assign a probability to each possible finishing order of the players. Stronger players should be more likely to end up near the top, weaker ones near the bottom. Once we have those probabilities, we can add them up to get the chance that a particular player finishes in a particular position.
 
-Formally, we write a possible ranking as a permutation \\(\tau\\) of \\(\{0, \dots, n-1\}\\), where \\(\tau(j)\\) tells us *which player* ends up in position \\(j\\) (with \\(j=0\\) for the winner, \\(j=1\\) for second place, and so on). The probability of seeing a particular ranking \\(\tau\\) can be written using the [chain rule of probability](https://en.wikipedia.org/wiki/Chain_rule_(probability)):
+Formally, we write a possible ranking as a permutation \\(\tau\\) of \\(\\{0, \dots, n-1\\}\\), where \\(\tau(j)\\) tells us *which player* ends up in position \\(j\\) (with \\(j=0\\) for the winner, \\(j=1\\) for second place, and so on). The probability of seeing a particular ranking \\(\tau\\) can be written using the [chain rule of probability](https://en.wikipedia.org/wiki/Chain_rule_(probability)):
 
 \\[
   P(\tau) = P(\text{players $\tau(0), \dots, \tau(n - 1)$ on positions $0, \dots, n - 1$}) \\\\
@@ -124,7 +124,7 @@ There is one big catch we've glossed over so far. To calculate the entries of th
 
 Does this mean the whole approach is doomed? Luckily, not quite. Most board games have at most five or six players, and \\(6! = 720\\) is big but still perfectly manageable on a modern computer. That covers the vast majority of situations we care about in tabletop gaming.
 
-For higher player counts there are more efficient tricks (for example dynamic programming and Monte Carlo approximations) that avoid looping over all permutations explicitly. I'm not going to go into the details here; if you're curious, you can have a look at the implementation in the code for this article – but for our purposes it's enough to know that the full model is tractable for realistic games.
+For higher player counts there are more efficient tricks (for example dynamic programming and Monte Carlo approximations) that avoid looping over all permutations explicitly. I'm not going to go into the details here; if you're curious, you can have a look at the [implementation](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/elo/rust) in the code for this article – but for our purposes it's enough to know that the full model is tractable for realistic games.
 
 
 ### Multiplayer p-deterministic games
@@ -153,7 +153,7 @@ We've covered a lot of ground in this article, but the payoff is twofold.
 
 First, we now have a principled way to run Elo on real multiplayer tables. Instead of faking CATAN or Brass as a pile of head-to-head duels, we can model the whole finishing order at once, get sensible expected payoffs for each seat, and update ratings in a way that reduces to classic two-player Elo when there are only two people at the table.
 
-Second, we've stress-tested our "Elo-as-a-skill-o-meter" from part 3 in a richer toy universe. In those \\(p\\)-deterministic worlds, the standard deviation \\(\\sigma\\) of Elo ratings turns out to depend almost entirely on \\(p\\) and, within numerical accuracy, not on how many players sit down to play. That means \\(\\sigma\\) really does behave like a calibrated skill dial we can use for 2–6 player games.
+Second, we've stress-tested our "Elo-as-a-skill-o-meter" from part 3 in a richer toy universe. In those \\(p\\)-deterministic worlds, the standard deviation \\(\\sigma\\) of Elo ratings turns out to depend almost entirely on \\(p\\) and, within numerical accuracy, not on how many players sit down to play. That means \\(\\sigma\\) really does behave like a calibrated skill dial we can use whatever the player count.
 
 Put together, this gives us the toolset we wanted: given real multiplayer game logs, we can (a) fit Elo using the multiplayer update, (b) calibrate \\(K\\) on predictive accuracy, (c) read off the resulting \\(\\sigma\\) and map it to a "skill fraction" \\(p\\) using our benchmark curve.
 
