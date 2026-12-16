@@ -52,7 +52,7 @@ Turi Create was the reason the server sat on Python 3.8 for five years – nothi
 
 ## Thank you
 
-Since 18 September the new model has been in the hands of a handful of people from the [5G4D](https://5g4d.com/) Discord, who beta tested it before it went anywhere near the live site. Thank you.
+Since 18 September the new model has been in the hands of a handful of people from the [5G4D](https://5g4d.com/) [🗄️](https://web.archive.org/web/https://5g4d.com/) Discord, who beta tested it before it went anywhere near the live site. Thank you.
 
 ## More to come
 

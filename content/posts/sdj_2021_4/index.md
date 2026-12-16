@@ -58,7 +58,7 @@ The cat's out of the bag and the winners [have been announced](https://www.spiel
 
 {{< img src="300531" size="x300" alt="Paleo" >}}
 
-Within the geek community, {{% game 312484 %}}Lost Ruins of Arnak{{% /game %}} was considered the favourite for {{% kdj %}}Kennerspiel{{% /kdj %}} (perhaps unsurprising, given how it shot up the rankings), but for me {{% game 300531 %}}Paleo{{% /game %}} [has long been the frontrunner](https://twitter.com/recommend_games/status/1331118405810786311?s=20). I've praised before how important every single turn feels, but how quickly they play regardless. The excitement might wane a little after you've explored all modules, but the [first big expansion has been announced](https://twitter.com/PeterRustemeyer/status/1415003698883928067?s=20), so there's always something new in the stone ages. 😎
+Within the geek community, {{% game 312484 %}}Lost Ruins of Arnak{{% /game %}} was considered the favourite for {{% kdj %}}Kennerspiel{{% /kdj %}} (perhaps unsurprising, given how it shot up the rankings), but for me {{% game 300531 %}}Paleo{{% /game %}} [has long been the frontrunner](https://x.com/recommend_games/status/1331118405810786311?s=20). I've praised before how important every single turn feels, but how quickly they play regardless. The excitement might wane a little after you've explored all modules, but the [first big expansion has been announced](https://x.com/PeterRustemeyer/status/1415003698883928067?s=20), so there's always something new in the stone ages. 😎
 
 
 ## Conclusion

@@ -54,7 +54,7 @@ Let's dive straight into the nominations and recommendations, before we discuss 
 
 {{% game 318977 %}}MicroMacro{{% /game %}} was a strong favourite of many pundits, so it is no surprise to see it nominated. The proposition of jumping straight into the game – before even unwrapping the box – is clearly something the jury values highly.
 
-Kudos also to the publisher for timing the [announcement](https://twitter.com/spielwiese/status/1394285352660176898?s=20) of the sequel {{% game 338834 %}}MicroMacro: Full House{{% /game %}} perfectly! Interestingly, the next installment will include a form of content warning that should enable parents to decide if a particular case is suitable for their children. This system might remove the main obstacle for {{% game 318977 %}}MicroMacro{{% /game %}} to claim {{% sdj / %}}.
+Kudos also to the publisher for timing the [announcement](https://x.com/spielwiese/status/1394285352660176898?s=20) of the sequel {{% game 338834 %}}MicroMacro: Full House{{% /game %}} perfectly! Interestingly, the next installment will include a form of content warning that should enable parents to decide if a particular case is suitable for their children. This system might remove the main obstacle for {{% game 318977 %}}MicroMacro{{% /game %}} to claim {{% sdj / %}}.
 
 
 ### {{% game 326494 %}}The Adventures of Robin Hood{{% /game %}}
@@ -115,7 +115,7 @@ Our algorithm was 100% sure {{% game 223040 %}}Fantasy Realms{{% /game %}} wasn'
 
 {{< img src="300531" size="x300" alt="Paleo" >}}
 
-Not to brag, but I called this one [months ago](https://twitter.com/recommend_games/status/1331118405810786311?s=20). 🧐 The jury did complain about many rule books this year not being properly tested, and while they didn't mention {{% game 300531 %}}Paleo{{% /game %}} specifically, after all the discussions before the announcements that one was clearly on their mind. In the end, the game's strengths clearly outweight those obstacles.
+Not to brag, but I called this one [months ago](https://x.com/recommend_games/status/1331118405810786311?s=20). 🧐 The jury did complain about many rule books this year not being properly tested, and while they didn't mention {{% game 300531 %}}Paleo{{% /game %}} specifically, after all the discussions before the announcements that one was clearly on their mind. In the end, the game's strengths clearly outweight those obstacles.
 
 
 ### {{% kdj / %}} recommendations

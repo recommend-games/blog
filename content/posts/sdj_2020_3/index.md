@@ -166,4 +166,4 @@ Hands down, {{% game 284083 %}}The Crew{{% /game %}} is the high favourite, and 
 
 I hope you're as excited as I am about Monday's announcements. We'll be back with the [final conclusions]({{<ref "posts/sdj_2020_4/index.md">}}) for {{% sdj %}}Spiel des Jahres 2020{{% /sdj %}}!
 
-[^bga]: This is one of the many things the BoardGameGeek competitor [Board Game Atlas](https://www.boardgameatlas.com/) gets right: they measure both *learning* and *strategy* complexity.
+[^bga]: This is one of the many things the BoardGameGeek competitor [Board Game Atlas](https://www.boardgameatlas.com/) [🗄️](https://web.archive.org/web/https://www.boardgameatlas.com/) gets right: they measure both *learning* and *strategy* complexity.

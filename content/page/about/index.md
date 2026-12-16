@@ -25,7 +25,7 @@ My name is [Markus Shepherd](https://riemannhypothesis.blog/about/me/) (né Sche
 I'm all over the internet, so if you want to get in touch, you have a choice of platforms where I will probably forget to respond. Please don't take it personally. 🤷
 
 - [BoardGameGeek](https://boardgamegeek.com/user/Markus%20Shepherd)
-- [Twitter](https://twitter.com/MarkusRShepherd)
+- [X (Twitter)](https://x.com/MarkusRShepherd)
 - [Bluesky](https://bsky.app/profile/markus.recommend.games)
 - [Mastodon](https://tabletop.social/@markus)
 - [GitLab](https://gitlab.com/mshepherd)

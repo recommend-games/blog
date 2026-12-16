@@ -71,7 +71,7 @@ Following the footsteps of {{% game 370591 %}}Dorfromantik{{% /game %}}, this is
 
 The jury has nominated many legacy games over the years, but never actually given a main award to one (the special award for {{% game 221107 %}}Pandemic Legacy: Season 2{{% /game %}} being closest to an exception). I won't fall into the trap of claiming a pattern from a small sample – a lesson I learned the hard way when I excluded {{% game 373106 %}}Sky Team{{% /game %}} from consideration two years ago because the jury had never chosen a two-player game. {{% game 456440 %}}Cozy Stickerville{{% /game %}} feels more compact and hence somewhat even more disposable than other legacy games – but of course that didn't stop the Exit games from winning either.
 
-If you want to know more about the story behind the game, I highly recommend [Ben Maddox](https://5g4d.com/)'s interview with designer [Corey Konieczka](https://recommend.games/#/?designer=6651):
+If you want to know more about the story behind the game, I highly recommend [Ben Maddox](https://5g4d.com/) [🗄️](https://web.archive.org/web/https://5g4d.com/)'s interview with designer [Corey Konieczka](https://recommend.games/#/?designer=6651):
 
 {{< youtube id=c7xuOtguInw max-width="640px" >}}
 

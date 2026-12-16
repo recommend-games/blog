@@ -24,7 +24,7 @@ But how can we quantify luck and skills in games? It's a vast and deep topic –
 - Finding opponents who match your skill level: If you were to play chess against Magnus Carlsen, you'd be crushed in no time and neither one of you would particularly enjoy the experience, nor would you learn anything from such a match. Many games are most fun if all players around the table are at a somewhat comparable level.
 - Showing off your skill level: People do love a good ranking – once we've put a number on your skills, we can rank them and "objectively" determine who is the best. 🤓
 
-Perhaps the best known and most widely adopted way to measure skills in games is the **Elo rating**, developed by and named[^no-acronym] after Arpad Elo, a Hungarian-American physics professor. As an avid chess player, Elo devised the system on behalf of the United States Chess Federation (USCF). The ideas behind it are very general though, and it has been adapted for other games, sports and online platforms such as [Board Game Arena](https://boardgamearena.com/). Reason enough for us to study and understand it.
+Perhaps the best known and most widely adopted way to measure skills in games is the **Elo rating**, developed by and named[^no-acronym] after Arpad Elo, a Hungarian-American physics professor. As an avid chess player, Elo devised the system on behalf of the United States Chess Federation (USCF). The ideas behind it are very general though, and it has been adapted for other games, sports and online platforms such as [Board Game Arena](https://boardgamearena.com/) [🗄️](https://web.archive.org/web/https://boardgamearena.com/). Reason enough for us to study and understand it.
 
 
 ## How Elo turns match results into skill ratings
