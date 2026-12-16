@@ -332,6 +332,26 @@ body.nav-short-permanent .navbar-custom {
   }
 }
 
+/* Phones: a smaller brand and narrower buttons keep the bar on one row down
+   to 360px; at full size it needs 414px. The buttons stay 44px tall. */
+@media (max-width: 419.98px) {
+  .navbar-custom .ap-brand {
+    gap: 8px;
+    margin-right: 8px;
+    font-size: 16px;
+  }
+
+  .navbar-custom .ap-brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .navbar-custom .theme-toggle,
+  .navbar-custom .navbar-toggler {
+    width: 40px;
+  }
+}
+
 /* --- Layout -------------------------------------------------------------- */
 
 .ap-wrap {
