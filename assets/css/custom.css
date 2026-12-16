@@ -1615,6 +1615,14 @@ footer .credits a:hover {
   }
 }
 
+/* Phones: the dice next to the wordmark would push it past the margin, and
+   the navbar right above shows the same dice anyway. */
+@media (max-width: 419.98px) {
+  .ap-masthead-logo {
+    display: none;
+  }
+}
+
 /* --- Reduced motion ------------------------------------------------------ */
 
 @media (prefers-reduced-motion: reduce) {
