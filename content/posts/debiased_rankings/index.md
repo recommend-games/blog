@@ -6,6 +6,8 @@ share_img: /posts/debiasing-boardgamegeek-ranking/plot_reg_complexity.png
 author: Markus Shepherd
 type: post
 date: 2024-09-20T22:34:11+03:00
+categories:
+  - BGG data
 tags:
   - BoardGameGeek
   - Debiasing
@@ -15,26 +17,26 @@ tags:
 bgg_data: true
 ---
 
-*Bias* is a bit of an ugly word, isn't it? It certainly has become one of those battle phrases in the culture war, where both sides of the argument accuse the other of forcing their biases onto society. Board game reviews frequently need to justify themselves for their biases affecting their views. [Dan Thurot](https://spacebiff.com/2024/08/20/talking-about-games-18/) [🗄️](https://web.archive.org/web/https://spacebiff.com/2024/08/20/talking-about-games-18/) recently wrote a very eloquent piece on the matter, diving deeper into different kinds of biases.
+*Bias* is a bit of an ugly word, isn't it? It certainly has become one of those battle phrases in the culture war, where both sides of the argument accuse the other of forcing their biases onto society. Board game reviews frequently need to justify themselves for their biases affecting their views. [Dan Thurot](https://spacebiff.com/2024/08/20/talking-about-games-18/) [🗄️](https://web.archive.org/web/20240920/https://spacebiff.com/2024/08/20/talking-about-games-18/) recently wrote a very eloquent piece on the matter, diving deeper into different kinds of biases.
 
 But *bias* also has a well defined [meaning in statistics](https://en.wikipedia.org/wiki/Bias_(statistics)). Moving from emotions to cold hard numbers, the word *bias* loses its antagonistic nature and simply becomes a measurement one might want to minimise or remove entirely. Hence, *debiasing* the BoardGameGeek (BGG) ranking is about asking the question what it would look like if we removed the influence of a particular parameter. One such parameter is a game's age: we've seen in the [previous article]({{<ref "posts/highest_rated_year/index.md">}}) that ratings have gone up over time, so removing the age bias from the BGG ranking means correcting for this trend.
 
-This is by no means a new idea: [Dinesh Vatvani](https://dvatvani.com/blog/bgg-analysis-part-2) [🗄️](https://web.archive.org/web/https://dvatvani.com/blog/bgg-analysis-part-2) published an often referenced article back in 2018 focussing on removing the complexity bias from the ratings. This article is an update to and an extension of his work.
+This is by no means a new idea: [Dinesh Vatvani](https://dvatvani.com/blog/bgg-analysis-part-2) [🗄️](https://web.archive.org/web/20240920/https://dvatvani.com/blog/bgg-analysis-part-2) published an often referenced article back in 2018 focussing on removing the complexity bias from the ratings. This article is an update to and an extension of his work.
 
 
 ## Removing the age bias
 
 So, let's start with the bias readers of this blog will already be familar with: age bias, which really is just a slightly more neutral term for *cult of the new*. The first step is plotting the games' ages vs their average ratings:
 
-{{< img src="plot_reg_age" alt="Scatter plot: a game's age vs its rating" >}}
+{{< img src="plot_reg_age" plate=true alt="Scatter plot: a game's age vs its rating" >}}
 
 The points on the very left are the oldest games in our dataset, those published in 1970, whilst the ones on the right are those published in 2024. I've plotted games with few ratings more faintly in order to declutter the image. The bold red line is the line of best fit, i.e., the trend line that best describes the yearly increase in average ratings. This picture should look pretty familiar if you've read the [previous article]({{<ref "posts/highest_rated_year/index.md">}}), though here we plotted every single game as an individual dot instead of aggregating by year.
 
 That trend line has a slope of 0.03, which means that overall, a game's average rating decrease by 0.03 with every year that has passed since its release. Now, removing the age bias means reducing that slope to 0. It's as if we consider each year on its own and only care how much better or worse a game was compared to its peers released at the same time. I hope this little animation will make things much clearer:
 
-{{< img src="plot_reg_age_animated" alt="Animation: removing the age bias from games' ratings" >}}
+{{< img src="plot_reg_age_animated" plate=true alt="Animation: removing the age bias from games' ratings" >}}
 
-(Again, credit to Dinesh Vatvani for introducing this kind of visualisation in [his article](https://dvatvani.com/blog/bgg-analysis-part-2) [🗄️](https://web.archive.org/web/https://dvatvani.com/blog/bgg-analysis-part-2).)
+(Again, credit to Dinesh Vatvani for introducing this kind of visualisation in [his article](https://dvatvani.com/blog/bgg-analysis-part-2) [🗄️](https://web.archive.org/web/20240920/https://dvatvani.com/blog/bgg-analysis-part-2).)
 
 Next, we can use those adjusted average ratings to calculate a new, debiased ranking. In order to do this, we recreate the [BGG ranking]({{<ref "posts/reverse_engineer_bgg/index.md">}}) by taking the Bayesian average, i.e., adding 2311 dummy ratings ([one for every 10,000 ratings]({{<ref "posts/reverse_engineer_bgg_2/index.md">}}) in total) of 5.5.
 
@@ -58,13 +60,13 @@ As designed, older games are the big winners of this adjustment, with former BGG
 
 ## Removing the complexity bias
 
-Obviously, we can apply the exact same idea to other features, e.g., a game's complexity (or weight) as Dinesh Vatvani did in his [original article](https://dvatvani.com/blog/bgg-analysis-part-2) [🗄️](https://web.archive.org/web/https://dvatvani.com/blog/bgg-analysis-part-2). Again, we start by looking at the spread of the data points, from the lightest games on the left to the heaviest on the right:
+Obviously, we can apply the exact same idea to other features, e.g., a game's complexity (or weight) as Dinesh Vatvani did in his [original article](https://dvatvani.com/blog/bgg-analysis-part-2) [🗄️](https://web.archive.org/web/20240920/https://dvatvani.com/blog/bgg-analysis-part-2). Again, we start by looking at the spread of the data points, from the lightest games on the left to the heaviest on the right:
 
-{{< img src="plot_reg_complexity" alt="Scatter plot: a game's complexity vs its rating" >}}
+{{< img src="plot_reg_complexity" plate=true alt="Scatter plot: a game's complexity vs its rating" >}}
 
 The trend line has a slope of 0.63, i.e., the heaviest games on BGG have on average a full 2.5 point higher average score than the lighest ones. Somehow it feels particularly pleasing to see the light but clever games being lifted up when we remove this complexity bias:
 
-{{< img src="plot_reg_complexity_animated" alt="Animation: removing the complexity bias from games' ratings" >}}
+{{< img src="plot_reg_complexity_animated" plate=true alt="Animation: removing the complexity bias from games' ratings" >}}
 
 This is the new top 10 after adjusting for the complexity bias:
 
@@ -88,7 +90,7 @@ I'm not going to lie: As a lover of small and interactive games, this top 10 loo
 
 Next, we'll take a look at how a game's playing time (as measured by the minimum playing time printed on the box) affects its rating:
 
-{{< img src="plot_reg_min_time" alt="Scatter plot: a game's minimum playing time vs its rating" >}}
+{{< img src="plot_reg_min_time" plate=true alt="Scatter plot: a game's minimum playing time vs its rating" >}}
 
 We see a similar trend line as with the complexity bias, which shouldn't come as a surprise since a game's length and complexity are highly correlated. The slope here is 0.0045, i.e., every minute it takes longer to play a game makes it 0.0045 points "better", which does sound a bit weird when one puts it like that.
 
@@ -99,11 +101,11 @@ Because publishers love to lie about playing time and claim most games can be pl
 
 So far, we've been looking at continuous values (also known as numerical features), but we can apply the same principal to categories. One particularly interesting feature in this context is a game's type: BGG maintains separate rankings for eight different game types, and users can vote which of those types a game belongs to (depending on the share of votes, a game might be classified as more than one type). Given everything we've seen so far, you can probably already guess that the lighter categories like children's and party games aren't as highly praised as war and strategy games. Here's all eight types sorted from lowest to highest average rating:
 
-{{< img src="plot_cat_game_type" alt="Violin plot: game types vs their ratings" >}}
+{{< img src="plot_cat_game_type" plate=true alt="Violin plot: game types vs their ratings" >}}
 
 Each of those little violins represent the distribution of ratings amongst that type, with the white line indicating the median. Removing the game type bias now means bringing those distributions in line:
 
-{{< img src="plot_cat_game_type_animated" alt="Animation: removing the game type bias from games' ratings" >}}
+{{< img src="plot_cat_game_type_animated" plate=true alt="Animation: removing the game type bias from games' ratings" >}}
 
 Just like before, we can calculate a new, debiased ranking:
 
@@ -127,14 +129,14 @@ At first glance, it might seem curious that some games from the current BGG top 
 
 Let's take a look at one final categorical feature to debias: competitive vs cooperative games. Cooperative games have been on the rise for a number of years now, winning six out of ten {{% sdj %}}Spiel{{% /sdj %}} and {{% kdj / %}} awards since I started my predictions in [2020]({{<ref "posts/sdj_2020_4/index.md">}}). While less than 9% of all games in our dataset are cooperative, on average they have a significantly higher (by almost 0.48 points) rating compared to competitive games:
 
-{{< img src="plot_cat_cooperative" alt="Violin plot: competitive/cooperative games vs their ratings" >}}
+{{< img src="plot_cat_cooperative" plate=true alt="Violin plot: competitive/cooperative games vs their ratings" >}}
 
 We can go through the exercise of debiasing the ratings and calculating a new ranking here too, but the outcome would pretty much be just the standard BGG ranking with the cooperative games filter out (or rather weighed down). If you really want to take a look, you can download the new ranking [here](ranking_debiased_cooperative.csv).
 
 
 ## Removing *all* the biases
 
-OK, so you might be wondering by now why I went through all that trouble, in particular since complexity, playing time and game types are all so strongly correlated. You've probably also been thinking *association isn't causation*. You'd be right: viewing those different features *individually*, this approach yields nothing but correlations. But take them all *together* and we get a shot at a bit of [causal inference](https://matheusfacure.github.io/python-causality-handbook/05-The-Unreasonable-Effectiveness-of-Linear-Regression.html) [🗄️](https://web.archive.org/web/https://matheusfacure.github.io/python-causality-handbook/05-The-Unreasonable-Effectiveness-of-Linear-Regression.html).
+OK, so you might be wondering by now why I went through all that trouble, in particular since complexity, playing time and game types are all so strongly correlated. You've probably also been thinking *association isn't causation*. You'd be right: viewing those different features *individually*, this approach yields nothing but correlations. But take them all *together* and we get a shot at a bit of [causal inference](https://matheusfacure.github.io/python-causality-handbook/05-The-Unreasonable-Effectiveness-of-Linear-Regression.html) [🗄️](https://web.archive.org/web/20240920/https://matheusfacure.github.io/python-causality-handbook/05-The-Unreasonable-Effectiveness-of-Linear-Regression.html).
 
 How does it work? So far, I've calculated those trend lines using simple linear regression (also known as the ordinary least squares method) in a single explanatory variable. But the maths works just the same in higher dimensions and we can throw *all* the features discussed above at once into a single model, predicting again the game's rating, but now with much more information. The outcome is this:
 
@@ -215,6 +217,6 @@ Those are the highest ranked exclusions. While it's definitely sad to miss out o
 
 ## Conclusion
 
-So that's a wrap on our quest for debiased rankings. It's important to remember that *bias* isn't a negative term in this context – we're simply interested in the tendencies that pertain to the BGG user ratings and try to imagine counterfactual rankings if those tendencies didn't exist. By considering not just a single feature like age or complexity, but throwing those two as well as playing time, game type and cooperative into one model, we hope to explain the way those features influence ratings beyond mere correlations. If you're interested in the mathematical background to this method, I highly recommend the [article](https://matheusfacure.github.io/python-causality-handbook/05-The-Unreasonable-Effectiveness-of-Linear-Regression.html) [🗄️](https://web.archive.org/web/https://matheusfacure.github.io/python-causality-handbook/05-The-Unreasonable-Effectiveness-of-Linear-Regression.html) I've already linked above.
+So that's a wrap on our quest for debiased rankings. It's important to remember that *bias* isn't a negative term in this context – we're simply interested in the tendencies that pertain to the BGG user ratings and try to imagine counterfactual rankings if those tendencies didn't exist. By considering not just a single feature like age or complexity, but throwing those two as well as playing time, game type and cooperative into one model, we hope to explain the way those features influence ratings beyond mere correlations. If you're interested in the mathematical background to this method, I highly recommend the [article](https://matheusfacure.github.io/python-causality-handbook/05-The-Unreasonable-Effectiveness-of-Linear-Regression.html) [🗄️](https://web.archive.org/web/20240920/https://matheusfacure.github.io/python-causality-handbook/05-The-Unreasonable-Effectiveness-of-Linear-Regression.html) I've already linked above.
 
 *As always, you can find the full analysis code and notebooks on [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/debiased_rankings).*

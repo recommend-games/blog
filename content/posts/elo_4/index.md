@@ -6,6 +6,8 @@ share_img: /posts/teaching-elo-to-play-with-friends/p_deterministic_vs_sigma.png
 author: Markus Shepherd
 type: post
 date: 2025-12-12T12:00:00+02:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Board games
@@ -37,7 +39,7 @@ Elo designed his system for chess, so naturally it was only concerned with two-p
 
 ## How people fake multiplayer Elo (and why it's not quite right)
 
-If you're like me and spend a slightly embarrassing amount of your free time on [Board Game Arena](https://boardgamearena.com/), you might have noticed their Elo implementation. They simply treat multiplayer games as a collection of 1-vs-1 battles. So if Alice, Bob and Carol play a game, their Elo calculations treat this as *three* matches: Alice vs Bob, Alice vs Carol and Bob vs Carol. If Alice indeed won the game, Bob came in second and Carol last, Alice would win both her "virtual" matches and Bob his against Carol. Elo ratings would then be updated according to the regular formula, with \\(K\\) "adjusted for player count" (I didn't find an up-to-date source as to the details).
+If you're like me and spend a slightly embarrassing amount of your free time on [Board Game Arena](https://boardgamearena.com/) [🗄️](https://web.archive.org/web/20251212/https://boardgamearena.com/), you might have noticed their Elo implementation. They simply treat multiplayer games as a collection of 1-vs-1 battles. So if Alice, Bob and Carol play a game, their Elo calculations treat this as *three* matches: Alice vs Bob, Alice vs Carol and Bob vs Carol. If Alice indeed won the game, Bob came in second and Carol last, Alice would win both her "virtual" matches and Bob his against Carol. Elo ratings would then be updated according to the regular formula, with \\(K\\) "adjusted for player count" (I didn't find an up-to-date source as to the details).
 
 Conceptually, this is a neat hack but not quite right: it pretends Alice actually played two independent duels against Bob and Carol, even though in reality all three interacted in the same shared game state and their decisions affected each other at the same time.
 
@@ -136,7 +138,7 @@ The setup remains almost the same. We fix an underlying skill ranking for all pl
 
 With this multiplayer version of the \\(p\\)-deterministic game in hand, we can run the same kind of simulations as before. For each choice of \\(p\\) and for player counts between 2 and 15, we let lots of games play out, calibrate \\(K\\) on the simulated match data, compute the resulting Elo ratings and record their standard deviation \\(\\sigma\\). Plotting \\(\\sigma\\) against \\(p\\) for each player count gives us this family of curves:
 
-{{< img src="p_deterministic_vs_sigma" alt="σ vs p for various player counts" >}}
+{{< img src="p_deterministic_vs_sigma" plate=true alt="σ vs p for various player counts" >}}
 
 All of these curves are smooth and strictly increasing: as we turn up \\(p\\) and let skill matter more often, the Elo spread \\(\\sigma\\) grows, just like in the two-player case. More interestingly, the points for different player counts are essentially indistinguishable: for each value of \\(p\\), all the coloured dots sit almost exactly on top of each other. Any tiny visible wobble at very high \\(p\\) is well within the limits of simulation noise and numerical quirks.
 

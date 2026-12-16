@@ -6,6 +6,8 @@ share_img: /posts/world-snooker-champion-2026/elo_timeseries_2020.png
 author: Markus Shepherd
 type: post
 date: 2026-04-18T12:00:00+03:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Snooker
@@ -37,7 +39,7 @@ Here are the ten highest-rated players heading into the 2026 World Championship:
 
 Zhao Xintong's rise is the defining story of the past year. Twelve months ago he was fifth at 687.6. He now leads by some margin at 817.4 – a gain of nearly 130 points. Compare that to Judd Trump in second, 50 points back at 768.3. At the height of Trump's dominance, in early 2021, he reached an Elo of around 855; Zhao's current 817 is already approaching that territory, accumulated in roughly a third as many career matches.
 
-{{< img src="elo_timeseries_2020" alt="The evolution of Elo ratings since 2020 for Judd Trump, Zhao Xintong, and Mark Selby" >}}
+{{< img src="elo_timeseries_2020" plate=true alt="The evolution of Elo ratings since 2020 for Judd Trump, Zhao Xintong, and Mark Selby" >}}
 
 Zhao's curve tells the story of the decade so far: a rapid climb in 2021–22, then the flatlining of his two-year ban for match-fixing, then an even steeper ascent on his return. The suspension is written into his match count (511) as much as his rating; the curve makes clear he picked up exactly where he left off – and then some.
 
@@ -52,7 +54,7 @@ Same as last year: following the actual draw, for each match I compare the two p
 
 > **Disclaimer**: This section discusses betting odds for the purpose of statistical comparison and analysis. It is not intended to promote gambling or serve as betting advice. Please gamble responsibly and be aware of your local laws and age restrictions.
 
-The **betting odds** are **decimal** (European) quotes: the figure is the total return per unit stake if the bet wins (stake included), so a probability \\(p\\) corresponds to fair decimal odds \\(1/p\\).[^odds-quotes] I pulled **outright winner** prices from [oddschecker.com](https://www.oddschecker.com/snooker/world-championship/winner) [🗄️](https://web.archive.org/web/https://www.oddschecker.com/snooker/world-championship/winner) and, for each player, used the **best** (highest) odds shown across the listed bookmakers.[^max-and-vig] **Simulation odds** apply the same recipe to our simulated win percentages.
+The **betting odds** are **decimal** (European) quotes: the figure is the total return per unit stake if the bet wins (stake included), so a probability \\(p\\) corresponds to fair decimal odds \\(1/p\\).[^odds-quotes] I pulled **outright winner** prices from [oddschecker.com](https://www.oddschecker.com/snooker/world-championship/winner) [🗄️](https://web.archive.org/web/20260418/https://www.oddschecker.com/snooker/world-championship/winner) and, for each player, used the **best** (highest) odds shown across the listed bookmakers.[^max-and-vig] **Simulation odds** apply the same recipe to our simulated win percentages.
 
 Here are the results. In the Difference column, a negative value means the market assigns shorter (more favourable) odds than the model; positive means the market is longer (more sceptical):
 

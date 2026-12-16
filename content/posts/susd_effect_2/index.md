@@ -6,6 +6,8 @@ share_img: /posts/susd-effect-2/susd_effect_trend.png
 author: Markus Shepherd
 type: post
 date: 2026-12-09T01:44:20+02:00
+categories:
+  - BGG data
 tags:
   - Shut Up & Sit Down
   - SU&SD
@@ -23,7 +25,7 @@ bgg_data: true
 <script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-tables-3.10.2.min.js" ></script>
 <script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-api-3.10.2.min.js" ></script>
 
-At the end of September, Tom Brewster left [Shut Up & Sit Down](https://www.shutupandsitdown.com/) (SU&SD). Nobody outside the company knew until this month, when he [announced his new channel](https://boardgamewire.com/index.php/2026/12/02/tom-brewster-leaves-shut-up-sit-down-after-disagreement-over-business-direction-unveils-new-channel-trusty-store/) [🗄️](https://web.archive.org/web/https://boardgamewire.com/index.php/2026/12/02/tom-brewster-leaves-shut-up-sit-down-after-disagreement-over-business-direction-unveils-new-channel-trusty-store/), Trusty Store, and explained why he'd left: he had disagreed with the direction of the business while being publicly responsible for it, and being editor "did not afford much control". Matt Lees [replied on the SU&SD website](https://www.shutupandsitdown.com/update-regarding-toms-departure/) [🗄️](https://web.archive.org/web/https://www.shutupandsitdown.com/update-regarding-toms-departure/), disputing that Tom had lacked control and adding that, for a long time, Tom had made it clear that the style of videos Matt was making was "actively detracting from his vision for the future of the channel".
+At the end of September, Tom Brewster left [Shut Up & Sit Down](https://www.shutupandsitdown.com/) [🗄️](https://web.archive.org/web/20261209/https://www.shutupandsitdown.com/) (SU&SD). Nobody outside the company knew until this month, when he [announced his new channel](https://boardgamewire.com/index.php/2026/12/02/tom-brewster-leaves-shut-up-sit-down-after-disagreement-over-business-direction-unveils-new-channel-trusty-store/) [🗄️](https://web.archive.org/web/20261209/https://boardgamewire.com/index.php/2026/12/02/tom-brewster-leaves-shut-up-sit-down-after-disagreement-over-business-direction-unveils-new-channel-trusty-store/), Trusty Store, and explained why he'd left: he had disagreed with the direction of the business while being publicly responsible for it, and being editor "did not afford much control". Matt Lees [replied on the SU&SD website](https://www.shutupandsitdown.com/update-regarding-toms-departure/) [🗄️](https://web.archive.org/web/20261209/https://www.shutupandsitdown.com/update-regarding-toms-departure/), disputing that Tom had lacked control and adding that, for a long time, Tom had made it clear that the style of videos Matt was making was "actively detracting from his vision for the future of the channel".
 
 Who's right about what happened behind closed doors, I can't judge – and I'm not trying to. But two of the people who've made SU&SD what it is over the past few years have told us, in their own words, that they wanted to make rather different things – the kind of "creative differences" that are usually just a polite phrase in a press release, spelled out in public. Which makes me wonder: if the people behind the channel have been pulling in different directions for a while, would we be able to see it in the channel's influence?
 
@@ -36,23 +38,23 @@ Quintin Smith ("Quinns") and Paul Dean founded SU&SD in 2011, and Matt Lees join
 
 * **Quinns, Paul & Matt** until Paul left in October 2018.
 * **Quinns & Matt** until Tom joined in May 2020.
-* **Quinns, Matt & Tom** until Quinns stepped back to launch [Quinns Quest](https://www.shutupandsitdown.com/shut-up-sit-down-quinns-quest-and-the-year-ahead/) [🗄️](https://web.archive.org/web/https://www.shutupandsitdown.com/shut-up-sit-down-quinns-quest-and-the-year-ahead/) in February 2024. By then, Tom had already taken over as editor-in-chief.
+* **Quinns, Matt & Tom** until Quinns stepped back to launch [Quinns Quest](https://www.shutupandsitdown.com/shut-up-sit-down-quinns-quest-and-the-year-ahead/) [🗄️](https://web.archive.org/web/20261209/https://www.shutupandsitdown.com/shut-up-sit-down-quinns-quest-and-the-year-ahead/) in February 2024. By then, Tom had already taken over as editor-in-chief.
 * **Matt & Tom** until Tom left at the end of September 2026, about eight months after resigning as editor.
 
-Of course, other people presented videos, too, but these are the faces of the channel. Alongside the line-ups, the business changed. Sponsored previews have been part of it since SU&SD's own convention, SHUX, began in 2017. In November 2024, SU&SD [partnered with the publisher Play to Z](https://www.shutupandsitdown.com/were-partnering-with-play-to-z-to-launch-exciting-new-games/) [🗄️](https://web.archive.org/web/https://www.shutupandsitdown.com/were-partnering-with-play-to-z-to-launch-exciting-new-games/) on a line of games called "SU&SD Presents", and from 2025 on, more sponsored videos followed: first about a single game, along with a [post explaining their approach to sponsored content](https://www.shutupandsitdown.com/susd-tariffs-and-sponsored-content/) [🗄️](https://web.archive.org/web/https://www.shutupandsitdown.com/susd-tariffs-and-sponsored-content/), then dozens of previews at a time in the "Board Games Direct" events.
+Of course, other people presented videos, too, but these are the faces of the channel. Alongside the line-ups, the business changed. Sponsored previews have been part of it since SU&SD's own convention, SHUX, began in 2017. In November 2024, SU&SD [partnered with the publisher Play to Z](https://www.shutupandsitdown.com/were-partnering-with-play-to-z-to-launch-exciting-new-games/) [🗄️](https://web.archive.org/web/20261209/https://www.shutupandsitdown.com/were-partnering-with-play-to-z-to-launch-exciting-new-games/) on a line of games called "SU&SD Presents", and from 2025 on, more sponsored videos followed: first about a single game, along with a [post explaining their approach to sponsored content](https://www.shutupandsitdown.com/susd-tariffs-and-sponsored-content/) [🗄️](https://web.archive.org/web/20261209/https://www.shutupandsitdown.com/susd-tariffs-and-sponsored-content/), then dozens of previews at a time in the "Board Games Direct" events.
 
-For what it's worth, the Play to Z partnership is where I personally got off the bus. The sponsored SHUX previews I mostly ignored, and I found their partnership with the publisher CMYK a bit cringe – from the [SU&SD expansion for Monikers](https://www.shutupandsitdown.com/announcing-the-susd-expansion-for-monikers/) [🗄️](https://web.archive.org/web/https://www.shutupandsitdown.com/announcing-the-susd-expansion-for-monikers/) to helping make [Wilmot's Warehouse](https://www.shutupandsitdown.com/videos/wilmots-warehouse/) [🗄️](https://web.archive.org/web/https://www.shutupandsitdown.com/videos/wilmots-warehouse/) – but I could live with both. I understand the financial strain, and that a channel like this needs revenue beyond what its patrons can give. But doing marketing for the companies you're meant to critique is one thing – becoming a competitor in the field instead of an outside observer is another. For me, a critic's integrity matters enough that I simply lose interest once it's compromised, however understandable the reasons. Tom's reasons for leaving seem to point in a similar direction: sponsorship, he said, raises "very reasonable concerns about the validity of all your coverage". That's not taking sides in their dispute, though – Matt, too, wrote that sponsored content is something he's "never been personally keen on"; it just bought them the breathing room to make what they care about. Since I no longer watch them myself, I'd rather let the data speak in what follows. 🤷
+For what it's worth, the Play to Z partnership is where I personally got off the bus. The sponsored SHUX previews I mostly ignored, and I found their partnership with the publisher CMYK a bit cringe – from the [SU&SD expansion for Monikers](https://www.shutupandsitdown.com/announcing-the-susd-expansion-for-monikers/) [🗄️](https://web.archive.org/web/20261209/https://www.shutupandsitdown.com/announcing-the-susd-expansion-for-monikers/) to helping make [Wilmot's Warehouse](https://www.shutupandsitdown.com/videos/wilmots-warehouse/) [🗄️](https://web.archive.org/web/20261209/https://www.shutupandsitdown.com/videos/wilmots-warehouse/) – but I could live with both. I understand the financial strain, and that a channel like this needs revenue beyond what its patrons can give. But doing marketing for the companies you're meant to critique is one thing – becoming a competitor in the field instead of an outside observer is another. For me, a critic's integrity matters enough that I simply lose interest once it's compromised, however understandable the reasons. Tom's reasons for leaving seem to point in a similar direction: sponsorship, he said, raises "very reasonable concerns about the validity of all your coverage". That's not taking sides in their dispute, though – Matt, too, wrote that sponsored content is something he's "never been personally keen on"; it just bought them the breathing room to make what they care about. Since I no longer watch them myself, I'd rather let the data speak in what follows. 🤷
 
 
 ## John Company, revisited
 
 The showcase of the 2024 article was Tom's review of {{% game 332686 %}}John Company{{% /game %}}, a 48-minute video essay. BoardGameWire singles out the very same video as one of Tom's standout works at SU&SD, and it's pretty much what Trusty Store promises to be all about: just a handful of "unmissable" games each year, in videos that will be "a lot longer, a lot more dense". So before we look at all the reviews, let's check in on our old friend, crunched with the updated method (more on what changed [at the end](#whats-new-in-the-method)):
 
-{{< img src="332686_ykrqCX2_mhU_synthetic_control" alt="Number of ratings of John Company before and after the SU&SD review, compared to the synthetic control" >}}
+{{< img src="332686_ykrqCX2_mhU_synthetic_control" plate=true alt="Number of ratings of John Company before and after the SU&SD review, compared to the synthetic control" >}}
 
 In the 60 days after the review, the game received 385 new ratings, while its synthetic twin – the weighted mix of similar games that didn't get a review – would have received 241. That's **144 extra ratings, or 60% more** than without the video. And none of the 100 placebo games – games we pretend got the same review – had a larger effect:
 
-{{< img src="332686_ykrqCX2_mhU_susd_effect_placebo" alt="The SU&SD effect on John Company compared to the effects on 100 placebo games" >}}
+{{< img src="332686_ykrqCX2_mhU_susd_effect_placebo" plate=true alt="The SU&SD effect on John Company compared to the effects on 100 placebo games" >}}
 
 So the effect from the 2024 article holds up. Let's see if it's the same for all the others.
 
@@ -61,7 +63,7 @@ So the effect from the 2024 article holds up. Let's see if it's the same for all
 
 We ran the same analysis on 206 reviews from January 2017 to October 2026. For 151 of them, the synthetic twin tracks the game well enough before the review to measure an effect; the other 55 are left out of everything below.[^flags] Here are all 151, with the size of each dot showing how many views the video got on YouTube:
 
-{{% bokeh "susd_effect_trend.json" %}}
+{{% bokeh src="susd_effect_trend.json" plate=true %}}
 
 The top part shows the effect of each review. The colour tells us if the effect stands out against the placebo games: **green** means the game got significantly more ratings than nearly all the placebo games, **orange** significantly fewer, **grey** neither. The bottom part shows the share of green and orange reviews over a sliding two-year window. This is an interactive plot, as are all the others below: hover over a dot for the details of the review, click it for links to the review on YouTube and on the SU&SD website and to the game, and click an entry in the legend to hide those reviews.
 
@@ -85,7 +87,7 @@ That includes the Matt & Tom years – the very years in which, by both their ow
 
 The same can't be said about the size of the audience. Here are the YouTube views of each review over time (including the 55 left out above, as rings: the views don't depend on our model), and below them the extra ratings per 1,000 views:
 
-{{% bokeh "susd_views.json" %}}
+{{% bokeh src="susd_views.json" plate=true %}}
 
 The median review in the Quinns, Paul & Matt days has 266,000 views by now. The median Matt & Tom review: 127,000. **The audience per review has more than halved.** To be fair, older videos have had more time to gather views, so the decline isn't quite as steep as it looks, and with only today's view counts, we can't tell how much of it is down to that. Still, the decline is steady over the years rather than a gap between old and new, and it does tell a story.
 
@@ -107,11 +109,11 @@ With 151 reviews, we can also go beyond single examples and ask what goes with a
 
 **Small games get the biggest lift.** The fewer ratings a game had before the review, the larger the effect (Spearman's ρ = −0.44). The 2024 article could only show this with examples like {{% game 311031 %}}Five Three Five{{% /game %}} and {{% game 331571 %}}My Gold Mine{{% /game %}}; now it's clear across all reviews. Taking all factors together,[^regression] where a review brings a game twice its predicted ratings, a game with ten times as many ratings gets only 1.2 times. For an established game, a review is one more voice among many; for a hidden gem, it might be the first time most people hear about it.
 
-{{% bokeh "susd_effect_by_size.json" %}}
+{{% bokeh src="susd_effect_by_size.json" plate=true %}}
 
 **Length doesn't matter.** Short reviews and long video essays have the same effect, give or take (ρ = −0.04). Depth might win hearts, but it doesn't win more BGG ratings than a shorter video does.
 
-{{% bokeh "susd_effect_by_length.json" %}}
+{{% bokeh src="susd_effect_by_length.json" plate=true %}}
 
 **Views help, but less than you'd think.** On their own, views have hardly anything to do with the effect (ρ = +0.07), partly because the more watched reviews tend to be of bigger games (ρ = +0.24), which get smaller effects. Comparing games of the same size and time: where a review brings twice the predicted ratings, one with ten times the views brings about 3.6 times.
 
@@ -132,7 +134,7 @@ The biggest effects – among reviews with at least 100 new ratings afterwards, 
 
 The record holder is {{% game 357873 %}}The Old King's Crown{{% /game %}}: a game that had been quietly collecting a handful of ratings a week, until the review hit and it got about 26 times as many new ratings as predicted. {{% game 233078 %}}Twilight Imperium: Fourth Edition{{% /game %}} is a different case: hardly an unknown franchise, but the game had only just come out, with 238 ratings at the time of the review. When a review coincides with a release like that, not all of the uplift is necessarily down to SU&SD.
 
-{{< img src="357873_H7hg92a6xQI_synthetic_control" alt="Number of ratings of The Old King's Crown before and after the SU&SD review, compared to the synthetic control" >}}
+{{< img src="357873_H7hg92a6xQI_synthetic_control" plate=true alt="Number of ratings of The Old King's Crown before and after the SU&SD review, compared to the synthetic control" >}}
 
 
 ## Conclusion: smaller audience, same influence

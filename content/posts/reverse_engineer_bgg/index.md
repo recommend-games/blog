@@ -5,6 +5,8 @@ share_img: /posts/reverse-engineering-boardgamegeek-ranking/num_dummies_hist.png
 author: Markus Shepherd
 type: post
 date: 2020-10-03T08:42:51+03:00
+categories:
+  - BGG data
 tags:
   - BoardGameGeek
   - BGG
@@ -22,9 +24,9 @@ bgg_data: true
 
 ***TL;DR***: *BoardGameGeek calculates its ranking by adding around **1500-1600 dummy ratings of 5.5** to the regular users' ratings. They called it their geek score, statisticians call it a Bayesian average. We use this knowledge to calculate some [alternative rankings](#alternative-rankings).*
 
-I often describe [BoardGameGeek (BGG)](https://boardgamegeek.com/) as "the [Internet Movie Database (IMDb)](https://www.imdb.com/) for games". Much like its cinematic counterpart, the biggest board game database not only collects all sorts of information obsessively, but also allows users to rate games on a scale from 1 (*awful - defies game description*) to 10 (*outstanding - will always enjoy playing*). These ratings are then used to rank games, with {{% game 174430 %}}Gloomhaven{{% /game %}} occupying the top spot since December 2017.
+I often describe [BoardGameGeek (BGG)](https://boardgamegeek.com/) as "the [Internet Movie Database (IMDb)](https://www.imdb.com/) [🗄️](https://web.archive.org/web/20201003/https://www.imdb.com/) for games". Much like its cinematic counterpart, the biggest board game database not only collects all sorts of information obsessively, but also allows users to rate games on a scale from 1 (*awful - defies game description*) to 10 (*outstanding - will always enjoy playing*). These ratings are then used to rank games, with {{% game 174430 %}}Gloomhaven{{% /game %}} occupying the top spot since December 2017.
 
-While BGG founder Scott Alden admitted in a recent interview on the excellent [Five Games For Doomsday](https://fivegamesfordoomsday.com/2020/07/06/scott-alden/) [🗄️](https://web.archive.org/web/https://fivegamesfordoomsday.com/2020/07/06/scott-alden/) podcast that he doesn't care all that much about the rankings, gamers around the world certainly do. They would discuss heatedly any movement in the rankings, question why games *X* is up there while game *Y* is missing, and generally criticise the selection for either having *too many* or *not enough* recent releases.
+While BGG founder Scott Alden admitted in a recent interview on the excellent [Five Games For Doomsday](https://5g4d.com/podcasts/scott-alden) [🗄️](https://web.archive.org/web/20201003/https://fivegamesfordoomsday.com/2020/07/06/scott-alden/) podcast that he doesn't care all that much about the rankings, gamers around the world certainly do. They would discuss heatedly any movement in the rankings, question why games *X* is up there while game *Y* is missing, and generally criticise the selection for either having *too many* or *not enough* recent releases.
 
 Reason enough for me to take a closer look at how the rankings work and some of the maths behind it.
 
@@ -66,7 +68,7 @@ Now we should be able to plug in those values for any given game, say {{% game 1
 
 So, there's about 1830 dummy ratings, end of story. Right? Unfortunately, not quite. When computing this formula for different games, the results vary *wildly*, as you can see from this histogram over the results for the same calculation with other games:
 
-{{< img src="num_dummies_hist" alt="Histogram over the number of dummy ratings calculated by explicit formula" >}}
+{{< img src="num_dummies_hist" plate=true alt="Histogram over the number of dummy ratings calculated by explicit formula" >}}
 
 And this plot is even cropped, the results vary from -1.4 million to +810 thousand, though some 90% lie within the above range, with a mean of around 1604 and a median of around 1590.
 
@@ -80,7 +82,7 @@ Let's take a step back here. What we're really trying to achieve here is not fin
 
 What we can do now is fairly simply and quickly compute the rankings for different number of dummy ratings, and pick the value with the highest Spearman correlation. Without further ado, here are the results:
 
-{{< img src="num_dummies_corr" alt="Spearman correlation for different number of dummy ratings" >}}
+{{< img src="num_dummies_corr" plate=true alt="Spearman correlation for different number of dummy ratings" >}}
 
 The best correlation of around 0.996 is achieved with **1488 dummy ratings**. However, it is worth noticing that the changes in the correlation are very, *very* small throughout the range we examined here (1000 to 2500), so let's dig still a little deeper.
 
@@ -164,7 +166,7 @@ The effects of more, but higher dummy ratings seem to almost cancel each other o
 
 ***PS***: You can find the notebook I used to do all the calculations [on Kaggle](https://www.kaggle.com/mshepherd/reverse-engineering-the-boardgamegeek-ranking).
 
-***PPS***: Turns out that [GoDataDriven did almost the same calculation](https://godatadriven.com/blog/reverse-engineering-boardgamegeek/) [🗄️](https://web.archive.org/web/https://godatadriven.com/blog/reverse-engineering-boardgamegeek/) three years ago – even with the same title! Back then, they estimated that BGG added 725 dummy ratings. [Jorge Nieva replicated their analysis](https://www.kaggle.com/jorgenieva/bayes-algorithm) with a more recent dataset, which thankfully yielded a very close match to our result: 1594 dummy ratings.
+***PPS***: Turns out that [GoDataDriven did almost the same calculation](https://xebia.com/blog/reverse-engineering-boardgamegeek/) [🗄️](https://web.archive.org/web/20201003/https://godatadriven.com/blog/reverse-engineering-boardgamegeek/) three years ago – even with the same title! Back then, they estimated that BGG added 725 dummy ratings. [Jorge Nieva replicated their analysis](https://www.kaggle.com/jorgenieva/bayes-algorithm) with a more recent dataset, which thankfully yielded a very close match to our result: 1594 dummy ratings.
 
 [^min-votes]: Throughout this article I only considered games with at least 100 ratings, mostly to ensure that the very long tail of games with few ratings won't unduely skew the results. However, most of the calculations would only change in some negligible decimals when including all games.
 [^jotl]: {{% game 291457 %}}Jaws of the Lion{{% /game %}} is something of an exception here and will undoubtably shoot into the BGG top 10 very soon. In fact, it might be the only game with the potential to unseat {{% game 174430 %}}Gloomhaven{{% /game %}} as the number 1.

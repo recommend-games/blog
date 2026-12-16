@@ -6,6 +6,8 @@ share_img: /posts/world-snooker-champion-2025/elo_timeseries_2020.png
 author: Markus Shepherd
 type: post
 date: 2025-04-19T12:00:00+03:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Snooker
@@ -22,7 +24,7 @@ In the [last article]({{<ref "posts/elo_1/index.md">}}), we looked at how Elo ra
 
 ### Decades of data
 
-So, let's break off and finally calculate some Elo ratings. For this, [snooker.org](https://www.snooker.org/index.asp) kindly provided data of 68,260 matches from 2,163 events contested by 4,212 players, ranging from 1975 till last Wednesday, via their [API](https://api.snooker.org/). I've included as many matches as I could find, regardless of tour, ranking status or eligible player group, as long as they weren't team matches nor had any kind of inconsistency. For Elo calculations, it's important to sequence matches correctly, and some matches in the database weren't correctly labelled, but I did my best to get as clear data as possible. Note that I did not take frame score into account, but only cared about win/loss: since the match is stopped after a player reached the winning score and dead frames aren't played out, the exact scoreline has little bearing on predictions.[^snooker-predictions]
+So, let's break off and finally calculate some Elo ratings. For this, [snooker.org](https://www.snooker.org/index.asp) [🗄️](https://web.archive.org/web/20250419/https://www.snooker.org/index.asp) kindly provided data of 68,260 matches from 2,163 events contested by 4,212 players, ranging from 1975 till last Wednesday, via their [API](https://api.snooker.org/) [🗄️](https://web.archive.org/web/20250419/https://api.snooker.org/). I've included as many matches as I could find, regardless of tour, ranking status or eligible player group, as long as they weren't team matches nor had any kind of inconsistency. For Elo calculations, it's important to sequence matches correctly, and some matches in the database weren't correctly labelled, but I did my best to get as clear data as possible. Note that I did not take frame score into account, but only cared about win/loss: since the match is stopped after a player reached the winning score and dead frames aren't played out, the exact scoreline has little bearing on predictions.[^snooker-predictions]
 
 
 ### How Elo predicts the winners
@@ -77,23 +79,23 @@ It's fun to look back in time and check how players' ratings evolved over time: 
 
 <!-- TODO: Link to full results -->
 
-{{< img src="elo_timeseries_1980" alt="The evolution of the Elo ratings of the best three players of the 1980's" >}}
+{{< img src="elo_timeseries_1980" plate=true alt="The evolution of the Elo ratings of the best three players of the 1980's" >}}
 
 The 1980's we undoubtably Steve Davis' years, who won six world championships. The only way was up for him. It's also noteworthy how teenager Stephen Hendry rose to prominence.
 
-{{< img src="elo_timeseries_1990" alt="The evolution of the Elo ratings of the best three players of the 1990's" >}}
+{{< img src="elo_timeseries_1990" plate=true alt="The evolution of the Elo ratings of the best three players of the 1990's" >}}
 
 Just as Steve Davis dominated the 80's, Stephen Hendry dominated the next decade, winning seven of the ten world championships. The plot also quite clearly shows the change in generations when John Higgins, the first of the "Class of '92", overtook Stephen Hendry in 1998.
 
-{{< img src="elo_timeseries_2000" alt="The evolution of the Elo ratings of the best three players of the 2000's" >}}
+{{< img src="elo_timeseries_2000" plate=true alt="The evolution of the Elo ratings of the best three players of the 2000's" >}}
 
 The first decade in the new millennium was strongly influenced by the other two members of the "Class of '92": Ronnie O'Sullivan and Mark Williams.
 
-{{< img src="elo_timeseries_2010" alt="The evolution of the Elo ratings of the best three players of the 2010's" >}}
+{{< img src="elo_timeseries_2010" plate=true alt="The evolution of the Elo ratings of the best three players of the 2010's" >}}
 
 Maybe the first thing you'll notice in the 2010's is how much more often the ratings change, reflecting a notable increase in tournaments. Mark Selby won three world titles in this decade.
 
-{{< img src="elo_timeseries_2020" alt="The evolution of the Elo ratings of the best three players of the 2020's" >}}
+{{< img src="elo_timeseries_2020" plate=true alt="The evolution of the Elo ratings of the best three players of the 2020's" >}}
 
 Judd Trump won more titles than any other player in recent years, reaching an all time high Elo rating of 837 in February 2021, though notably he's been struggling with the long distances during the World Championship, "only" winning one so far in 2019.
 
@@ -175,7 +177,7 @@ First, we need briefly discuss how to convert those probabilities to odds. Let's
 
 The same basic idea applies to the odds quoted[^odds-quotes] in sport betting: The broker will quote odds like 5, meaning I could win €5 if I bet €1 (for a potential gain of €4). If I believe the event will occur with a 20% probability, my expected payout is exactly 1 – I should only take the bet if my belief in that event is higher (if you must take the bet at all). In other words: in order to convert between probabilities and odds, you just take the reciprocal. E.g., the win probability of 13.14% for John Higgins corresponds to odds of \\(1/0.1314=7.61\\), i.e., I'd expect to make money if someone offered longer odds and might be inclined to take the bet.
 
-So, I've taken a look at [oddschecker.com](https://www.oddschecker.com/snooker/world-championship/winner) [🗄️](https://web.archive.org/web/https://www.oddschecker.com/snooker/world-championship/winner) to see what odds different brokers offer for different players to win the World Championship. These are the odds[^max-and-vig] as offered and how they compare to the odds implied by our simulations:
+So, I've taken a look at [oddschecker.com](https://www.oddschecker.com/snooker/world-championship/winner) [🗄️](https://web.archive.org/web/20250419/https://www.oddschecker.com/snooker/world-championship/winner) to see what odds different brokers offer for different players to win the World Championship. These are the odds[^max-and-vig] as offered and how they compare to the odds implied by our simulations:
 
 | Player            |   Simulation odds |   Betting odds |   Difference |
 |:------------------|------------------:|---------------:|-------------:|
@@ -228,7 +230,7 @@ The next Elo article will finally drill deeper into the often teased nuances of 
 *As always, you can find all the code for the simulations etc from [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/elo).*
 
 
-[^snooker-predictions]: There's a number of different decisions one needs to make for such a system, e.g., what matches to include, how to score them, the ubiquitous choice of \\(K\\), etc. If you want to compare my results with a different approach, take a look at [snooker-predictions.com](https://snooker-predictions.com/rankings.html).
+[^snooker-predictions]: There's a number of different decisions one needs to make for such a system, e.g., what matches to include, how to score them, the ubiquitous choice of \\(K\\), etc. If you want to compare my results with a different approach, take a look at [snooker-predictions.com](https://snooker-predictions.com/rankings.html) [🗄️](https://web.archive.org/web/20250419/https://snooker-predictions.com/rankings.html).
 [^42]: Seriously, it's not a Douglas Adams reference. The maths just worked out that way.
 [^zero-sum]: Because we applied Elo's formula in its simplest form, all updates will be zero-sum, and the overall average Elo rating will stay fixed at 0.
 [^odds-quotes]: There are different ways to quote odds. The one I'm using for this article is called the decimal or European style, which most easily translates to probabilities. The fractional or British style (which is more common in snooker bets for obvious reasons) quotes the potential win as a fraction. E.g., decimal odds of 5.00 would be quoted as 4/1 (or simply 4) in fractional style.

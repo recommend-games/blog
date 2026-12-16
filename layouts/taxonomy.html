@@ -1,0 +1,52 @@
+{{- /*
+  Copied from Beautiful Hugo v5.3.0 (see "Updating Hugo and the theme" in
+  README.md before updating the theme).
+
+  Site override of the theme's taxonomy.html (the index of all tags or all
+  categories). It differs only for categories: their titles from
+  content/categories/<name>/_index.md, in the home page legend's order
+  (weight), where the theme shows the lower-case term in alphabetical order.
+*/ -}}
+{{ define "main" }}
+
+{{ $entries := slice }}
+{{ if eq .Data.Plural "categories" }}
+  {{ range .Pages.ByWeight }}
+    {{ $entries = $entries | append (dict "name" .Title "url" .RelPermalink "count" (len .Pages) "pages" .Pages) }}
+  {{ end }}
+{{ else }}
+  {{ range .Data.Terms.Alphabetical }}
+    {{ $entries = $entries | append (dict "name" .Name "url" .Page.RelPermalink "count" .Count "pages" .Pages) }}
+  {{ end }}
+{{ end }}
+
+<div class="container{{ if .Params.fullWidth }}-fluid{{ end }}" role="main">
+  <div class="row">
+    <div class="{{ cond .Params.fullWidth "col-12" "col-md-10 offset-md-1" }}">
+      {{ with .Content }}
+        <div class="content-section">
+          {{ . }}
+        </div>
+      {{ end }}
+      <div class="terms-list">
+        {{ range $entries }}
+          <div class="terms-item">
+            <div class="terms-item-header">
+              <a href="{{ .url }}">
+                {{ .name }}
+              </a>
+              <span class="terms-item-count">{{ .count }}</span>
+            </div>
+            <div class="terms-item-pages">
+              {{ range $item := .pages }}
+                <a href="{{ $item.RelPermalink }}" class="terms-item-page">{{ $item.Title }}</a>
+              {{ end }}
+            </div>
+          </div>
+        {{ end }}
+      </div>
+    </div>
+  </div>
+</div>
+
+{{ end }}

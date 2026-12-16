@@ -5,6 +5,8 @@ share_img: /posts/high-society/high_society_cover.jpg
 author: Markus Shepherd
 type: post
 date: 2024-02-27T22:37:01+02:00
+categories:
+  - Game studies
 tags:
   - High Society
   - Reiner Knizia
@@ -16,7 +18,7 @@ tags:
   - numpy
 ---
 
-{{% game 220 %}}High Society{{% /game %}} is a classic bidding game by classic designer [Dr Reiner Knizia](https://recommend.games/#/?designer=2), most recently released by [Osprey Games](https://www.ospreypublishing.com/uk/osprey-games/) with a wonderfully classic look:
+{{% game 220 %}}High Society{{% /game %}} is a classic bidding game by classic designer [Dr Reiner Knizia](https://recommend.games/#/?designer=2), most recently released by [Osprey Games](https://www.ospreypublishing.com/uk/osprey-games/) [🗄️](https://web.archive.org/web/20240227/https://www.ospreypublishing.com/uk/osprey-games/) with a wonderfully classic look:
 
 {{< img src="high_society_cover" alt="Cover of High Society" size="600x" >}}
 
@@ -81,7 +83,7 @@ Don't worry if you can't follow the code immediately, I'll admit to playing a bi
 
 If you prefer the visual representation, here's a histogram of the game lengths:
 
-{{< img src="game_lengths" alt="Histogram of game lengths" >}}
+{{< img src="game_lengths" plate=true alt="Histogram of game lengths" >}}
 
 As promised, very short games are extremely rare, whilst long games are in fact the most common. This isn't necessarily what I would have expected when starting to think about this problem. I think there's a pretty good intuition for why this is the case, but it's instructive to examine the distribution from a more theoretic point of view first.
 

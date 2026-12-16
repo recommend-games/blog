@@ -22,6 +22,8 @@ Params:
     - posts
   logo: logo.png
   favicon: favicon.ico
+  # The site hosts its own fonts (static/fonts), so skip the theme's Google Fonts.
+  webFonts: false
   dateFormat: January 2, 2006
   commit: false
   rss: true
@@ -32,18 +34,24 @@ Params:
   socialShare: true
   showRelatedPosts: true
   author:
-    name: Recommend.Games
+    name: Markus Shepherd
+    # Shown next to the name in the byline of posts by this author.
+    avatar: page/about/markus.jpeg
     email: contact@recommend.games
     website: https://recommend.games/
     gitlab: recommend.games
     github: recommend-games
     twitter: recommend_games
+    bluesky: recommend.games
     mastodon: 'tabletop.social/@markus'
     linkedin: markusschepke
-    stackoverflow: users/2634131/markus-shepherd
-    youtube: user/MarkusSchepke
     paypal: mschepke
-    kaggle: mshepherd
+    # Footer icons the theme has no entry for. The icon is a class: the BGG
+    # silhouette is drawn by .ap-icon-bgg in assets/css/custom.css.
+    custom:
+      - href: https://boardgamegeek.com/user/Markus%20Shepherd
+        title: BoardGameGeek
+        icon: ap-icon-bgg
 
 markup:
   goldmark:

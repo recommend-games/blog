@@ -6,13 +6,15 @@ share_img: /posts/elo-ratings-explained/elo_probabilities.png
 author: Markus Shepherd
 type: post
 date: 2025-04-14T23:07:10+03:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Logistic regression
 ---
 
 > Chance in games is like seasoning in food – it's all about the right amount. Just imagine a life without chance, where everything could be planned out strategically. That would get boring over time. In a game, I want to have experiences – I want adventure. A good game is like a miniature life, one where I can make mistakes, enjoy a streak of bad or good luck, and still recover. But you shouldn't be at the mercy of randomness. There should be ways to compensate – like a friend of mine in CATAN, who always complains about his bad luck, prompting others to treat him more kindly and rarely target him with the robber. In the end, he often wins – to everyone's surprise. \
-> — **Klaus Teuber** on the importance of randomness in games in [CATAN-News 1/2000](https://www.catan.de/sites/default/files/2021-11/dl_Catan-News-2000-1.pdf) [🗄️](https://web.archive.org/web/https://www.catan.de/sites/default/files/2021-11/dl_Catan-News-2000-1.pdf)
+> — **Klaus Teuber** on the importance of randomness in games in [CATAN-News 1/2000](https://www.catan.de/sites/default/files/2021-11/dl_Catan-News-2000-1.pdf) [🗄️](https://web.archive.org/web/20250414/https://www.catan.de/sites/default/files/2021-11/dl_Catan-News-2000-1.pdf)
 
 The balance between luck and skill in games can sometimes feel like a magic trick: as the winner, you might attribute your victory to your great skills, whilst as the loser, you can blame your misfortune on unlucky dice rolls. Striking that balance right will have a major impact on the target audience of a game: if a game is totally random and offers no meaningful choices, it won't be interesting for anyone above a certain age (I'm still waiting for my kids to outgrow that phase 😅); if its learning curve is too steep, the upfront investment of navigating the strategic depths might put off many people who have an overflowing shelf of shame waiting to be played.
 
@@ -22,7 +24,7 @@ But how can we quantify luck and skills in games? It's a vast and deep topic –
 - Finding opponents who match your skill level: If you were to play chess against Magnus Carlsen, you'd be crushed in no time and neither one of you would particularly enjoy the experience, nor would you learn anything from such a match. Many games are most fun if all players around the table are at a somewhat comparable level.
 - Showing off your skill level: People do love a good ranking – once we've put a number on your skills, we can rank them and "objectively" determine who is the best. 🤓
 
-Perhaps the best known and most widely adopted way to measure skills in games is the **Elo rating**, developed by and named[^no-acronym] after Arpad Elo, a Hungarian-American physics professor. As an avid chess player, Elo devised the system on behalf of the United States Chess Federation (USCF). The ideas behind it are very general though, and it has been adapted for other games, sports and online platforms such as [Board Game Arena](https://boardgamearena.com/). Reason enough for us to study and understand it.
+Perhaps the best known and most widely adopted way to measure skills in games is the **Elo rating**, developed by and named[^no-acronym] after Arpad Elo, a Hungarian-American physics professor. As an avid chess player, Elo devised the system on behalf of the United States Chess Federation (USCF). The ideas behind it are very general though, and it has been adapted for other games, sports and online platforms such as [Board Game Arena](https://boardgamearena.com/) [🗄️](https://web.archive.org/web/20250414/https://boardgamearena.com/). Reason enough for us to study and understand it.
 
 
 ## How Elo turns match results into skill ratings
@@ -40,7 +42,7 @@ Let's make this more concrete with formulae. Assume we have players *A* and *B* 
 
 If you've never seen a formula like this, it's probably a lot to digest. Notice how the important part about the ratings is just their difference \\(r_A-r_B\\), so we can consider that rating difference as the single input variable. As the saying goes, a picture is worth a thousand words, so here's the plot of that function:
 
-{{< img src="elo_probabilities" alt="A plot of the win probabilities depending on the rating differences" >}}
+{{< img src="elo_probabilities" plate=true alt="A plot of the win probabilities depending on the rating differences" >}}
 
 It's also instructive to get a feeling of how rating differences translate into winning probabilities by plugging in some values into the formula:
 
@@ -88,7 +90,7 @@ The most basic, but perhaps still most powerful tool at a machine learning pract
 
 where \\(\lambda>0\\). For \\(\lambda=1\\), this function is better known as a *sigmoid* and looks like this:
 
-{{< img src="sigmoid" alt="A plot of the sigmoid function" >}}
+{{< img src="sigmoid" plate=true alt="A plot of the sigmoid function" >}}
 
 That plot should look familiar to you from the Elo probabilities. That's because you'll recover our formula for \\(p_A\\) from above if you plug in \\(x=r_A-r_B\\) and \\(\lambda=\ln 10 / 400\\), so in a way, we're using logistic regression to predict player *A*'s win probability from the rating difference.
 

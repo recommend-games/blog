@@ -6,6 +6,8 @@ share_img: /posts/pytorch-recommendation-engine/heroku_memory.png
 author: Markus Shepherd
 type: post
 date: 2026-09-21T20:00:00+03:00
+categories:
+  - Behind the scenes
 tags:
   - Announcement
   - Recommend.Games
@@ -40,7 +42,7 @@ Recommend.Games runs on a small server, and for a long time the model simply did
 
 Here's the moment it went out, just before 6 PM:
 
-{{< img src="heroku_memory" alt="Heroku memory usage through the afternoon, running above the quota line all day and dropping below it right after the redeploy" >}}
+{{< img src="heroku_memory" plate=true alt="Heroku memory usage through the afternoon, running above the quota line all day and dropping below it right after the redeploy" >}}
 
 That dashed red line is the limit we're meant to stay under. As of this evening, we finally are.
 
@@ -50,7 +52,7 @@ Turi Create was the reason the server sat on Python 3.8 for five years – nothi
 
 ## Thank you
 
-Since 18 September the new model has been in the hands of a handful of people from the [5G4D](https://5g4d.com/) Discord, who beta tested it before it went anywhere near the live site. Thank you.
+Since 18 September the new model has been in the hands of a handful of people from the [5G4D](https://5g4d.com/) [🗄️](https://web.archive.org/web/20260921/https://5g4d.com/) Discord, who beta tested it before it went anywhere near the live site. Thank you.
 
 ## More to come
 

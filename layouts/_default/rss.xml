@@ -1,3 +1,6 @@
+{{- /* Hugo's embedded RSS template with .Content instead of .Summary in
+       <description>, so feeds carry full posts. Compare it with the new
+       embedded template on every Hugo update (see README.md). */ -}}
 {{- /* Deprecate site.Author.email in favor of site.Params.author.email */}}
 {{- $authorEmail := "" }}
 {{- with site.Params.author }}

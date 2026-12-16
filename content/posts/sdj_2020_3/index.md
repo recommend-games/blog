@@ -5,6 +5,8 @@ share_img: /posts/and-the-spiel-des-jahres-2020-goes-to-part-3/sdj-2020.png
 author: Markus Shepherd
 type: post
 date: 2020-07-18T10:15:00+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - Spiel des Jahres
@@ -31,23 +33,23 @@ tags:
 bgg_data: true
 ---
 
-{{% color "#E30613" %}}***Spiel des Jahres***{{% /color %}} and {{% color "#193F4A" %}}***Kennerspiel des Jahres***{{% /color %}} winners are due to be announced on Monday, July 20. I promised [last time]({{<ref "posts/sdj_2020_2/index.md">}}) I'd be back with more detailed analyses and predictions. So here we go!
+{{% sdj %}}Spiel des Jahres{{% /sdj %}} and {{% kdj %}}Kennerspiel des Jahres{{% /kdj %}} winners are due to be announced on Monday, July 20. I promised [last time]({{<ref "posts/sdj_2020_2/index.md">}}) I'd be back with more detailed analyses and predictions. So here we go!
 
 Out of hundreds of games published in 2019 and 2020, the jury selected a total of fifteen games they recommend, six of which they nominated for the two main awards. But who is the favourite? Who is the dark horse? Let's find out!
 
 
-## {{% color "#E30613" %}}*Spiel*{{% /color %}} or {{% color "#193F4A" %}}*Kennerspiel*{{% /color %}}?
+## {{% sdj %}}Spiel{{% /sdj %}} or {{% kdj %}}Kennerspiel{{% /kdj %}}?
 
-One of the main conclusions of my [original article]({{<ref "posts/sdj_2020/index.md">}}) was that {{% color "#E30613" %}}***Spiel des Jahres***{{% /color %}} winners tend to be ever lighter and faster. Concretely, no red meeple was pinned on a game whose complexity exceeded **2** on BoardGameGeek's complexity scale (*medium light*) since 2012, so I drew a hard line and claimed that no game would be nominated if it broke that pattern.
+One of the main conclusions of my [original article]({{<ref "posts/sdj_2020/index.md">}}) was that {{% sdj %}}Spiel des Jahres{{% /sdj %}} winners tend to be ever lighter and faster. Concretely, no red meeple was pinned on a game whose complexity exceeded **2** on BoardGameGeek's complexity scale (*medium light*) since 2012, so I drew a hard line and claimed that no game would be nominated if it broke that pattern.
 
 I was wrong.
 
-Out of the six nominees, four could have been nominated for either award. Jury member [Udo Bartsch wrote an interesting article](https://www.spiel-des-jahres.de/rot-oder-anthrazit-spiele-im-grenzbereich/) [🗄️](https://web.archive.org/web/https://www.spiel-des-jahres.de/rot-oder-anthrazit-spiele-im-grenzbereich/) explaining why the jury decided one way or another. I think the main takeaway is that BGG's complexity rating is just too crude a measure. To their credit, they admit as much and only make a [half-hearted attempt](https://boardgamegeek.com/wiki/page/Weight) in defining what they even mean by weight or complexity. In essence, the tension lies between how hard it is to *learn* a game vs how hard it is to *master* it.[^bga] The ancient game of {{% game 188 %}}Go{{% /game %}} provides an excellent example: while the rules are very quickly explained, playing the game *well* easily fills a lifetime. Consequently, the complexity ratings spread over the whole scale from 1 through 5.
+Out of the six nominees, four could have been nominated for either award. Jury member [Udo Bartsch wrote an interesting article](https://www.spiel-des-jahres.de/rot-oder-anthrazit-spiele-im-grenzbereich/) [🗄️](https://web.archive.org/web/20200718/https://www.spiel-des-jahres.de/rot-oder-anthrazit-spiele-im-grenzbereich/) explaining why the jury decided one way or another. I think the main takeaway is that BGG's complexity rating is just too crude a measure. To their credit, they admit as much and only make a [half-hearted attempt](https://boardgamegeek.com/wiki/page/Weight) in defining what they even mean by weight or complexity. In essence, the tension lies between how hard it is to *learn* a game vs how hard it is to *master* it.[^bga] The ancient game of {{% game 188 %}}Go{{% /game %}} provides an excellent example: while the rules are very quickly explained, playing the game *well* easily fills a lifetime. Consequently, the complexity ratings spread over the whole scale from 1 through 5.
 
-Back in 2020, we still are no closer to quantifying what games qualify for {{% color "#E30613" %}}***Spiel des Jahres***{{% /color %}} or {{% color "#193F4A" %}}***Kennerspiel***{{% /color %}}. According to Udo Bartsch, it's about the barrier that needs to be taken to immerse oneself in the experience. It's about that *Aha!* moment when the penny finally drops and the game behind all the cardboard shines through. I'm not sure we'll ever find an objective measure for that.
+Back in 2020, we still are no closer to quantifying what games qualify for {{% sdj %}}Spiel des Jahres{{% /sdj %}} or {{% kdj %}}Kennerspiel{{% /kdj %}}. According to Udo Bartsch, it's about the barrier that needs to be taken to immerse oneself in the experience. It's about that *Aha!* moment when the penny finally drops and the game behind all the cardboard shines through. I'm not sure we'll ever find an objective measure for that.
 
 
-## Nominated for {{% color "#E30613" %}}*Spiel des Jahres*{{% /color %}}
+## Nominated for {{% sdj %}}Spiel des Jahres{{% /sdj %}}
 
 {{< img src="sdj-2020" size="x300" alt="Spiel des Jahres 2020" >}}
 
@@ -67,7 +69,7 @@ I already introduced the nominees in the [previous article]({{<ref "posts/sdj_20
 
 #### Cons
 
-* Still very complex (**2.14**) for a {{% color "#E30613" %}}***Spiel des Jahres***{{% /color %}}.
+* Still very complex (**2.14**) for a {{% sdj %}}Spiel des Jahres{{% /sdj %}}.
 * That's it, really…
 
 
@@ -83,7 +85,7 @@ I already introduced the nominees in the [previous article]({{<ref "posts/sdj_20
 #### Cons
 
 * Fairly abstract.
-* On the heavy side of {{% color "#E30613" %}}***Spiel des Jahres***{{% /color %}}.
+* On the heavy side of {{% sdj %}}Spiel des Jahres{{% /sdj %}}.
 
 
 ### {{% game 284108 %}}Pictures{{% /game %}}
@@ -93,7 +95,7 @@ I already introduced the nominees in the [previous article]({{<ref "posts/sdj_20
 #### Pros
 
 * Super simple and quick.
-* Typical {{% color "#E30613" %}}***Spiel des Jahres***{{% /color %}} material.
+* Typical {{% sdj %}}Spiel des Jahres{{% /sdj %}} material.
 * Highly recommended to the [`S_d_J` bot](https://recommend.games/#/?yearMin=2019&yearMax=2020&playerCount=3&playerCountType=box&playTime=60&playTimeType=max&playerAge=14&playerAgeType=box&complexityMin=1&complexityMax=2.5&for=S_d_J) *sometimes* – the recommendations tend to be rather volatile.
 
 #### Cons
@@ -107,7 +109,7 @@ I already introduced the nominees in the [previous article]({{<ref "posts/sdj_20
 Honestly, the numbers don't yield any clear favourite. If I had to make a guess, I'd still put my money on the quick and simple {{% game 284108 %}}Pictures{{% /game %}} ahead of the legacy game {{% game 295486 %}}My City{{% /game %}}, with the abstract {{% game 284435 %}}Nova Luna{{% /game %}} further behind. But overall, the field really seems open. We'll know more on Monday!
 
 
-## Nominated for {{% color "#193F4A" %}}*Kennerspiel des Jahres*{{% /color %}}
+## Nominated for {{% kdj %}}Kennerspiel des Jahres{{% /kdj %}}
 
 {{< img src="ksdj-2020" size="x300" alt="Kennerspiel des Jahres 2020" >}}
 
@@ -124,7 +126,7 @@ Same procedure, let's assess each game's chances of winning the award!
 
 #### Cons
 
-* It might not have enough meat for a {{% color "#193F4A" %}}***Kennerspiel***{{% /color %}} in the end.
+* It might not have enough meat for a {{% kdj %}}Kennerspiel{{% /kdj %}} in the end.
 * While there are lots of positive opinions, none seem to be *excited*.
 
 
@@ -162,6 +164,6 @@ Same procedure, let's assess each game's chances of winning the award!
 
 Hands down, {{% game 284083 %}}The Crew{{% /game %}} is the high favourite, and any other outcome would be a big surprise. This game seems to appeal to reviewers, the community, and the wider market alike. {{% game 263918 %}}Cartographers{{% /game %}} just doesn't have the same pull, and {{% game 245655 %}}King's Dilemma{{% /game %}} seems too specific for an award that's supposed to reach hundreds of thousands of German *average* gamers.
 
-I hope you're as excited as I am about Monday's announcements. We'll be back with the [final conclusions]({{<ref "posts/sdj_2020_4/index.md">}}) for {{% color "#E30613" %}}***Spiel des Jahres 2020***{{% /color %}}!
+I hope you're as excited as I am about Monday's announcements. We'll be back with the [final conclusions]({{<ref "posts/sdj_2020_4/index.md">}}) for {{% sdj %}}Spiel des Jahres 2020{{% /sdj %}}!
 
-[^bga]: This is one of the many things the BoardGameGeek competitor [Board Game Atlas](https://www.boardgameatlas.com/) gets right: they measure both *learning* and *strategy* complexity.
+[^bga]: This is one of the many things the BoardGameGeek competitor [Board Game Atlas](https://www.boardgameatlas.com/) [🗄️](https://web.archive.org/web/20200718/https://www.boardgameatlas.com/) gets right: they measure both *learning* and *strategy* complexity.

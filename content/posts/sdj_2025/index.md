@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2025-predictions/sdj-all.webp
 author: Markus Shepherd
 type: post
 date: 2025-05-17T00:05:57+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2025

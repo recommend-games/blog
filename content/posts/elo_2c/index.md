@@ -6,6 +6,8 @@ share_img: /posts/world-cup-2026/title_probabilities_share.png
 author: Markus Shepherd
 type: post
 date: 2026-06-11T12:00:00+03:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Football
@@ -72,7 +74,7 @@ That, plus a host bonus of +100 Elo whenever a host plays in its own country, is
 
 ## Who's on top? Current Elo and the draw
 
-Here is the snapshot we're starting from. All Elo ratings are from [eloratings.net](https://eloratings.net/) on 2026-06-10 – one day before the opener.[^elo-source]
+Here is the snapshot we're starting from. All Elo ratings are from [eloratings.net](https://eloratings.net/) [🗄️](https://web.archive.org/web/20260611/https://eloratings.net/) on 2026-06-10 – one day before the opener.[^elo-source]
 
 | Rank | Team        | Group |   Elo | FIFA rank |
 |-----:|:------------|:-----:|------:|----------:|
@@ -97,7 +99,7 @@ A few things to notice before any tournament is simulated:
 
 The full picture of group qualification looks like this:
 
-{{< img src="group_qualification_heatmap" alt="Heatmap of group-qualification probabilities for all 48 teams, arranged by group" >}}
+{{< img src="group_qualification_heatmap" plate=true alt="Heatmap of group-qualification probabilities for all 48 teams, arranged by group" >}}
 
 Most groups have a familiar shape – two strong teams comfortably through, two weak ones mostly out. **Group B** stands out for being a coin-flip: 🇨🇭 Switzerland (98.4% to qualify) and 🇨🇦 Canada (98.4%) are essentially indistinguishable, with 🇨🇦 Canada's home boost wiping out a 100-point Elo deficit. **Group D** is the closest thing to chaos: 🇹🇷 Turkey, 🇵🇾 Paraguay, the 🇺🇸 United States and 🇦🇺 Australia are all between 53% and 86% to qualify, with 🇺🇸 USA's host bonus pulling them above where their raw Elo would put them.[^group-d]
 
@@ -108,11 +110,11 @@ Most groups have a familiar shape – two strong teams comfortably through, two 
 
 Now we let the bracket actually play – literally. Each frame below is a batch of simulated tournaments: the knockout bracket freezes into its most likely shape while the title-win counter piles up, and after ten million runs it settles on 🇪🇸 Spain.
 
-{{< video src="bracket_and_counter" alt="Animation of ten million simulated tournaments – the knockout bracket freezing into the predicted average while the title-win counter fills in, settling on Spain" >}}
+{{< animation src="bracket_and_counter" alt="Animation of ten million simulated tournaments – the knockout bracket freezing into the predicted average while the title-win counter fills in, settling on Spain" >}}
 
 Here are the top fifteen teams by simulated title probability – the headline answer to "who wins the World Cup?":
 
-{{< img src="title_probabilities" alt="Horizontal bar chart of the top 15 teams by simulated title probability, led by 🇪🇸 Spain at 35.3%" >}}
+{{< img src="title_probabilities" plate=true alt="Horizontal bar chart of the top 15 teams by simulated title probability, led by 🇪🇸 Spain at 35.3%" >}}
 
 And the same fifteen in numbers, with the implied decimal odds alongside:
 
@@ -140,7 +142,7 @@ And the same fifteen in numbers, with the implied decimal odds alongside:
 
 The same simulation also has things to say about who got lucky in the draw. Compare each team's Elo rank against its title-probability rank:
 
-{{< img src="draw_luck" alt="Scatter plot of Elo rank against simulated title probability rank, with off-diagonal teams labelled" >}}
+{{< img src="draw_luck" plate=true alt="Scatter plot of Elo rank against simulated title probability rank, with off-diagonal teams labelled" >}}
 
 Most teams sit on the diagonal – the draw doesn't help or hurt them much. The visible movers, in roughly descending order of effect: **🇲🇽 Mexico** jumps two spots, from 18th by Elo to 16th by title probability, on the back of the +100 host bonus and a friendly Group A. **🇹🇷 Turkey** and **🇯🇵 Japan** also climb thanks to favourable bracket positions. On the other side, **🇦🇹 Austria** and **🇩🇿 Algeria** drop three spots each by sharing a group with 🇦🇷 Argentina, and **🇭🇷 Croatia** and **🇺🇾 Uruguay** give back a couple of places by sharing groups with 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England and 🇪🇸 Spain respectively – the strongest teams in their halves of the bracket.
 
@@ -182,7 +184,7 @@ Here is the comparison for the top twelve teams. "Edge (pp)" is `model − marke
 
 And the picture, plotted log-log so the disagreements are easier to see:
 
-{{< img src="market_vs_model" alt="Log-log scatter of model versus Polymarket title probabilities, with the diagonal marked and the biggest disagreements labelled" >}}
+{{< img src="market_vs_model" plate=true alt="Log-log scatter of model versus Polymarket title probabilities, with the diagonal marked and the biggest disagreements labelled" >}}
 
 The headline disagreement is enormous. **The market has 🇪🇸 Spain and 🇫🇷 France as near-co-favourites at 16.0% and 15.6%, with 🇦🇷 Argentina fifth at 8.3%.** The model has 🇪🇸 Spain at 35.3% and 🇦🇷 Argentina at 23.0% – both more than double what Polymarket is paying. If the model is right, those are by some distance the two best-value bets in the tournament. If the market is right, the model has badly overestimated two specific sides.
 
@@ -209,7 +211,7 @@ If the model holds up I'll come back in seven weeks for a *did we get it right?*
 [^combinations]: This number comes from the number of possible combinations, calculated via the good old binomial coefficient: \\({12 \choose 8} = \frac{12!}{8! \cdot 4!} = 495\\). I'm glad you've asked.
 [^poisson-choice]: A more sophisticated model would let the two lambdas vary independently (a so-called bivariate Poisson, or a Dixon-Coles correction for the empirically thin draw shoulders). I've deliberately kept v1 honest about its limits – one tunable parameter, one Elo input and no team-specific attack/defence ratings.
 [^tiebreaks]: FIFA's full procedure also includes a fair-play / conduct score before falling back to FIFA rank, which the simulator deliberately doesn't model – yellow- and red-card counts aren't an Elo-derivable quantity.
-[^elo-source]: [eloratings.net](https://eloratings.net/) maintains the established World Football Elo Ratings, updated after every international match. The simulator freezes the snapshot at 2026-06-10 20:33 UTC so that results from inside the tournament can't quietly feed back into the forecast mid-run.
+[^elo-source]: [eloratings.net](https://eloratings.net/) [🗄️](https://web.archive.org/web/20260611/https://eloratings.net/) maintains the established World Football Elo Ratings, updated after every international match. The simulator freezes the snapshot at 2026-06-10 20:33 UTC so that results from inside the tournament can't quietly feed back into the forecast mid-run.
 [^group-d]: Group D is also the group where the model's biggest *home* effect lives: without the +100 Elo bonus, the 🇺🇸 United States would be a long way behind 🇹🇷 Turkey and 🇵🇾 Paraguay for qualification rather than essentially tied. The bonus doesn't carry into the knockouts, though – so even a 🇺🇸 USA win in Group D leaves them up against 🇪🇸 Spain's half of the bracket with a vanilla 1726 Elo.
 [^market-snap]: Polymarket prices change minute by minute; the comparison is a single snapshot taken just before the tournament started. By the time you read this, the numbers will already have drifted – 🇪🇸 Spain in particular will be priced very differently after match one, regardless of what happens in it.
 [^vig-and-odds]: Decimal odds quote the total return per unit stake including the stake, so fair odds for probability \\(p\\) are exactly \\(1/p\\). If you sum the market-implied probabilities across all 48 contracts, you'll get slightly more than 100% – the overround is how the market makes a living. Polymarket's overround on this market is about 3%; a typical sportsbook is closer to 5–8%. Either way: the house always wins.

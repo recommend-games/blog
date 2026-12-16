@@ -1,0 +1,58 @@
+{{- /*
+  Copied from Beautiful Hugo v5.3.0 (see "Updating Hugo and the theme" in
+  README.md before updating the theme).
+
+  Site override of the theme's nav.html. Differences from the theme:
+  - the bar is sticky-top instead of fixed-top, so nothing needs to pad the
+    page below it;
+  - the brand is the logo and the site title, and there is no round avatar
+    under the bar;
+  - the language switcher and the Google search modal are gone (the site
+    uses neither).
+  The ids of the buttons stay as in the theme, because the theme's main.js
+  and toc.js look them up.
+*/ -}}
+{{- $searchProvider := partial "search-provider.html" . -}}
+{{- $togglerLeft := eq (.Site.Params.mobileMenuPosition | default "right") "left" -}}
+<nav class="navbar navbar-expand-md navbar-light navbar-custom sticky-top{{ if $togglerLeft }} navbar-toggler-left{{ end }}" aria-label="Main">
+  <div class="container-fluid ap-nav-inner">
+    {{ if $togglerLeft }}{{ partial "nav-toggler.html" . }}{{ end }}
+    <a class="navbar-brand ap-brand" href="{{ "" | relLangURL }}">
+      {{- with .Site.Params.logo }}<img class="ap-logo" src="{{ strings.TrimPrefix "/" . | relURL }}" alt="" width="30" height="30">{{ end -}}
+      <span>{{ .Site.Params.homeTitle | default .Site.Title }}</span>
+    </a>
+    <div class="d-flex align-items-center ap-nav-tools">
+      {{ if ne ($.Param "toc") false }}
+      {{ $tocState := partial "func/toc-state.html" . }}
+      {{ if or $tocState.hasToc $tocState.hasListPages }}
+      <button class="theme-toggle" id="toc-toggle" aria-controls="toc-panel" aria-expanded="false" aria-label="{{ i18n "tocLabel" | default "Table of Contents" }}" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ i18n "tocLabel" | default "Table of Contents" }}">
+        <span class="fas fa-list"></span>
+      </button>
+      {{ end }}
+      {{ end }}
+      {{ if eq ($.Param "colorScheme" | default "auto") "auto" }}
+      <button class="theme-toggle" id="theme-toggle" aria-label="{{ i18n "themeToggleLabel" }}" data-bs-toggle="tooltip" data-bs-placement="bottom" data-tooltip-auto="{{ i18n "themeTooltipAuto" }}" data-tooltip-light="{{ i18n "themeTooltipLight" }}" data-tooltip-dark="{{ i18n "themeTooltipDark" }}" title="{{ i18n "themeTooltipAuto" }}">
+        <span class="fas fa-circle-half-stroke" id="theme-icon-auto"></span>
+        <span class="fas fa-sun" id="theme-icon-light" style="display: none;"></span>
+        <span class="fas fa-moon" id="theme-icon-dark" style="display: none;"></span>
+      </button>
+      {{ end }}
+      {{ if ne $searchProvider "none" }}
+      <button class="theme-toggle" id="search-toggle" aria-label="{{ i18n "searchToggleLabel" | default "Search" }}" data-bs-toggle="tooltip" data-bs-placement="bottom" title="{{ i18n "searchToggleLabel" | default "Search" }}">
+        <span class="fas fa-magnifying-glass"></span>
+      </button>
+      {{ end }}
+      {{ if not $togglerLeft }}{{ partial "nav-toggler.html" . }}{{ end }}
+    </div>
+
+    <div class="collapse navbar-collapse" id="main-navbar">
+      <ul class="navbar-nav ms-auto">
+        {{ partialCached "nav-menu.html" . .Language.Lang }}
+      </ul>
+      {{ partial "nav_custom.html" . }}
+    </div>
+  </div>
+</nav>
+
+<!-- Navbar Search Overlay -->
+{{ partialCached "nav-search.html" . .Language.Lang }}

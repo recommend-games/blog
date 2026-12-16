@@ -5,6 +5,8 @@ share_img: /posts/recommend-games-ranking/history_crop.png
 author: Markus Shepherd
 type: post
 date: 2022-02-22T22:02:22+02:00
+categories:
+  - BGG data
 tags:
   - news
   - ranking
@@ -23,7 +25,7 @@ Recommendations are based on a technique known as collaborative filtering. Basic
 
 So, why change this and create a new ranking? There's a number of problems with the old ranking. For one, it's really swingy.[^stochastic] Seriously, just take a look at the [history](https://recommend.games/#/history/fac):[^smoothed]
 
-[{{< img src="history_crop" size="x300" alt="Ancient history" >}}](history_full.png)
+[{{< img src="history_crop" plate=true size="x300" alt="Ancient history" >}}](history_full.png)
 
 Maybe more importantly, the exact algorithm to determine those recommendations for new users is extremely obscure. There's been a [long-standing ticket](https://gitlab.com/recommend.games/board-game-recommender/-/issues/38) to find out what's going on. The answer isn't documented anywhere, but you can find it somewhere in [these lines of code](https://github.com/apple/turicreate/blob/30eced4508bf86c4c59a1fef96bd0b23363db283/src/toolkits/recsys/models/itemcf.cpp#L194). Let me know if you can make sense of them, I've simply given up at some point.
 
@@ -31,7 +33,7 @@ Instead, I wanted to create a new ranking which I can at least explain. So here 
 
 **The basic idea is to calculate the recommended games for all users, and then average those rankings. Those averages would become the Recommend.Games rankings.**
 
-That sounds simple and intuitive, but, as the saying goes, the devil is in the details. For starters, there are over 100,000 games in the BoardGameGeek database, and [over 400,000 users](https://twitter.com/recommend_games/status/1498184269402980355) with at least one rated game. Calculating *all recommendations* for *all users* would therefore mean over 40 billion user–game pairs. That's a lot. 😅 But really, we don't care if a game is the 1,000th, 10,000th or 100,000th highest rated game. Instead, we only recommend the top 100 games for each user. The highest game on that list receives 100 points, the next 99, and so on, until the 100th game receives a single point from that user. All other games will be awarded 0 points. The we can simply average those points across all users, and voilà, those scores become the R.G rankings. 🤩
+That sounds simple and intuitive, but, as the saying goes, the devil is in the details. For starters, there are over 100,000 games in the BoardGameGeek database, and [over 400,000 users](https://x.com/recommend_games/status/1498184269402980355) [🗄️](https://web.archive.org/web/20220222/https://twitter.com/recommend_games/status/1498184269402980355) with at least one rated game. Calculating *all recommendations* for *all users* would therefore mean over 40 billion user–game pairs. That's a lot. 😅 But really, we don't care if a game is the 1,000th, 10,000th or 100,000th highest rated game. Instead, we only recommend the top 100 games for each user. The highest game on that list receives 100 points, the next 99, and so on, until the 100th game receives a single point from that user. All other games will be awarded 0 points. The we can simply average those points across all users, and voilà, those scores become the R.G rankings. 🤩
 
 … Except that's still not the whole story. I wasn't happy about the idea of a user who fifteen years ago left a single rating being equally important as someone who played and rated hundreds of board games over two decades of BGG history. That's why I tried to model the "trust" we should put in different users' ratings. The idea here would be that we should trust a user's rating more if two things are true:
 
@@ -42,7 +44,7 @@ For the first point we count each calendar month that the user was active on BGG
 
 The second point is a little trickier. Mathematically speaking, we want to assess how closely a user's ratings follow a normal distribution. There are a couple of neat statistical tests that do that, the one that's considered best is the [Shapiro–Wilk test](https://en.wikipedia.org/wiki/Shapiro%E2%80%93Wilk_test). What we care about is a number between 0 and 1 that somehow measures how much a user's rating distribution resembles a bell. Take, for instance, Tom Vasel's ratings. He clearly users a nice spread for his ratings:
 
-{{< img src="tomvasel" size="x300" alt="Tom Vasel's ratings" >}}
+{{< img src="tomvasel" plate=true size="x300" alt="Tom Vasel's ratings" >}}
 
 If on the other hand a user only ever rates games with a 10, never any other score, their factor would be 0, and again, they wouldn't take part in the R.G rankings calculations.
 

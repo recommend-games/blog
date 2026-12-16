@@ -6,6 +6,8 @@ share_img: /posts/world-cup-2026-knockouts/knockout_bracket_share.png
 author: Markus Shepherd
 type: post
 date: 2026-06-28T15:45:11+03:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Football
@@ -50,7 +52,7 @@ There's no single lesson here beyond the obvious one the [snooker write-ups]({{<
 
 The group stage is done, so instead of simulating 72 matches and then the knockouts, the engine only needs to simulate forward from the Round of 32 – much like the [snooker simulations]({{<ref "posts/elo_2b/index.md">}}) that always started from a fixed draw.
 
-{{< video src="bracket_and_counter" alt="Animation of the simulated brackets freezing into the predicted average while the title-win counter fills in" >}}
+{{< animation src="bracket_and_counter" alt="Animation of the simulated brackets freezing into the predicted average while the title-win counter fills in" >}}
 
 Here is the left-hand panel of that animation, frozen for inspection:
 
@@ -96,7 +98,7 @@ Both did. They're converging.[^vig-and-odds]
 
 And the same picture plotted log-log, so the disagreements stand out:
 
-{{< img src="market_vs_model" alt="Log-log scatter of conditional model versus Polymarket title probabilities, with the diagonal marked and the biggest disagreements labelled" >}}
+{{< img src="market_vs_model" plate=true alt="Log-log scatter of conditional model versus Polymarket title probabilities, with the diagonal marked and the biggest disagreements labelled" >}}
 
 The most famous edge – 🇪🇸 Spain's +19.3pp – has shrunk to +14.2pp. Not because the model held firm while the market caught up: both moved. The model cooled on 🇪🇸 Spain (35.3% → 24.7%); the market went further still (16.0% → 10.5%). 🇦🇷 Argentina is the mirror: here the market did the catching up. Polymarket nearly tripled their implied chance from 8.3% to 22.0% while the model climbed more modestly (23.0% → 31.8%), narrowing the gap from +14.7pp to +9.8pp – but leaving 🇦🇷 Argentina as the clearest model-vs-market disagreement that remains.
 
@@ -144,6 +146,6 @@ Extra time is up. I said in [part 2c]({{<ref "posts/elo_2c/index.md">}}) I'd be 
 *All the code, data snapshots and figures for this article live on [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/world_cup_2026).*
 
 [^austria-incentive]: 🇩🇿 Algeria's incentive was simply to avoid winning – a draw was perfectly optimal. 🇦🇹 Austria's position was potentially even more perverse. Had 🇺🇿 Uzbekistan and 🇨🇩 Congo drawn in Group K, that group's third-placed team would have finished with just two points; 🇦🇹 Austria's three pre-match points would then have guaranteed them a top-eight finish among all third-placed teams even after a one-goal defeat – lose by two and they might have been out. In that scenario, losing by a single goal was 🇦🇹 Austria's rational play: hand 🇩🇿 Algeria the runner-up slot (and 🇪🇸 Spain), and collect 🇨🇭 Switzerland instead. A competition worth billions had written rules under which conceding goals on purpose was the winning strategy – good game design makes sure such scenarios cannot arise.
-[^elo-source]: As before, ratings come from [eloratings.net](https://eloratings.net/), the established World Football Elo Ratings, refreshed after every international. The snapshot used for this article was taken at 2026-06-28T05:00:05Z.
+[^elo-source]: As before, ratings come from [eloratings.net](https://eloratings.net/) [🗄️](https://web.archive.org/web/20260628/https://eloratings.net/), the established World Football Elo Ratings, refreshed after every international. The snapshot used for this article was taken at 2026-06-28T05:00:05Z.
 [^vig-and-odds]: Decimal odds quote the total return per unit stake including the stake, so fair odds for probability \\(p\\) are exactly \\(1/p\\). Summed across all 48 contracts the market-implied probabilities exceed 100% – the overround is the house's cut. Polymarket's is about 3%; a typical sportsbook is closer to 5–8%. The house always wins.
 [^blowout-data]: Blow-out rates are computed from the [martj42 international-results dataset](https://github.com/martj42/international_results), taking each 32-team World Cup's group stage to be its first 48 matches (8 groups of 4). The 2026 figure is over all 72 group matches.

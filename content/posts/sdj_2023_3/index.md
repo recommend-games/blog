@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2023-predictions-part-2/sdj-all.webp
 author: Markus Shepherd
 type: post
 date: 2023-07-13T15:32:50+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2023
