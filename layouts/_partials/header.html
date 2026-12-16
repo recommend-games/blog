@@ -1,0 +1,95 @@
+{{- /*
+  Site override of the theme's header.html, one header per kind of page:
+  - home: the masthead (logo, wordmark, tagline and the topic legend);
+  - posts: topic, title, subtitle and a line with author, date and
+    reading time;
+  - other pages (About, Donations): title and subtitle;
+  - the tag index: the title;
+  - sections and tag pages: the kind, the title and the number of posts.
+  The theme's big header images (bigimg) are not supported: the site does
+  not use them.
+*/ -}}
+{{- $isPost := and .IsPage (in (partial "func/main-sections.html" .) .Type) -}}
+{{- $colClass := cond .Params.fullWidth "col-12" "col-md-10 offset-md-1" -}}
+{{- if .IsHome }}
+<header class="ap-wrap ap-masthead">
+  <div class="ap-masthead-brand">
+    {{- with .Site.Params.logo }}
+    <img class="ap-masthead-logo ap-logo" src="{{ strings.TrimPrefix "/" . | relURL }}" alt="" width="96" height="96">
+    {{- end }}
+    {{- /* The wordmark splits "Analysis Paralysis" so that the two "alysis"
+           line up; the hidden span gives the plain title to screen readers. */}}
+    <h1 class="ap-wordmark">
+      <span class="visually-hidden">{{ .Site.Params.homeTitle | default .Site.Title }}</span>
+      <span class="ap-wordmark-grid" aria-hidden="true"><span>An</span><span>alysis</span><span>Par</span><span>alysis</span></span>
+    </h1>
+  </div>
+  <div class="ap-masthead-text">
+    {{- with .Site.Params.subtitle }}
+    <p class="ap-tagline">{{ replaceRE "❤️?" `<span class="ap-heart" role="img" aria-label="love">&#x2665;&#xFE0E;</span>` (htmlEscape .) | safeHTML }}</p>
+    {{- end }}
+    {{- with hugo.Data.topics }}
+    <ul class="ap-legend" aria-label="Topics">
+      {{- range . }}
+      <li class="ap-topic-{{ .colour }}"><span class="ap-cube" aria-hidden="true"></span>{{ .name }}</li>
+      {{- end }}
+    </ul>
+    {{- end }}
+  </div>
+  {{ partial "header_custom.html" . }}
+</header>
+{{- else if .IsPage }}
+<header class="ap-header">
+  <div class="container">
+    <div class="row">
+      <div class="{{ $colClass }}">
+        <div class="ap-post-header">
+          {{- if $isPost }}{{ with partial "ap/topic.html" . }}
+          <p class="ap-kicker ap-topic-{{ .colour }}"><span class="ap-cube" aria-hidden="true"></span>{{ .name }}</p>
+          {{- end }}{{ end }}
+          <h1 class="ap-title">{{ .Title }}</h1>
+          {{- with .Params.subtitle }}
+          <p class="ap-dek">{{ . }}</p>
+          {{- end }}
+          {{- if $isPost }}
+          {{- $format := partial "func/date-format.html" . }}
+          <p class="ap-meta">
+            {{- with partial "author_list.html" . }}
+            <span class="ap-meta-author">
+              {{- range $i, $a := . }}{{ if $i }}, {{ end }}{{ if $a.url }}<a href="{{ $a.url }}">{{ $a.name }}</a>{{ else }}{{ $a.name }}{{ end }}{{ end -}}
+            </span>
+            {{- end }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format $format .Date }}</time>
+            {{- if $.Param "readingTime" }}
+            <span>{{ .ReadingTime }} min read</span>
+            {{- end }}
+          </p>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </div>
+  {{ partial "header_custom.html" . }}
+</header>
+{{- else if eq .Kind "taxonomy" }}
+<header class="ap-header">
+  <div class="container">
+    <div class="row">
+      <div class="{{ $colClass }}">
+        <h1 class="ap-title">{{ .Title }}</h1>
+      </div>
+    </div>
+  </div>
+  {{ partial "header_custom.html" . }}
+</header>
+{{- else }}
+{{- $count := len (partial "func/list-pages.html" .) }}
+<header class="ap-wrap ap-list-header">
+  {{- if eq .Kind "term" }}
+  <p class="ap-kicker">{{ .Data.Singular | title }}</p>
+  {{- end }}
+  <h1 class="ap-title">{{ .Title }}</h1>
+  <p class="ap-list-count">{{ $count }} {{ cond (eq $count 1) "post" "posts" }}</p>
+  {{ partial "header_custom.html" . }}
+</header>
+{{- end }}

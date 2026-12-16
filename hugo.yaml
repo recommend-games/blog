@@ -22,6 +22,8 @@ Params:
     - posts
   logo: logo.png
   favicon: favicon.ico
+  # The site hosts its own fonts (static/fonts), so skip the theme's Google Fonts.
+  webFonts: false
   dateFormat: January 2, 2006
   commit: false
   rss: true

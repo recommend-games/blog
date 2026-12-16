@@ -58,6 +58,33 @@ so nothing runs twice):
   inline like a GIF (autoplay, loop, muted, no controls) and matches `src`
   without its extension, whereas the theme's shows controls and needs the
   exact file name. Keep ours unless posts are migrated to that behaviour.
+- `layouts/list.html`, `layouts/_partials/nav.html` and
+  `layouts/_partials/header.html` replace the theme's files of the same
+  names for the site's own look (see below).
+
+## Look and feel
+
+The site keeps the theme's structure and scripts but has its own look:
+
+- `assets/css/custom.css` holds all the styles: the fonts, the colours for
+  light and dark mode (mapped onto the theme's `--bh-*` and `--dark-*`
+  variables), and the rules for the navbar, home page, post cards, post
+  body, tables and footer. The theme loads it after its own CSS.
+- The fonts, Archivo for headings and Source Serif 4 for text, are
+  self-hosted in `static/fonts/` next to their SIL Open Font License texts.
+  `webFonts: false` in `hugo.yaml` stops the theme from loading its Google
+  Fonts, and `layouts/_partials/head_custom.html` preloads the two main
+  files.
+- `data/topics.yaml` sorts posts into five topics by their tags, each with a
+  coloured cube. A post shows the first topic it shares a tag with; add
+  tags there when a new kind of post needs a cube.
+- `layouts/_partials/nav.html` is a sticky bar with the logo and the title.
+  `layouts/_partials/header.html` renders the home masthead and the headers
+  of posts, pages and lists.
+- `layouts/list.html` shows the home page, sections and tag pages as a grid
+  of cards (`layouts/_partials/ap/card.html`), the first one wide. A card's
+  picture is the post's `share_img`, resized by
+  `layouts/_partials/ap/card-image.html`.
 
 ## Updating Hugo and the theme
 
@@ -67,7 +94,8 @@ the same baseline.
 
 1. Read the [Hugo release notes](https://github.com/gohugoio/hugo/releases)
    and the theme's commits since the pinned tag. Look for deprecations and
-   template changes.
+   template changes, above all in the files the site replaces (see Custom
+   templates) and in the theme's CSS variables.
 2. Build the current pin and the candidate from clean checkouts, each in the
    official image (`ghcr.io/gohugoio/hugo:<version>`).
 3. Compare the outputs: the set of generated paths, `index.xml`,

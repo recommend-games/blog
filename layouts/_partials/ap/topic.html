@@ -1,0 +1,15 @@
+{{- /*
+  The topic of a post: the first entry of data/topics.yaml that shares a tag
+  with the page, tags compared case-insensitively.
+
+  Takes: a page.
+  Returns: the topic (a map with name, colour and tags), or "" for none.
+*/ -}}
+{{- $tags := apply (.Params.tags | default slice) "lower" "." -}}
+{{- $topic := "" -}}
+{{- range hugo.Data.topics -}}
+  {{- if and (not $topic) (intersect $tags (apply .tags "lower" ".")) -}}
+    {{- $topic = . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $topic -}}
