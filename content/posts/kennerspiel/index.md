@@ -5,6 +5,8 @@ share_img: /posts/what-makes-kennerspiel/shap_summary.png
 author: Markus Shepherd
 type: post
 date: 2021-02-22T22:34:57+02:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - Spiel des Jahres

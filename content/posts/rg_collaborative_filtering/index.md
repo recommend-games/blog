@@ -5,6 +5,8 @@ slug: collaborative-filtering
 author: Markus Shepherd
 type: post
 date: 2024-05-09T21:47:57+03:00
+categories:
+  - BGG data
 tags:
   - Recommend.Games explained
   - Collaborative filtering

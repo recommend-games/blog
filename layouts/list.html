@@ -1,6 +1,7 @@
 {{- /*
   Site override of the theme's list.html (home, sections and tag pages): the
-  posts as a grid of cards, the first one wide. It paginates through the
+  posts as a grid of cards. Only the first page of the home page opens with
+  a wide card, the latest post. It paginates through the
   theme's func/paginate.html, like the theme, so <head> and body agree on
   the pages.
 */ -}}
@@ -16,7 +17,7 @@
     <div class="posts-list ap-cards">
       {{- range $i, $p := $pag.Pages }}
         {{- $first := eq $i 0 }}
-        {{ partial "ap/card.html" (dict "page" $p "featured" $first "flag" (cond (and $first $isFront) "Latest post" "")) }}
+        {{ partial "ap/card.html" (dict "page" $p "featured" (and $first $isFront) "flag" (cond (and $first $isFront) "Latest post" "")) }}
         {{- if and $first $isFront (gt (len $pag.Pages) 1) }}
         <div class="ap-rule-label" aria-hidden="true">More recent posts</div>
         {{- end }}

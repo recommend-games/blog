@@ -6,20 +6,20 @@
   Takes: a dict with
   - page: the post;
   - featured: true for the wide first card;
-  - flag: optional text after the topic, such as "Latest post".
+  - flag: optional text after the category, such as "Latest post".
 */ -}}
 {{- $p := .page -}}
-{{- $topic := partial "ap/topic.html" $p -}}
+{{- $category := partial "ap/category.html" $p -}}
 {{- $format := partial "func/date-format.html" $p -}}
-<article class="ap-card post-preview{{ if .featured }} ap-card--featured{{ end }}{{ with $topic }} ap-topic-{{ .colour }}{{ end }}">
+<article class="ap-card post-preview{{ if .featured }} ap-card--featured{{ end }}{{ with $category }} ap-topic-{{ .colour }}{{ end }}">
   <div class="ap-plate">
     {{- partial "ap/card-image.html" (dict "page" $p "featured" .featured "eager" .featured) -}}
   </div>
   <div class="ap-card-body">
-    {{- if or $topic .flag }}
+    {{- if or $category .flag }}
     <p class="ap-kicker">
-      {{- with $topic }}<span class="ap-cube" aria-hidden="true"></span><span class="ap-kicker-topic">{{ .name }}</span>{{ end -}}
-      {{- with .flag }}{{ if $topic }}<span aria-hidden="true">·</span>{{ end }}<span>{{ . }}</span>{{ end -}}
+      {{- with $category }}<span class="ap-cube" aria-hidden="true"></span><span class="ap-kicker-topic">{{ .name }}</span>{{ end -}}
+      {{- with .flag }}{{ if $category }}<span aria-hidden="true">·</span>{{ end }}<span>{{ . }}</span>{{ end -}}
     </p>
     {{- end }}
     <h2 class="ap-card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>

@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2026-nominations/sdj-all.webp
 author: Markus Shepherd
 type: post
 date: 2026-05-19T17:00:00+02:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2026

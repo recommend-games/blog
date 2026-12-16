@@ -6,6 +6,8 @@ share_img: /posts/susd-effect/332686_synthetic_control.png
 author: Markus Shepherd
 type: post
 date: 2024-03-17T21:37:46+02:00
+categories:
+  - BGG data
 tags:
   - Shut Up & Sit Down
   - SU&SD

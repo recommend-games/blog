@@ -4,6 +4,8 @@ slug: announcement-hiatus
 author: Markus Shepherd
 type: post
 date: 2022-07-29T13:37:00+03:00
+categories:
+  - Behind the scenes
 tags:
   - Announcement
   - Hiatus

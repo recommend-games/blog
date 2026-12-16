@@ -6,6 +6,8 @@ share_img: /posts/rules-ratio/residual_rules_ratio_vs_complexity.png
 author: Markus Shepherd
 type: post
 date: 2026-03-12T00:41:55+02:00
+categories:
+  - BGG data
 tags:
   - Rules ratio
   - W. Eric Martin

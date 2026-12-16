@@ -6,6 +6,8 @@ share_img: /posts/thoughts-on-spiel-des-jahres/sdj-all.webp
 author: Markus Shepherd
 type: post
 date: 2024-06-26T12:00:00+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - Spiel des Jahres
 ---

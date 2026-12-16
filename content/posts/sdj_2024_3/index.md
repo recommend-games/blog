@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2024-predictions-part-2/sdj-all.webp
 author: Markus Shepherd
 type: post
 date: 2024-07-08T12:00:00+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2024

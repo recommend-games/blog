@@ -2,7 +2,7 @@
   The picture on a post card: the post's share_img, looked up in the page
   bundle and resized to WebP. When share_img is not a raster file in the
   bundle (for example before sync_assets.py has run), the plain URL is used.
-  A post without share_img gets the logo and the topic cubes instead.
+  A post without share_img gets the logo and the category cubes instead.
 
   Takes: a dict with
   - page: the post;
@@ -32,7 +32,7 @@
   <span class="ap-plate-fallback" aria-hidden="true">
     {{- with site.Params.logo }}<img src="{{ . | relURL }}" alt="" width="96" height="96">{{ end -}}
     <span class="ap-cube-row">
-      {{- range hugo.Data.topics }}<span class="ap-cube ap-topic-{{ .colour }}"></span>{{ end -}}
+      {{- with site.GetPage "/categories" }}{{ range .Pages.ByWeight }}<span class="ap-cube ap-topic-{{ .Params.colour }}"></span>{{ end }}{{ end -}}
     </span>
   </span>
 {{- end -}}

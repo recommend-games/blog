@@ -5,6 +5,8 @@ share_img: /posts/reverse-engineering-boardgamegeek-ranking/num_dummies_hist.png
 author: Markus Shepherd
 type: post
 date: 2020-10-03T08:42:51+03:00
+categories:
+  - BGG data
 tags:
   - BoardGameGeek
   - BGG

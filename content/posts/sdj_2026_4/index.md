@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2026-winners/400495.jpg
 author: Markus Shepherd
 type: post
 date: 2026-07-12T21:00:00+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2026

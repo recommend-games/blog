@@ -6,6 +6,8 @@ share_img: /posts/pytorch-recommendation-engine/heroku_memory.png
 author: Markus Shepherd
 type: post
 date: 2026-09-21T20:00:00+03:00
+categories:
+  - Behind the scenes
 tags:
   - Announcement
   - Recommend.Games

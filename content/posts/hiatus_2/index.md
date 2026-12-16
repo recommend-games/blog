@@ -5,6 +5,8 @@ slug: recommend-games-is-back
 author: Markus Shepherd
 type: post
 date: 2023-09-23T19:17:14+03:00
+categories:
+  - Behind the scenes
 tags:
   - Announcement
   - Hiatus

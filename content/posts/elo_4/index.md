@@ -6,6 +6,8 @@ share_img: /posts/teaching-elo-to-play-with-friends/p_deterministic_vs_sigma.png
 author: Markus Shepherd
 type: post
 date: 2025-12-12T12:00:00+02:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Board games

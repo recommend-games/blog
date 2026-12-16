@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2021-predictions/sdj-all.webp
 author: Markus Shepherd
 type: post
 date: 2021-05-14T02:30:00+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2021

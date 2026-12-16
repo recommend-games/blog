@@ -6,6 +6,8 @@ share_img: /posts/elo-as-a-skill-o-meter/elo_distribution_snooker_tennis_wta.png
 author: Markus Shepherd
 type: post
 date: 2025-12-05T12:00:00+02:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Board games

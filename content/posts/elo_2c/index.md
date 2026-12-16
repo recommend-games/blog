@@ -6,6 +6,8 @@ share_img: /posts/world-cup-2026/title_probabilities_share.png
 author: Markus Shepherd
 type: post
 date: 2026-06-11T12:00:00+03:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Football

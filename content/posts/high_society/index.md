@@ -5,6 +5,8 @@ share_img: /posts/high-society/high_society_cover.jpg
 author: Markus Shepherd
 type: post
 date: 2024-02-27T22:37:01+02:00
+categories:
+  - Game studies
 tags:
   - High Society
   - Reiner Knizia

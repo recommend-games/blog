@@ -6,6 +6,8 @@ share_img: /posts/world-snooker-champion-2026/elo_timeseries_2020.png
 author: Markus Shepherd
 type: post
 date: 2026-04-18T12:00:00+03:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Snooker

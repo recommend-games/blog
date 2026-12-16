@@ -1,0 +1,8 @@
+---
+title: Beyond games
+# The cube on cards, post headers and the home page legend: one of the
+# .ap-topic-<colour> classes in assets/css/custom.css.
+colour: orange
+# Position in the home page legend.
+weight: 6
+---

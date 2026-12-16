@@ -6,6 +6,8 @@ share_img: /posts/rating-inequality-gini-coefficient/gini_coefficient.png
 author: Markus Shepherd
 type: post
 date: 2024-04-14T18:20:45+03:00
+categories:
+  - BGG data
 tags:
   - BoardGameGeek
   - Ratings

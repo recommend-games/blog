@@ -6,6 +6,8 @@ share_img: /posts/world-cup-2026-knockouts/knockout_bracket_share.png
 author: Markus Shepherd
 type: post
 date: 2026-06-28T15:45:11+03:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Football

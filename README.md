@@ -61,6 +61,12 @@ so nothing runs twice):
 - `layouts/list.html`, `layouts/_partials/nav.html` and
   `layouts/_partials/header.html` replace the theme's files of the same
   names for the site's own look (see below).
+- `layouts/taxonomy.html` replaces the theme's index of tags and
+  categories, so that categories show their own titles in the legend's
+  order. Tags are listed as in the theme.
+- `layouts/_partials/after_content.html` adds the "Powered by BGG" credit
+  to posts with `bgg_data: true`, inlining the logo so that dark mode can
+  turn its lettering light.
 
 ## Look and feel
 
@@ -75,9 +81,16 @@ The site keeps the theme's structure and scripts but has its own look:
   `webFonts: false` in `hugo.yaml` stops the theme from loading its Google
   Fonts, and `layouts/_partials/head_custom.html` preloads the two main
   files.
-- `data/topics.yaml` sorts posts into five topics by their tags, each with a
-  coloured cube. A post shows the first topic it shares a tag with; add
-  tags there when a new kind of post needs a cube.
+- Every post names one category in its front matter
+  (`categories: [BGG data]`). Each category has a page,
+  `content/categories/<name>/_index.md`, with its exact title, the colour
+  of its cube and its place in the home page legend (`weight`); a new
+  category needs one. The legend and the post headers link to these pages.
+- The award shortcodes (`sdj`, `kdj`, `kindersdj`) print the name in bold
+  after a pawn in the award's colour. Use them for every mention of an
+  award rather than colouring text by hand.
+- The byline of a post by the site's author shows the avatar set in
+  `Params.author.avatar` (an image in the About page's bundle).
 - `layouts/_partials/nav.html` is a sticky bar with the logo and the title.
   `layouts/_partials/header.html` renders the home masthead and the headers
   of posts, pages and lists.

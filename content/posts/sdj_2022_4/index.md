@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2022-winners/295947.jpg
 author: Markus Shepherd
 type: post
 date: 2022-07-16T19:00:00+02:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2022

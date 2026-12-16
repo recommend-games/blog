@@ -34,7 +34,9 @@ Params:
   socialShare: true
   showRelatedPosts: true
   author:
-    name: Recommend.Games
+    name: Markus Shepherd
+    # Shown next to the name in the byline of posts by this author.
+    avatar: page/about/markus.jpeg
     email: contact@recommend.games
     website: https://recommend.games/
     gitlab: recommend.games

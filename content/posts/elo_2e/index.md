@@ -6,6 +6,8 @@ share_img: /posts/world-cup-2026-final/probability_trajectory_share.png
 author: Markus Shepherd
 type: post
 date: 2026-07-19T18:00:00-04:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Football

@@ -5,6 +5,8 @@ share_img: /posts/orchard/orchard_in_orchard.jpg
 author: Markus Shepherd
 type: post
 date: 2024-01-24T21:42:58+02:00
+categories:
+  - Game studies
 tags:
   - Orchard
   - First Orchard

@@ -6,6 +6,8 @@ share_img: /posts/debiasing-boardgamegeek-ranking/plot_reg_complexity.png
 author: Markus Shepherd
 type: post
 date: 2024-09-20T22:34:11+03:00
+categories:
+  - BGG data
 tags:
   - BoardGameGeek
   - Debiasing

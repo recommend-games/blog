@@ -5,6 +5,8 @@ slug: analysis-paralysis-new-domain
 author: Markus Shepherd
 type: post
 date: 2026-08-19T22:20:22+03:00
+categories:
+  - Behind the scenes
 tags:
   - Announcement
   - Internal
