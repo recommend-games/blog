@@ -29,15 +29,24 @@ My name is [Markus Shepherd](https://riemannhypothesis.blog/about/me/) (né Sche
 
 I'm all over the internet, so if you want to get in touch, you have a choice of platforms where I will probably forget to respond. Please don't take it personally. 🤷
 
-- [BoardGameGeek](https://boardgamegeek.com/user/Markus%20Shepherd)
-- [X (Twitter)](https://x.com/MarkusRShepherd)
-- [Bluesky](https://bsky.app/profile/markus.recommend.games)
-- [Mastodon](https://tabletop.social/@markus)
-- [GitLab](https://gitlab.com/mshepherd)
-- [GitHub](https://github.com/MarkusShepherd)
-- [LinkedIn](https://www.linkedin.com/in/markusschepke)
-- [Email](mailto:markus@recommend.games)
+- <i class="ap-icon-bgg fa-fw" aria-hidden="true"></i> [BoardGameGeek](https://boardgamegeek.com/user/Markus%20Shepherd)
+- <i class="fab fa-x-twitter fa-fw" aria-hidden="true"></i> [X (Twitter)](https://x.com/MarkusRShepherd)
+- <i class="fab fa-bluesky fa-fw" aria-hidden="true"></i> [Bluesky](https://bsky.app/profile/markus.recommend.games)
+- <i class="fab fa-mastodon fa-fw" aria-hidden="true"></i> [Mastodon](https://tabletop.social/@markus)
+- <i class="fab fa-gitlab fa-fw" aria-hidden="true"></i> [GitLab](https://gitlab.com/mshepherd)
+- <i class="fab fa-github fa-fw" aria-hidden="true"></i> [GitHub](https://github.com/MarkusShepherd)
+- <i class="fab fa-linkedin fa-fw" aria-hidden="true"></i> [LinkedIn](https://www.linkedin.com/in/markusschepke)
+- <i class="fas fa-envelope fa-fw" aria-hidden="true"></i> [Email](mailto:markus@recommend.games)
 
 If you enjoy our work, please check out the [Donations]({{<ref "page/donations/index.md">}}) page or tell your friends about us.
 
 <img alt="My recent plays on BoardGameGeek" src="https://boardgamegeek.com/jswidget.php?username=Markus%20Shepherd&numitems=10&header=1&text=title&images=medium&show=recentplays&imagesonly=1&imagepos=center&inline=1&domains%5B%5D=boardgame&imagewidget=1" />
+
+## Built with open source
+
+Analysis Paralysis is made with free and open source software, and we're grateful to everyone behind it:
+
+- **Site:** [Hugo](https://gohugo.io/) with the [Beautiful Hugo](https://github.com/halogenica/beautifulhugo) theme, [Bootstrap](https://getbootstrap.com/) and [Font Awesome](https://fontawesome.com/) icons.
+- **Fonts:** [Archivo](https://github.com/Omnibus-Type/Archivo) and [Source Serif 4](https://github.com/adobe-fonts/source-serif), under the SIL Open Font License.
+- **Analyses:** [Python](https://www.python.org/) with [polars](https://pola.rs/), [pandas](https://pandas.pydata.org/), [NumPy](https://numpy.org/) and [Jupyter](https://jupyter.org/); plots by [matplotlib](https://matplotlib.org/), interactive charts by [Bokeh](https://bokeh.org/).
+- **Archived copies:** the 🗄️ links next to external links lead to the [Internet Archive](https://archive.org/)'s [Wayback Machine](https://archive.org/web/).
