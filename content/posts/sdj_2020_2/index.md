@@ -26,7 +26,7 @@ tags:
 bgg_data: true
 ---
 
-With {{% sdj %}}Spiel des Jahres{{% /sdj %}} and {{% kdj %}}Kennerspiel des Jahres{{% /kdj %}} [nominations out](https://www.spiel-des-jahres.de/aktuelle-preistraeger-2020/) [🗄️](https://web.archive.org/web/https://www.spiel-des-jahres.de/aktuelle-preistraeger-2020/) (setting aside the {{% kindersdj %}}Kinderspiel{{% /kindersdj %}} again), it's time to look at the nominees and to check how I did in [my predictions]({{<ref "posts/sdj_2020/index.md">}}).
+With {{% sdj %}}Spiel des Jahres{{% /sdj %}} and {{% kdj %}}Kennerspiel des Jahres{{% /kdj %}} [nominations out](https://www.spiel-des-jahres.de/aktuelle-preistraeger-2020/) [🗄️](https://web.archive.org/web/20200521/https://www.spiel-des-jahres.de/aktuelle-preistraeger-2020/) (setting aside the {{% kindersdj %}}Kinderspiel{{% /kindersdj %}} again), it's time to look at the nominees and to check how I did in [my predictions]({{<ref "posts/sdj_2020/index.md">}}).
 
 
 ## Nominated for {{% sdj %}}Spiel des Jahres{{% /sdj %}}
@@ -114,7 +114,7 @@ I'll be honest, I'm probably more excited about this nomination that any other, 
 
 There's three more games that didn't make the cut, but that received a recommendation.
 
-* {{% game 266810 %}}Paladins of the West Kingdom{{% /game %}}: I was confident that this one would receive a recommendation because of [Udo Bartsch's glowing review](https://rezensionen-fuer-millionen.blogspot.com/2020/03/paladine-des-westfrankenreichs.html) [🗄️](https://web.archive.org/web/https://rezensionen-fuer-millionen.blogspot.com/2020/03/paladine-des-westfrankenreichs.html), but also confident it's too complex for a nomination.
+* {{% game 266810 %}}Paladins of the West Kingdom{{% /game %}}: I was confident that this one would receive a recommendation because of [Udo Bartsch's glowing review](https://rezensionen-fuer-millionen.blogspot.com/2020/03/paladine-des-westfrankenreichs.html) [🗄️](https://web.archive.org/web/20200521/https://rezensionen-fuer-millionen.blogspot.com/2020/03/paladine-des-westfrankenreichs.html), but also confident it's too complex for a nomination.
 * {{% game 262712 %}}Res Arcana{{% /game %}}: One of the hottest candidate, no surprise to see it on the list.
 * {{% game 247763 %}}Underwater Cities{{% /game %}}: This one slipped under my radar as a release from the previous year. Also pretty heavy, so a recommendation is the best possible outcome.
 

@@ -28,7 +28,7 @@ tags:
 bgg_data: true
 ---
 
-After months of waiting, we finally [know what games won](https://www.spiel-des-jahres.de/die-gewinner-2020-stehen-fest/) [🗄️](https://web.archive.org/web/https://www.spiel-des-jahres.de/die-gewinner-2020-stehen-fest/) this year's {{% sdj %}}Spiel des Jahres{{% /sdj %}} and {{% kdj %}}Kennerspiel des Jahres{{% /kdj %}}! Without further ado, I'll present the winners along with a comment on how the predictions went.
+After months of waiting, we finally [know what games won](https://www.spiel-des-jahres.de/die-gewinner-2020-stehen-fest/) [🗄️](https://web.archive.org/web/20200722/https://www.spiel-des-jahres.de/die-gewinner-2020-stehen-fest/) this year's {{% sdj %}}Spiel des Jahres{{% /sdj %}} and {{% kdj %}}Kennerspiel des Jahres{{% /kdj %}}! Without further ado, I'll present the winners along with a comment on how the predictions went.
 
 
 ## {{% sdj %}}Spiel des Jahres 2020{{% /sdj %}}

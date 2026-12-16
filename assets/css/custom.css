@@ -1486,8 +1486,15 @@ footer .footer-links a:focus {
 }
 
 /* BoardGameGeek has no Font Awesome icon: its silhouette, as on
-   Recommend.Games, in the colour of the other footer icons. */
-footer .ap-icon-bgg::before {
+   Recommend.Games, in the current text colour (footer and About page).
+   Font Awesome's fixed width (fa-fw) only applies to its own icons. */
+.ap-icon-bgg.fa-fw {
+  display: inline-block;
+  width: 1.25em;
+  text-align: center;
+}
+
+.ap-icon-bgg::before {
   content: "";
   display: inline-block;
   width: .66em;

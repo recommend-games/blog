@@ -19,7 +19,7 @@ tags:
 bgg_data: true
 ---
 
-Corey Thompson (of [Above Board TV](https://www.youtube.com/@aboveboardTV) and [Dice Tower Dish](https://dicetowerdish.com/) fame) recently raised an interesting [question](https://boardgamegeek.com/thread/3336646/playtesting-327) on the [Board Games Insider podcast](https://boardgamesinsider.com/):
+Corey Thompson (of [Above Board TV](https://www.youtube.com/@aboveboardTV) [🗄️](https://web.archive.org/web/20240822/https://www.youtube.com/@aboveboardTV) and [Dice Tower Dish](https://dicetowerdish.com/) [🗄️](https://web.archive.org/web/20240822/https://dicetowerdish.com/) fame) recently raised an interesting [question](https://boardgamegeek.com/thread/3336646/playtesting-327) on the [Board Games Insider podcast](https://boardgamesinsider.com/) [🗄️](https://web.archive.org/web/20240822/https://boardgamesinsider.com/):
 
 > In what year do you think the best titles (highest rated titles) were released?
 

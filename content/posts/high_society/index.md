@@ -18,7 +18,7 @@ tags:
   - numpy
 ---
 
-{{% game 220 %}}High Society{{% /game %}} is a classic bidding game by classic designer [Dr Reiner Knizia](https://recommend.games/#/?designer=2), most recently released by [Osprey Games](https://www.ospreypublishing.com/uk/osprey-games/) with a wonderfully classic look:
+{{% game 220 %}}High Society{{% /game %}} is a classic bidding game by classic designer [Dr Reiner Knizia](https://recommend.games/#/?designer=2), most recently released by [Osprey Games](https://www.ospreypublishing.com/uk/osprey-games/) [🗄️](https://web.archive.org/web/20240227/https://www.ospreypublishing.com/uk/osprey-games/) with a wonderfully classic look:
 
 {{< img src="high_society_cover" alt="Cover of High Society" size="600x" >}}
 

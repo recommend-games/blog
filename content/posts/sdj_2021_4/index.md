@@ -30,7 +30,7 @@ bgg_data: true
 
 {{< img src="sdj-all" size="x300" alt="Spiel des Jahres" >}}
 
-The cat's out of the bag and the winners [have been announced](https://www.spiel-des-jahres.de/spiel-des-jahres-und-kennerspiel-des-jahres-2021-stehen-fest/) [🗄️](https://web.archive.org/web/https://www.spiel-des-jahres.de/spiel-des-jahres-und-kennerspiel-des-jahres-2021-stehen-fest/)! This article is more than a week overdue, but I've been on my first trip[^livestream] abroad since, you know… (In a sense that was the first time in a year and a half I *wasn't* abroad. 🤷) So without further delays, here are the winners of {{% sdj / %}} and {{% kdj %}}Kennerspiel des Jahres 2021{{% /kdj %}}!
+The cat's out of the bag and the winners [have been announced](https://www.spiel-des-jahres.de/spiel-des-jahres-und-kennerspiel-des-jahres-2021-stehen-fest/) [🗄️](https://web.archive.org/web/20210727/https://www.spiel-des-jahres.de/spiel-des-jahres-und-kennerspiel-des-jahres-2021-stehen-fest/)! This article is more than a week overdue, but I've been on my first trip[^livestream] abroad since, you know… (In a sense that was the first time in a year and a half I *wasn't* abroad. 🤷) So without further delays, here are the winners of {{% sdj / %}} and {{% kdj %}}Kennerspiel des Jahres 2021{{% /kdj %}}!
 
 
 ## {{% sdj %}}Spiel des Jahres 2021{{% /sdj %}}
@@ -58,7 +58,7 @@ The cat's out of the bag and the winners [have been announced](https://www.spiel
 
 {{< img src="300531" size="x300" alt="Paleo" >}}
 
-Within the geek community, {{% game 312484 %}}Lost Ruins of Arnak{{% /game %}} was considered the favourite for {{% kdj %}}Kennerspiel{{% /kdj %}} (perhaps unsurprising, given how it shot up the rankings), but for me {{% game 300531 %}}Paleo{{% /game %}} [has long been the frontrunner](https://twitter.com/recommend_games/status/1331118405810786311?s=20). I've praised before how important every single turn feels, but how quickly they play regardless. The excitement might wane a little after you've explored all modules, but the [first big expansion has been announced](https://twitter.com/PeterRustemeyer/status/1415003698883928067?s=20), so there's always something new in the stone ages. 😎
+Within the geek community, {{% game 312484 %}}Lost Ruins of Arnak{{% /game %}} was considered the favourite for {{% kdj %}}Kennerspiel{{% /kdj %}} (perhaps unsurprising, given how it shot up the rankings), but for me {{% game 300531 %}}Paleo{{% /game %}} [has long been the frontrunner](https://x.com/recommend_games/status/1331118405810786311?s=20). I've praised before how important every single turn feels, but how quickly they play regardless. The excitement might wane a little after you've explored all modules, but the [first big expansion has been announced](https://x.com/PeterRustemeyer/status/1415003698883928067?s=20), so there's always something new in the stone ages. 😎
 
 
 ## Conclusion

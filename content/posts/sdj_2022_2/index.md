@@ -36,7 +36,7 @@ bgg_data: true
 
 {{< img src="sdj-all" size="x300" alt="Spiel des Jahres" >}}
 
-[Nominations are out](https://www.spiel-des-jahres.de/aktuelle-preistraeger-2022/) [🗄️](https://web.archive.org/web/https://www.spiel-des-jahres.de/aktuelle-preistraeger-2022/)! The jury selected a total of fifteen games for their longlist, nine for {{% sdj / %}} and six for {{% kdj / %}}. Out of these games, three games each are nominated for the two awards and can hope to get the coveted meeple added to their covers on July 16.
+[Nominations are out](https://www.spiel-des-jahres.de/aktuelle-preistraeger-2022/) [🗄️](https://web.archive.org/web/20220524/https://www.spiel-des-jahres.de/aktuelle-preistraeger-2022/)! The jury selected a total of fifteen games for their longlist, nine for {{% sdj / %}} and six for {{% kdj / %}}. Out of these games, three games each are nominated for the two awards and can hope to get the coveted meeple added to their covers on July 16.
 
 Let's dive straight into the nominations and recommendations, before we discuss how good (or bad) [my predictions]({{<ref "posts/sdj_2022/index.md">}}) were and if the agreed with our [{{% kdj %}}Kennerspiel{{% /kdj %}} score]({{<ref "posts/kennerspiel/index.md">}}).
 
