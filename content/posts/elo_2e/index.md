@@ -22,7 +22,7 @@ I called it in [part 2c]({{<ref "posts/elo_2c/index.md">}}), back in June, at **
 
 Every market_comparison.csv this project ever wrote is sitting in Git history, so instead of describing the arc from memory I went and reconstructed it – 42 forecast snapshots, pre-tournament through the final whistle, tracking the model's own title probability for the teams that mattered most.
 
-{{< img src="probability_trajectory" alt="Line chart of the model's title probability for Spain, Argentina, France and England across the whole tournament, from pre-tournament through the knockout stage" >}}
+{{< img src="probability_trajectory" plate=true alt="Line chart of the model's title probability for Spain, Argentina, France and England across the whole tournament, from pre-tournament through the knockout stage" >}}
 
 The numbers, at the three moments that count:
 
@@ -39,7 +39,7 @@ The numbers, at the three moments that count:
 
 Thirty-one modelled knockout matches, from the Round of 32 to the final itself.[^bronze] The model picked the correct winner in **26 of them – 83.9%**. It's more demanding to ask for the actual scoreline: the model's top-5 most-likely scores for a fixture contained the real result **21 times out of 31 – 67.7%**.
 
-{{< img src="knockout_bracket" alt="The final, fully-resolved 2026 World Cup knockout bracket, Round of 32 through to Spain lifting the trophy" >}}
+{{< img src="knockout_bracket" plate=true alt="The final, fully-resolved 2026 World Cup knockout bracket, Round of 32 through to Spain lifting the trophy" >}}
 
 Five matches went against the model's pick:
 
@@ -72,7 +72,7 @@ Four for four. The simulator, as documented back in [part 2c]({{<ref "posts/elo_
 
 The spine of [part 2c]({{<ref "posts/elo_2c/index.md">}}) was a single number: 🇪🇸 Spain's **+19.3pp** edge over Polymarket, the strongest model-vs-market disagreement this blog had ever published. [Part 2d]({{<ref "posts/elo_2d/index.md">}}) found it had shrunk to +14.2pp as both sides moved toward each other. Here's the full arc – model's title probability minus the market's, for the same four teams, over the same 42 snapshots:
 
-{{< img src="probability_edge" alt="Line chart of model minus market title probability, in percentage points, for Spain, Argentina, France and England across the whole tournament, with a zero line marking agreement" >}}
+{{< img src="probability_edge" plate=true alt="Line chart of model minus market title probability, in percentage points, for Spain, Argentina, France and England across the whole tournament, with a zero line marking agreement" >}}
 
 🇪🇸 Spain and 🇦🇷 Argentina sit above the zero line for almost the entire tournament – the model liked both more than the market did, from the very first snapshot to deep into the knockout stage. 🏴󠁧󠁢󠁥󠁮󠁧󠁿 England and 🇫🇷 France sit below it almost as consistently – the market was the more optimistic side on both of them, and stayed that way as 🇫🇷 France's own run to the semi-final pulled its market price up faster than the model's. The numbers at the three moments this series called out:
 

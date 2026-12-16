@@ -57,7 +57,7 @@ TODO: We only look at outcomes, the games themselves remain blackboxes (no actio
 
 ### Skill sensitivity vs complexity
 
-{{% bokeh "skill_vs_complexity.json" %}}
+{{% bokeh src="skill_vs_complexity.json" plate=true %}}
 
 TODO: Complexity has its own issues. Many 'geeks rate a game heavy based on its depth rather than rules overhead (cf go).
 

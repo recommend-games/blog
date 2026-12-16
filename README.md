@@ -35,7 +35,7 @@ hugo --minify                   # production build into public/
 and CSVs from `experiments/`) into their post bundles and regenerates
 `content/posts/.gitignore` so the copies are not committed. Every mapped
 source is required: the script exits non-zero if any is missing. Re-run it
-whenever an experiment's output changes. Without it, the `img` and `video`
+whenever an experiment's output changes. Without it, the `img` and `animation`
 shortcodes fail the build with the name of the missing resource.
 
 ## CI and deployment
@@ -53,11 +53,12 @@ so nothing runs twice):
 - `layouts/_default/rss.xml` is Hugo's embedded RSS template with
   `.Summary` replaced by `.Content`, so feeds carry full posts. Keep this
   override until Hugo or the theme offer full-content feeds.
-- `layouts/shortcodes/` holds the site's own shortcodes (`img`, `video`,
-  `game`, `sdj`, …). Only `video` shadows a theme shortcode: ours plays
-  inline like a GIF (autoplay, loop, muted, no controls) and matches `src`
-  without its extension, whereas the theme's shows controls and needs the
-  exact file name. Keep ours unless posts are migrated to that behaviour.
+- `layouts/shortcodes/` holds the site's own shortcodes (`img`,
+  `animation`, `game`, `sdj`, …). `animation` plays a video inline like a
+  GIF (autoplay, loop, muted, no controls) and matches `src` without its
+  extension; the theme's own `video` shortcode shows controls and needs the
+  exact file name. Don't give a shortcode a name the theme already uses:
+  `hugo server` then mixes up the two when the file changes.
 - `layouts/list.html`, `layouts/_partials/nav.html` and
   `layouts/_partials/header.html` replace the theme's files of the same
   names for the site's own look (see below).
@@ -86,6 +87,10 @@ The site keeps the theme's structure and scripts but has its own look:
   `content/categories/<name>/_index.md`, with its exact title, the colour
   of its cube and its place in the home page legend (`weight`); a new
   category needs one. The legend and the post headers link to these pages.
+- Images, videos and Bokeh charts stand on their own. Plots and
+  screenshots get `plate=true` on the `img`, `animation` or `bokeh` shortcode
+  (`{{% bokeh src="x.json" plate=true %}}`), which puts them on a white plate
+  (dimmed in dark mode); box covers, photos, logos and animations don't.
 - The award shortcodes (`sdj`, `kdj`, `kindersdj`) print the name in bold
   after a pawn in the award's colour. Use them for every mention of an
   award rather than colouring text by hand.

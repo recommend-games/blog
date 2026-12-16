@@ -1,6 +1,11 @@
+{{- /* An image from the page bundle. src: the file name, without extension
+       if unambiguous; size: optional resize spec ("x300"); alt; style;
+       plate=true: put the image on a plate (for plots and screenshots;
+       box covers, photos and logos go without). */ -}}
 {{ $src := .Page.Resources.GetMatch (printf "%s*" (.Get "src")) }}
 {{ if not $src }}{{ errorf "img: no page resource matches %q at %s" (.Get "src") .Position }}{{ end }}
 <img
 	src="{{ with .Get "size" }}{{ ($src.Resize .).RelPermalink }}{{ else }}{{ $src.RelPermalink }}{{ end }}"
 	{{ with .Get "alt" }}alt="{{ . }}"{{ else }}alt=""{{ end }}
+	{{ if eq (printf "%v" (.Get "plate")) "true" }}class="ap-plated"{{ end }}
 	{{ with .Get "style" }}style="{{ . | safeCSS }}"{{ end }} />

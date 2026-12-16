@@ -47,7 +47,7 @@ It's worth recalling what the mission statement of {{% sdj %}}Spiel des Jahres{{
 
 First, there's the question if the community at BoardGameGeek and the jury {{% sdj %}}Spiel des Jahres{{% /sdj %}} are aligned at all. After all, the former is full of mostly US-centric hardcore gamers, while the latter is exclusively concerned with casual gamers in Germany. Still, when we look at how the BGG crowd has rated the award winners over the last years, the jury seems to have done a good job:
 
-{{< img src="bayes_rating" alt="Geek ratings for Spiel des Jahres and Kennerspiel des Jahres winners" >}}
+{{< img src="bayes_rating" plate=true alt="Geek ratings for Spiel des Jahres and Kennerspiel des Jahres winners" >}}
 
 While not every single game was a hit with the geeks, many {{% sdj %}}Spiel des Jahres{{% /sdj %}} winners score highly, and particularly there's a clear upwards trend visible over the past decade or so. Granted, this is also the case with recent releases in general, but the point remains that German families and American geeks might agree on some games after all.
 
@@ -58,7 +58,7 @@ With that out of the way, let's examine some of our candidates' particular featu
 
 BoardGameGeek quantifies a game's weight or complexity on a scale from 1 (*light*) to 5 (*heavy*). Naturally, the accessibility of a {{% sdj %}}Spiel des Jahres{{% /sdj %}} pushes them towards the lighter side, though over the years, the jury selected some more complex games as well:
 
-{{< img src="complexity" alt="Complexity of Spiel des Jahres and Kennerspiel des Jahres winners" >}}
+{{< img src="complexity" plate=true alt="Complexity of Spiel des Jahres and Kennerspiel des Jahres winners" >}}
 
 However, recent years have seen a strong trend towards the *very* light games. In fact, since the introduction of {{% kdj %}}Kennerspiel des Jahres{{% /kdj %}} in 2011, only 2012's winner {{% game 107529 %}}Kingdom Builder{{% /game %}} exceeded a complexity rating of 2 (*medium light*) – by 0.07 points. Even said {{% kdj %}}Kennerspiel{{% /kdj %}}, whose first few winners hovered around a weight of 3 (*medium*), is drawn more and more towards the 2 mark.
 
@@ -69,7 +69,7 @@ From this we can conclude that the {{% sdj %}}Spiel des Jahres 2020{{% /sdj %}} 
 
 In addition to short rules (start quickly), a {{% sdj %}}Spiel des Jahres{{% /sdj %}} should also have a short playing time (play quickly). Again, the data confirm this perception:
 
-{{< img src="time" alt="Playing times of Spiel des Jahres and Kennerspiel des Jahres winners" >}}
+{{< img src="time" plate=true alt="Playing times of Spiel des Jahres and Kennerspiel des Jahres winners" >}}
 
 Here, the bands indicate the span of the playing time indicated on the games' boxes, while the dashed lines denotes the mean. Playing times are tricky because publishers *always* lie about them. I suppose they simply don't want to scare away people whose attention spans become ever shorter (thanks for still being with me by the way) with the prospect of sitting through an hour of some ultra nerdy activity. But since everybody lies the same way, we can at least compare games with each other. And again, it becomes obvious how import immediate accessibility is to the jury: The last winner that admitted to having a playing time of more than 45 minutes was 2006's {{% game 21790 %}}Thurn and Taxis{{% /game %}}, and none has exceeded the hour mark since 1999's {{% game 54 %}}Tikal{{% /game %}}.
 
@@ -82,7 +82,7 @@ In conclusion, the {{% sdj %}}Spiel des Jahres 2020{{% /sdj %}} will be playable
 
 The {{% sdj %}}Spiel{{% /sdj %}}'s character as a family or rather group activity becomes obvious when looking at the supported player counts:
 
-{{< img src="players" alt="Player counts of Spiel des Jahres and Kennerspiel des Jahres winners" >}}
+{{< img src="players" plate=true alt="Player counts of Spiel des Jahres and Kennerspiel des Jahres winners" >}}
 <!-- TODO: add recommended counts as well? -->
 
 *Every single winner of either award was playable with 3 and 4 players.* It's just what a typical German family looks like, so there's no way the jury will deviate from this pattern. In fact, there's only two games that were even nominated with a different player count, both pure 2-player-games: {{% game 118048 %}}Targi{{% /game %}} in 2012 and {{% game 12002 %}}Jambo{{% /game %}} in 2005.
@@ -94,7 +94,7 @@ Therefore, without a doubt, both {{% sdj %}}Spiel des Jahres 2020{{% /sdj %}} an
 
 As I mentioned above, a {{% sdj %}}Spiel des Jahres{{% /sdj %}} should bring together children with their grandparents, yet, somewhat surprisingly, publishers don't always seem to trust their games with the younger audience:
 
-{{< img src="age" alt="Age recommendations of Spiel des Jahres and Kennerspiel des Jahres winners" >}}
+{{< img src="age" plate=true alt="Age recommendations of Spiel des Jahres and Kennerspiel des Jahres winners" >}}
 
 Here the solid line is what's printed on the box, whilst the dotted line is what the community thinks. Similar to playing time, age recommendations are tricky and publishers often have a different opinion on it than players, but usually *in the other direction*. (It's worth noticing though that often there aren't all that many players that "vote" on the age recommendations, so take them with a pinch of salt.)
 

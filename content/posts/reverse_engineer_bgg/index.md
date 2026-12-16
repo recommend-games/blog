@@ -68,7 +68,7 @@ Now we should be able to plug in those values for any given game, say {{% game 1
 
 So, there's about 1830 dummy ratings, end of story. Right? Unfortunately, not quite. When computing this formula for different games, the results vary *wildly*, as you can see from this histogram over the results for the same calculation with other games:
 
-{{< img src="num_dummies_hist" alt="Histogram over the number of dummy ratings calculated by explicit formula" >}}
+{{< img src="num_dummies_hist" plate=true alt="Histogram over the number of dummy ratings calculated by explicit formula" >}}
 
 And this plot is even cropped, the results vary from -1.4 million to +810 thousand, though some 90% lie within the above range, with a mean of around 1604 and a median of around 1590.
 
@@ -82,7 +82,7 @@ Let's take a step back here. What we're really trying to achieve here is not fin
 
 What we can do now is fairly simply and quickly compute the rankings for different number of dummy ratings, and pick the value with the highest Spearman correlation. Without further ado, here are the results:
 
-{{< img src="num_dummies_corr" alt="Spearman correlation for different number of dummy ratings" >}}
+{{< img src="num_dummies_corr" plate=true alt="Spearman correlation for different number of dummy ratings" >}}
 
 The best correlation of around 0.996 is achieved with **1488 dummy ratings**. However, it is worth noticing that the changes in the correlation are very, *very* small throughout the range we examined here (1000 to 2500), so let's dig still a little deeper.
 

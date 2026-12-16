@@ -39,7 +39,7 @@ Here are the ten highest-rated players heading into the 2026 World Championship:
 
 Zhao Xintong's rise is the defining story of the past year. Twelve months ago he was fifth at 687.6. He now leads by some margin at 817.4 – a gain of nearly 130 points. Compare that to Judd Trump in second, 50 points back at 768.3. At the height of Trump's dominance, in early 2021, he reached an Elo of around 855; Zhao's current 817 is already approaching that territory, accumulated in roughly a third as many career matches.
 
-{{< img src="elo_timeseries_2020" alt="The evolution of Elo ratings since 2020 for Judd Trump, Zhao Xintong, and Mark Selby" >}}
+{{< img src="elo_timeseries_2020" plate=true alt="The evolution of Elo ratings since 2020 for Judd Trump, Zhao Xintong, and Mark Selby" >}}
 
 Zhao's curve tells the story of the decade so far: a rapid climb in 2021–22, then the flatlining of his two-year ban for match-fixing, then an even steeper ascent on his return. The suspension is written into his match count (511) as much as his rating; the curve makes clear he picked up exactly where he left off – and then some.
 

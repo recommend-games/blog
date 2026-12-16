@@ -42,7 +42,7 @@ Recommend.Games runs on a small server, and for a long time the model simply did
 
 Here's the moment it went out, just before 6 PM:
 
-{{< img src="heroku_memory" alt="Heroku memory usage through the afternoon, running above the quota line all day and dropping below it right after the redeploy" >}}
+{{< img src="heroku_memory" plate=true alt="Heroku memory usage through the afternoon, running above the quota line all day and dropping below it right after the redeploy" >}}
 
 That dashed red line is the limit we're meant to stay under. As of this evening, we finally are.
 

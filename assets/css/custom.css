@@ -1045,7 +1045,9 @@ article.blog-post > * {
   opacity: 1;
 }
 
-/* Plots and other images sit on plates. */
+/* Images, videos and Bokeh charts stand on their own. The shortcodes'
+   plate=true puts one on a white plate (dimmed in dark mode): for plots and
+   screenshots, not for box covers, photos, logos or animations. */
 article.blog-post > img,
 article.blog-post > video {
   display: block;
@@ -1053,19 +1055,17 @@ article.blog-post > video {
   max-width: min(100%, var(--ap-wide));
   height: auto;
   margin-block: .6em 1.8em;
-  padding: 18px;
-  background: var(--ap-plate);
-  border: 1px solid var(--ap-rule);
-  border-radius: 10px;
-  filter: var(--ap-plate-filter);
 }
 
-/* Bokeh charts: the bokeh shortcode's div is named after the JSON file. */
+/* The bokeh shortcode's div is named after the JSON file. */
 article.blog-post > div[id$=".json"] {
   max-width: min(100%, var(--ap-wide));
   margin-block: .6em 1.8em;
-  padding: 18px;
   overflow-x: auto;
+}
+
+article.blog-post > .ap-plated {
+  padding: 18px;
   background: var(--ap-plate);
   border: 1px solid var(--ap-rule);
   border-radius: 10px;
@@ -1485,6 +1485,19 @@ footer .footer-links a:focus {
   color: var(--ap-accent);
 }
 
+/* BoardGameGeek has no Font Awesome icon: its silhouette, as on
+   Recommend.Games, in the colour of the other footer icons. */
+footer .ap-icon-bgg::before {
+  content: "";
+  display: inline-block;
+  width: .66em;
+  height: 1em;
+  vertical-align: -.12em;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 38'%3E%3Cpolygon points='24.87 7.01 21.107 8.035 24.792 0 .9 8.794 2.206 19.327 0 21.454 6.577 37.93 20.558 32.779 25.418 21.37 23.331 19.358'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 25 38'%3E%3Cpolygon points='24.87 7.01 21.107 8.035 24.792 0 .9 8.794 2.206 19.327 0 21.454 6.577 37.93 20.558 32.779 25.418 21.37 23.331 19.358'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
 footer .text-muted {
   color: var(--ap-muted) !important;
 }
@@ -1590,9 +1603,7 @@ footer .credits a:hover {
     font-size: 21px;
   }
 
-  article.blog-post > img,
-  article.blog-post > video,
-  article.blog-post > div[id$=".json"] {
+  article.blog-post > .ap-plated {
     padding: 10px;
   }
 }

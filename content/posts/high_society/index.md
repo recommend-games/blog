@@ -83,7 +83,7 @@ Don't worry if you can't follow the code immediately, I'll admit to playing a bi
 
 If you prefer the visual representation, here's a histogram of the game lengths:
 
-{{< img src="game_lengths" alt="Histogram of game lengths" >}}
+{{< img src="game_lengths" plate=true alt="Histogram of game lengths" >}}
 
 As promised, very short games are extremely rare, whilst long games are in fact the most common. This isn't necessarily what I would have expected when starting to think about this problem. I think there's a pretty good intuition for why this is the case, but it's instructive to examine the distribution from a more theoretic point of view first.
 

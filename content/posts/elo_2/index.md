@@ -79,23 +79,23 @@ It's fun to look back in time and check how players' ratings evolved over time: 
 
 <!-- TODO: Link to full results -->
 
-{{< img src="elo_timeseries_1980" alt="The evolution of the Elo ratings of the best three players of the 1980's" >}}
+{{< img src="elo_timeseries_1980" plate=true alt="The evolution of the Elo ratings of the best three players of the 1980's" >}}
 
 The 1980's we undoubtably Steve Davis' years, who won six world championships. The only way was up for him. It's also noteworthy how teenager Stephen Hendry rose to prominence.
 
-{{< img src="elo_timeseries_1990" alt="The evolution of the Elo ratings of the best three players of the 1990's" >}}
+{{< img src="elo_timeseries_1990" plate=true alt="The evolution of the Elo ratings of the best three players of the 1990's" >}}
 
 Just as Steve Davis dominated the 80's, Stephen Hendry dominated the next decade, winning seven of the ten world championships. The plot also quite clearly shows the change in generations when John Higgins, the first of the "Class of '92", overtook Stephen Hendry in 1998.
 
-{{< img src="elo_timeseries_2000" alt="The evolution of the Elo ratings of the best three players of the 2000's" >}}
+{{< img src="elo_timeseries_2000" plate=true alt="The evolution of the Elo ratings of the best three players of the 2000's" >}}
 
 The first decade in the new millennium was strongly influenced by the other two members of the "Class of '92": Ronnie O'Sullivan and Mark Williams.
 
-{{< img src="elo_timeseries_2010" alt="The evolution of the Elo ratings of the best three players of the 2010's" >}}
+{{< img src="elo_timeseries_2010" plate=true alt="The evolution of the Elo ratings of the best three players of the 2010's" >}}
 
 Maybe the first thing you'll notice in the 2010's is how much more often the ratings change, reflecting a notable increase in tournaments. Mark Selby won three world titles in this decade.
 
-{{< img src="elo_timeseries_2020" alt="The evolution of the Elo ratings of the best three players of the 2020's" >}}
+{{< img src="elo_timeseries_2020" plate=true alt="The evolution of the Elo ratings of the best three players of the 2020's" >}}
 
 Judd Trump won more titles than any other player in recent years, reaching an all time high Elo rating of 837 in February 2021, though notably he's been struggling with the long distances during the World Championship, "only" winning one so far in 2019.
 

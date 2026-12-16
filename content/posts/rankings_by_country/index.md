@@ -68,7 +68,7 @@ This looks almost identical to the BGG top 10 list – only {{% game 316554 %}}D
 
 Explore more details about the different countries in this interactive map:
 
-{{% bokeh "board_games_world_map.json" %}}
+{{% bokeh src="board_games_world_map.json" plate=true %}}
 
 As much fun as it is to browse the map, there's also the blank spaces staring in our faces: Africa and South Asia, together representing over 40% of the world's population, are almost completely missing from the international board gaming community. 🌍 Obviously, BGG being an American website only available in English means their data really only represents the Anglo-American gaming world, but still, it's notable how Latin America and other parts of Asia are present much stronger on BGG. I think some focus and effort needs to go into closing those gaps on the world map. 🕊️
 
