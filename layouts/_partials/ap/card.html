@@ -26,8 +26,9 @@
     {{- with $p.Params.subtitle }}
     <p class="ap-card-dek">{{ . }}</p>
     {{- end }}
-    {{- /* Footnote markers would leave stray digits in the plain text. */}}
-    <p class="ap-card-summary">{{ $p.Summary | replaceRE `<sup[^>]*>.*?</sup>` "" | plainify | htmlUnescape | truncate 300 }}</p>
+    {{- /* Footnote markers would leave stray digits in the plain text, and
+         the 🗄️ links to archived copies stray emoji. */}}
+    <p class="ap-card-summary">{{ $p.Summary | replaceRE `<sup[^>]*>.*?</sup>` "" | replaceRE `\s*<a href="https://web\.archive\.org/[^"]*"[^>]*>.*?</a>` "" | plainify | htmlUnescape | truncate 300 }}</p>
     <p class="ap-card-meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ time.Format $format $p.Date }}</time> · {{ $p.ReadingTime }} min read</p>
   </div>
 </article>
