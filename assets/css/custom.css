@@ -298,13 +298,15 @@ body.nav-short-permanent .navbar-custom {
   box-shadow: 0 0 0 2px var(--ap-accent);
 }
 
+/* Bootstrap draws the bars as a background image in 75% grey; as a mask
+   they take the ink colour of the other buttons, in both themes, and the
+   thicker stroke matches the weight of the Font Awesome icons. */
 .navbar-custom .navbar-toggler-icon {
   width: 22px;
   height: 22px;
-}
-
-[data-theme="dark"] .navbar-custom .navbar-toggler-icon {
-  filter: invert(1);
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") center / 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") center / 100% no-repeat;
 }
 
 /* Wide screens: brand on the left, then the menu, then the buttons. */
