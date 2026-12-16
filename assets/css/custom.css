@@ -391,7 +391,9 @@ body.nav-short-permanent .navbar-custom {
   justify-self: end;
 }
 
-.ap-wordmark-grid > :nth-child(even) {
+/* Accent on "alysis" of Analysis and "Par" of Paralysis: a 2×2 checkerboard. */
+.ap-wordmark-grid > :nth-child(2),
+.ap-wordmark-grid > :nth-child(3) {
   color: var(--ap-accent);
 }
 
