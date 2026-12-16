@@ -6,6 +6,8 @@ share_img: /posts/teaching-elo-to-play-with-friends/p_deterministic_vs_sigma.png
 author: Markus Shepherd
 type: post
 date: 2025-12-12T12:00:00+02:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Board games
@@ -136,7 +138,7 @@ The setup remains almost the same. We fix an underlying skill ranking for all pl
 
 With this multiplayer version of the \\(p\\)-deterministic game in hand, we can run the same kind of simulations as before. For each choice of \\(p\\) and for player counts between 2 and 15, we let lots of games play out, calibrate \\(K\\) on the simulated match data, compute the resulting Elo ratings and record their standard deviation \\(\\sigma\\). Plotting \\(\\sigma\\) against \\(p\\) for each player count gives us this family of curves:
 
-{{< img src="p_deterministic_vs_sigma" alt="σ vs p for various player counts" >}}
+{{< img src="p_deterministic_vs_sigma" plate=true alt="σ vs p for various player counts" >}}
 
 All of these curves are smooth and strictly increasing: as we turn up \\(p\\) and let skill matter more often, the Elo spread \\(\\sigma\\) grows, just like in the two-player case. More interestingly, the points for different player counts are essentially indistinguishable: for each value of \\(p\\), all the coloured dots sit almost exactly on top of each other. Any tiny visible wobble at very high \\(p\\) is well within the limits of simulation noise and numerical quirks.
 

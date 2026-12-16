@@ -5,6 +5,8 @@ share_img: /posts/what-makes-kennerspiel/shap_summary.png
 author: Markus Shepherd
 type: post
 date: 2021-02-22T22:34:57+02:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - Spiel des Jahres
@@ -39,7 +41,7 @@ The first step is always to familiarise yourself with the task and data at hand.
 
 Why don't we start simple and plot the games by their complexity (also known as weight) and minimum age?
 
-{{% bokeh "complexity_vs_min_age.json" %}}
+{{% bokeh src="complexity_vs_min_age.json" plate=true %}}
 
 You see the jury's favourites of the past decade lining up from simple (left) to complex (right), and from child friendly (bottom) to more mature (top). Unsurprisingly, the red {{% sdj %}}Spiel des Jahres{{% /sdj %}} recommendations generally cluster in the bottom left, while the anthracite {{% kdj %}}Kennerspiel{{% /kdj %}} games tend towards the top right. The dotted line is the one that best[^logistic] separates {{% sdj %}}Spiel{{% /sdj %}} from {{% kdj %}}Kennerspiel{{% /kdj %}}.
 
@@ -100,7 +102,7 @@ Our model takes the different features of a game as described above as input, mu
 
 To make things a little more concret, let's look at the ten most important features and how they impact the outcome:
 
-{{< img src="shap_summary" alt="Summary of feature importance" >}}
+{{< img src="shap_summary" plate=true alt="Summary of feature importance" >}}
 
 *You can find the [full plot of all features here](shap_summary_full.svg).*
 
@@ -112,11 +114,11 @@ Lastly, we have some mechanics in the top 10. While it's probably no surprise th
 
 Let's make things more concret and visualise how our model scored some of those difficult to classify games above, starting from {{% game 295486 %}}My City{{% /game %}}:
 
-{{< img src="shap_295486" alt="My City force plot" >}}
+{{< img src="shap_295486" plate=true alt="My City force plot" >}}
 
 This so called force plot shows how some values push the score up, while some pull it down. In this case, complexity, strategy, and player count push the score towards {{% kdj %}}Kennerspiel{{% /kdj %}}, while a tile laying game playable in 30 minutes pull it towards {{% sdj %}}Spiel{{% /sdj %}}. In the sum, our model and the jury agree: this game falls on the red side of the line.
 
-{{< img src="shap_244522" alt="That's Pretty Clever! force plot" >}}
+{{< img src="shap_244522" plate=true alt="That's Pretty Clever! force plot" >}}
 
 We contrast this with {{% game 244522 %}}That's Pretty Clever!{{% /game %}} Again, its play time of 30 minutes with players from 8 years old smell like a lighter game, but soloable dice rolling clearly push the needle (very narrowly) over the line of a {{% kdj %}}Kennerspiel{{% /kdj %}}.
 
@@ -130,7 +132,7 @@ Pre-2011 {{% sdj / %}} winners and nominees make a marvellous test set for this 
 
 Again, we'll start with the simple model that takes the two input variables *complexity* and *minimum age*. We can then plot those 70 games and check what side of the line they fall on:
 
-{{% bokeh "complexity_vs_min_age_before_2011.json" %}}
+{{% bokeh src="complexity_vs_min_age_before_2011.json" plate=true %}}
 
 We observe a pretty similar spread along those two axes as in the plot above, so apparently the jury covered games of a broad variety already before 2011, but under the single {{% sdj /%}} brand.
 
@@ -167,9 +169,9 @@ As far as validating the model goes: I'd agree with every single one of the mode
 
 Overall, according to our model, **9 out of 32** {{% sdj / %}} winners between 1979 and 2010 should really be considered a {{% kdj %}}Kennerspiel{{% /kdj %}} now. I wonder how many people trusted the red meeple, bought what they thought to be a welcoming game, only to get frustrated by 12 densely filled A4 pages[^elgrande] of {{% game 93 %}}El Grande{{% /game %}} rules? Or did people really have much longer attention spans in the pre-smartphone era? We might never know…
 
-<!-- {{< img src="shap_30549" alt="Pandemic force plot" >}}
+<!-- {{< img src="shap_30549" plate=true alt="Pandemic force plot" >}}
 
-{{< img src="shap_6249" alt="Alhambra force plot" >}} -->
+{{< img src="shap_6249" plate=true alt="Alhambra force plot" >}} -->
 
 ## (Kenner-)Spiel des Jahres 2021
 

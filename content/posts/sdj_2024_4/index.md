@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2024-winners/373106.jpg
 author: Markus Shepherd
 type: post
 date: 2024-07-21T22:54:32+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2024

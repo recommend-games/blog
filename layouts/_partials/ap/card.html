@@ -1,0 +1,34 @@
+{{- /*
+  A post card on list pages. The title link covers the whole card (see
+  .ap-card-title a::after in custom.css). The card keeps the theme's
+  post-preview class because the theme's toc.js looks for it.
+
+  Takes: a dict with
+  - page: the post;
+  - featured: true for the wide first card;
+  - flag: optional text after the category, such as "Latest post".
+*/ -}}
+{{- $p := .page -}}
+{{- $category := partial "ap/category.html" $p -}}
+{{- $format := partial "func/date-format.html" $p -}}
+<article class="ap-card post-preview{{ if .featured }} ap-card--featured{{ end }}{{ with $category }} ap-topic-{{ .colour }}{{ end }}">
+  <div class="ap-plate">
+    {{- partial "ap/card-image.html" (dict "page" $p "featured" .featured "eager" .featured) -}}
+  </div>
+  <div class="ap-card-body">
+    {{- if or $category .flag }}
+    <p class="ap-kicker">
+      {{- with $category }}<span class="ap-cube" aria-hidden="true"></span><span class="ap-kicker-topic">{{ .name }}</span>{{ end -}}
+      {{- with .flag }}{{ if $category }}<span aria-hidden="true">·</span>{{ end }}<span>{{ . }}</span>{{ end -}}
+    </p>
+    {{- end }}
+    <h2 class="ap-card-title"><a href="{{ $p.RelPermalink }}">{{ $p.Title }}</a></h2>
+    {{- with $p.Params.subtitle }}
+    <p class="ap-card-dek">{{ . }}</p>
+    {{- end }}
+    {{- /* Footnote markers would leave stray digits in the plain text, and
+         the 🗄️ links to archived copies stray emoji. */}}
+    <p class="ap-card-summary">{{ $p.Summary | replaceRE `<sup[^>]*>.*?</sup>` "" | replaceRE `\s*<a href="https://web\.archive\.org/[^"]*"[^>]*>.*?</a>` "" | plainify | htmlUnescape | truncate 300 }}</p>
+    <p class="ap-card-meta"><time datetime="{{ $p.Date.Format "2006-01-02" }}">{{ time.Format $format $p.Date }}</time> · {{ $p.ReadingTime }} min read</p>
+  </div>
+</article>

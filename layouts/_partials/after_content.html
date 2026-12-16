@@ -1,15 +1,17 @@
-{{- /* Credit required by BGG's XML API terms of use: https://boardgamegeek.com/wiki/page/XML_API_Terms_of_Use */ -}}
+{{- /* Credit required by BGG's XML API terms of use: https://boardgamegeek.com/wiki/page/XML_API_Terms_of_Use
+       The logo is inlined so that dark mode can turn its navy lettering
+       light (.bgg-lettering in custom.css); BGG's orange mark stays as is. */ -}}
 {{- if .Params.bgg_data }}
-<div class="powered-by-bgg" style="margin-top: 2em;">
+{{- $svg := readFile "static/img/powered-by-bgg.svg" }}
+{{- $svg = replaceRE `^<\?xml[^>]*>\s*` "" $svg }}
+{{- $svg = replace $svg `width="342px" height="76px"` `class="bgg-logo" width="342" height="76" role="img" aria-label="Powered by BoardGameGeek"` }}
+{{- $svg = replaceRE `<title>[^<]*</title>` "<title>Powered by BoardGameGeek</title>" $svg }}
+{{- $svg = replace $svg `fill="#3F3A60"` `class="bgg-lettering" fill="#3F3A60"` }}
+<div class="powered-by-bgg">
   <p>
     Game data from <a href="https://boardgamegeek.com/">BoardGameGeek</a>.
     <br />
-    <a href="https://boardgamegeek.com/">
-      <img src="{{ "img/powered-by-bgg.svg" | relURL }}"
-        alt="Powered by BoardGameGeek"
-        title="Powered by BoardGameGeek"
-        style="height: 48px; width: auto;" />
-    </a>
+    <a class="bgg-logo-link" href="https://boardgamegeek.com/" title="Powered by BoardGameGeek">{{ $svg | safeHTML }}</a>
   </p>
 </div>
 {{- end }}

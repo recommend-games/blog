@@ -1,0 +1,38 @@
+{{- /*
+  The picture on a post card: the post's share_img, looked up in the page
+  bundle and resized to WebP. When share_img is not a raster file in the
+  bundle (for example before sync_assets.py has run), the plain URL is used.
+  A post without share_img gets the logo and the category cubes instead.
+
+  Takes: a dict with
+  - page: the post;
+  - featured: true for the wide first card (it gets larger sizes);
+  - eager: true to load the image right away (the card is above the fold).
+*/ -}}
+{{- $p := .page -}}
+{{- $loading := cond .eager "eager" "lazy" -}}
+{{- $sizes := "(min-width: 1180px) 360px, (min-width: 700px) 45vw, 100vw" -}}
+{{- if .featured }}{{ $sizes = "(min-width: 1180px) 600px, (min-width: 821px) 52vw, 100vw" }}{{ end -}}
+{{- with $p.Params.share_img -}}
+  {{- $res := $p.Resources.GetMatch (strings.TrimPrefix $p.RelPermalink .) -}}
+  {{- if not $res }}{{ $res = $p.Resources.GetMatch (path.Base .) }}{{ end -}}
+  {{- if and $res (eq $res.ResourceType "image") (in (slice "png" "jpeg" "webp") $res.MediaType.SubType) -}}
+    {{- $small := $res -}}
+    {{- if gt $res.Width 640 }}{{ $small = $res.Resize "640x webp q85" }}{{ end -}}
+    {{- $large := $res -}}
+    {{- if gt $res.Width 1280 }}{{ $large = $res.Resize "1280x webp q85" }}{{ end -}}
+    <img src="{{ $small.RelPermalink }}"
+      {{- if ne $small.RelPermalink $large.RelPermalink }} srcset="{{ $small.RelPermalink }} {{ $small.Width }}w, {{ $large.RelPermalink }} {{ $large.Width }}w" sizes="{{ $sizes }}"{{ end }}
+      width="{{ $small.Width }}" height="{{ $small.Height }}" alt="" loading="{{ $loading }}" decoding="async"
+      {{- if $.eager }} fetchpriority="high"{{ end }}>
+  {{- else -}}
+    <img src="{{ . | relURL }}" alt="" loading="{{ $loading }}" decoding="async">
+  {{- end -}}
+{{- else -}}
+  <span class="ap-plate-fallback" aria-hidden="true">
+    {{- with site.Params.logo }}<img src="{{ . | relURL }}" alt="" width="96" height="96">{{ end -}}
+    <span class="ap-cube-row">
+      {{- with site.GetPage "/categories" }}{{ range .Pages.ByWeight }}<span class="ap-cube ap-topic-{{ .Params.colour }}"></span>{{ end }}{{ end -}}
+    </span>
+  </span>
+{{- end -}}

@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2023-nominations/sdj-all.webp
 author: Markus Shepherd
 type: post
 date: 2023-07-02T23:20:42+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2023

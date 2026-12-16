@@ -6,6 +6,8 @@ share_img: /posts/thoughts-on-spiel-des-jahres/sdj-all.webp
 author: Markus Shepherd
 type: post
 date: 2024-06-26T12:00:00+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - Spiel des Jahres
 ---
@@ -95,7 +97,7 @@ Another angle I've already alluded to is their focus on very light – one might
 
 Still, if one takes the *Kulturgut Spiel* concept seriously and regards board games as a form of art that's worth of academic study, shouldn't they also promote some of the the very deep and thoughtprovoking games that are being released off the beaten path? I think this is a very valid point and I wish the jury would find a way to achieve this goal. We shouldn't forget though that the award is only one aspect of the jury's work. Part of the licensing fees they collect for using their logo to promote the winners goes into [funding board game related topics](https://www.spiel-des-jahres.de/foerderprogramm/) [🗄️](https://web.archive.org/web/https://www.spiel-des-jahres.de/foerderprogramm/), such as games for libraries, schools, clubs etc, a [stipend](https://www.spiel-des-jahres.de/stipendium/) [🗄️](https://web.archive.org/web/https://www.spiel-des-jahres.de/stipendium/) for new game designers, [academic positions](https://www.spiel-des-jahres.de/jetzt-bewerben-postdoc-stelle-fuer-brettspiel-forschung/) [🗄️](https://web.archive.org/web/https://www.spiel-des-jahres.de/jetzt-bewerben-postdoc-stelle-fuer-brettspiel-forschung/) and an [initiative](https://www.spiel-des-jahres.de/spielend-fuer-toleranz/) [🗄️](https://web.archive.org/web/https://www.spiel-des-jahres.de/spielend-fuer-toleranz/) for tolerance and against racism.
 
-{{< img src="spielend-fuer-toleranz" size="x300" alt="Spielend für Toleranz" >}}
+{{< img src="spielend-fuer-toleranz" plate=true size="x300" alt="Spielend für Toleranz" >}}
 
 Are those the right projects? Are they enough? Hard to say, obviously. One problem the (German) board game industry has been facing for some time is the lack of political organisation. There's no central lobby group and hence very little political attention to board gaming. The jury is probably the group with the most resources and clout to make a difference, but an independent group of a dozen volunteers is certainly not the right entity to shoulder this task. In the absence of a better alternative, many people turn to the {{% sdj / %}} jury and somewhat expect to turn their influence and financial means into miracles. That's a lot to ask from an award that simply set out to find the best game amongst a handful of releases back in the 70s!
 

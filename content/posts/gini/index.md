@@ -6,6 +6,8 @@ share_img: /posts/rating-inequality-gini-coefficient/gini_coefficient.png
 author: Markus Shepherd
 type: post
 date: 2024-04-14T18:20:45+03:00
+categories:
+  - BGG data
 tags:
   - BoardGameGeek
   - Ratings
@@ -24,7 +26,7 @@ If lots of ratings mean a lots of eyes on a game, we can ask questions like: Wha
 
 The answer is pretty clear if we sort the games by their number of ratings and plot them from fewest to most:
 
-{{< img src="num_ratings" alt="The distribution of the number of ratings on BoardGameGeek, from fewest to most ratings per game" >}}
+{{< img src="num_ratings" plate=true alt="The distribution of the number of ratings on BoardGameGeek, from fewest to most ratings per game" >}}
 
 Note that in this plot and everything that follows, I only include ranked games, i.e., games with at least 30 ratings. This is partially for convenience (we have excellent [historical ranking data](https://github.com/beefsack/bgg-ranking-historicals) going back to 2016), but also because the BGG database is full of obscure games with very limited distribution and audience.
 
@@ -47,7 +49,7 @@ Enter the [Gini coefficient](https://en.wikipedia.org/wiki/Gini_coefficient). Th
 
 For this, we dive deeper into the question: What share of all ratings do the top X% of games have? This is the cumulative distribution of ratings, and it looks like this:
 
-{{< img src="gini_coefficient" alt="The share of the total ratings and the Gini coefficient of BoardGameGeek ratings" >}}
+{{< img src="gini_coefficient" plate=true alt="The share of the total ratings and the Gini coefficient of BoardGameGeek ratings" >}}
 
 The thin 45° line is the (hypothetical) perfectly equal distribution, where every game has exactly the same number of ratings; the thick curve is the actual cumulative distribution of ratings. The area between the two lines is (essentially[^gini-coefficient]) the Gini coefficient, which – as you can see – is **0.836** in our case. A perfectly equal distribution of ratings (every game has the same number of ratings) would have a Gini coefficient of 0, while a perfectly unequal distribution (one game would have *all* the ratings, whilst all others have none) would have a Gini coefficient of 1. So 0.836 is really high, meaning a *very* unequal distribution of ratings. This shouldn't come as a surprise to anyone following the glut of new games coming out every year, with only a few of them getting the lion's share of attention, whilst most of the rest languish in obscurity. Has this phenomenon changed over the years though? 🤔
 
@@ -56,13 +58,13 @@ The thin 45° line is the (hypothetical) perfectly equal distribution, where eve
 
 To answer that question, we can look at how the Gini coefficient has changed over time. Here's how it has evolved since late 2016:
 
-{{< img src="gini_coefficient_over_time" alt="The Gini coefficient of BoardGameGeek ratings over time" >}}
+{{< img src="gini_coefficient_over_time" plate=true alt="The Gini coefficient of BoardGameGeek ratings over time" >}}
 
 So, we started out this period with a little over 0.8 and have been steadily creeping up to over 0.835 today. This increase of inequality on a very high level is an interesting observation – and somewhat worrying. For comparison: The most unequal country in the world is considered to be South Africa 🇿🇦, with a Gini coefficient of 0.63. The US 🇺🇸 has a Gini coefficient of 0.40, Finland 🇫🇮 0.27 and Slovakia 🇸🇰 0.23, the lowest value in the world.[^wikipedia]
 
 Obviously, those values don't compare directly, but they serve as a reminder of just how unequal the baseline in 2016 was, and the situation has intensified since then. So, why is that? One obvious factor is the number of new games being released each year. Let's take a look at this plot:
 
-{{< img src="games_per_year" alt="The number of games released each year between 1990 and 2022" >}}
+{{< img src="games_per_year" plate=true alt="The number of games released each year between 1990 and 2022" >}}
 
 So, there's a lot to unpack here. Start from the bars in the background: they count the number of games released each year from 1990 to 2022. Just look at the explosive growth from 2013 through 2019 in particular – that's probably the influence of crowdfunding. The abrupt drop in 2020 is, of course, due to COVID–19. Interestingly, the number of releases haven't picked up since and 2019 remains the record year.
 

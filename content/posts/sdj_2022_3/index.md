@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2022-predictions-part-2/sdj-all.webp
 author: Markus Shepherd
 type: post
 date: 2022-07-14T00:00:00+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2022

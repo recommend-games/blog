@@ -6,6 +6,8 @@ share_img: /posts/elo-as-a-skill-o-meter/elo_distribution_snooker_tennis_wta.png
 author: Markus Shepherd
 type: post
 date: 2025-12-05T12:00:00+02:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Board games
@@ -48,7 +50,7 @@ The basic idea is simple: if a game is mostly luck and players' decisions don't 
 
 Let's make this more concrete. We've already calculated Elo ratings for snooker, so let's compare it to another English upper-class sport played on a green surface: tennis. Can you tell which one is more skill-based? To get a more objective answer, we look at the Elo distributions for both and see which one is wider:
 
-{{< img src="elo_distribution_snooker_tennis_wta" alt="The Elo distributions for Snooker and Tennis (WTA)" >}}
+{{< img src="elo_distribution_snooker_tennis_wta" plate=true alt="The Elo distributions for Snooker and Tennis (WTA)" >}}
 
 According to this plot, the Elo ratings of snooker players have a much higher peak and shorter tails, which suggests that outcomes are more influenced by luck. Tennis – at least on the WTA, the women's tour[^tennis-atp] – seems to show a wider spread and therefore more room for skill. But how do we know these distributions are even comparable? And can we turn that vague "more luck" or "more skill" into an actual number?
 
@@ -127,14 +129,14 @@ In the opposite extreme, there is a fixed skill ranking, and the strongest playe
 
 With the extremes out of the way, we can now blend them into an intermediate case: the *\\(p\\)-deterministic game*. The idea is simple. We fix an underlying skill ranking for all players. Before each match, we flip a weighted coin: with probability \\(p \in \[0,1\]\\) we play a game of pure skill, where that ranking decides the winner; with probability \\(1-p\\) we play a game of pure chance, where the winner is chosen at random. This little *Gedankenspiel* is easy to understand and reason about. It gives us an idealised example of a game with "roughly \\(p\\) parts skill and \\(1-p\\) parts luck", and it serves as the benchmark I promised – something we can later compare real games against. And because the rules are so simple, we can easily run simulations and calculate the resulting Elo distributions:
 
-{{< img src="elo_distribution_p_deterministic" alt="Elo distribution plots for various p-deterministic games" >}}
+{{< img src="elo_distribution_p_deterministic" plate=true alt="Elo distribution plots for various p-deterministic games" >}}
 
 
 ### What simulations tell us
 
 The first plot already shows the basic pattern: as we turn up \\(p\\) and let skill matter more often, the Elo distribution gets wider and wider. To make this easier to see, we can just take the standard deviation \\(\sigma\\) of each distribution and plot it against \\(p\\):
 
-{{< img src="p_deterministic_vs_sigma_two_players" alt="σ vs p for two players" >}}
+{{< img src="p_deterministic_vs_sigma_two_players" plate=true alt="σ vs p for two players" >}}
 
 The result is a smooth, monotone curve: higher \\(p\\) consistently leads to a larger Elo spread \\(\sigma\\). That gives us exactly what we wanted – a way to translate those abstract standard deviations into a more tangible "skill fraction" \\(p\\). Later on, when we look at real games, we'll be able to say "this game behaves roughly like a 70%-skill world" by matching its Elo spread to this benchmark curve.
 

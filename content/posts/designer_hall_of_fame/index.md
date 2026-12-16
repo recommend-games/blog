@@ -6,6 +6,8 @@ share_img: /posts/game-designer-hall-of-fame/sdj-all.webp
 author: Markus Shepherd
 type: post
 date: 2024-05-17T12:00:00+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - Spiel des Jahres
   - Kennerspiel des Jahres

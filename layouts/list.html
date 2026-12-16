@@ -1,0 +1,31 @@
+{{- /*
+  Copied from Beautiful Hugo v5.3.0 (see "Updating Hugo and the theme" in
+  README.md before updating the theme).
+
+  Site override of the theme's list.html (home, sections and tag pages): the
+  posts as a grid of cards. Only the first page of the home page opens with
+  a wide card, the latest post. It paginates through the
+  theme's func/paginate.html, like the theme, so <head> and body agree on
+  the pages.
+*/ -}}
+{{ define "main" }}
+  {{- $pag := partial "func/paginate.html" . }}
+  {{- $isFront := and .IsHome (eq $pag.PageNumber 1) }}
+  <div class="ap-wrap ap-list" role="main">
+    {{ with .Content }}
+      <div class="content-section">
+        {{ . }}
+      </div>
+    {{ end }}
+    <div class="posts-list ap-cards">
+      {{- range $i, $p := $pag.Pages }}
+        {{- $first := eq $i 0 }}
+        {{ partial "ap/card.html" (dict "page" $p "featured" (and $first $isFront) "flag" (cond (and $first $isFront) "Latest post" "")) }}
+        {{- if and $first $isFront (gt (len $pag.Pages) 1) }}
+        <div class="ap-rule-label" aria-hidden="true">More recent posts</div>
+        {{- end }}
+      {{- end }}
+    </div>
+    {{ partial "paginator.html" . }}
+  </div>
+{{ end }}

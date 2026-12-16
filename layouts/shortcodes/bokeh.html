@@ -1,11 +1,15 @@
-{{ $item := $.Page.Resources.GetMatch (.Get 0)}}
-<div id="{{ .Get 0 }}">
+{{- /* A Bokeh chart from a JSON file in the page bundle. src: the file
+       name; plate=true: put it on a plate. */ -}}
+{{ $name := .Get "src" }}
+{{ $item := $.Page.Resources.GetMatch $name }}
+{{ if not $item }}{{ errorf "bokeh: no page resource matches %q at %s" $name .Position }}{{ end }}
+<div id="{{ $name }}"{{ if eq (printf "%v" (.Get "plate")) "true" }} class="ap-plated"{{ end }}>
   <script charset="utf-8" type="text/javascript">
     var xmlhttp = new XMLHttpRequest();
     xmlhttp.onreadystatechange = function() {
       if (this.readyState == 4 && this.status == 200) {
         var item = JSON.parse(this.responseText);
-        Bokeh.embed.embed_item(item, "{{ .Get 0 }}");
+        Bokeh.embed.embed_item(item, "{{ $name }}");
       }
     };
     xmlhttp.open("GET", "{{ $item.RelPermalink }}", true);

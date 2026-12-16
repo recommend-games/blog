@@ -5,6 +5,8 @@ share_img: /posts/reverse-engineering-boardgamegeek-ranking-part-2/ratings.png
 author: Markus Shepherd
 type: post
 date: 2021-01-26T22:24:00+02:00
+categories:
+  - BGG data
 tags:
   - BoardGameGeek
   - BGG
@@ -28,11 +30,11 @@ One detail however we touched on in passing, but did not resolve, is how that nu
 
 In order to tackle this question, we need to compare that dummy number to the total number of ratings over time. Fortunately, thanks to the scraping done for [Recommend.Games](https://recommend.games/), we have access to the [BGG games data](https://boardgamegeek.com/thread/2287371/boardgamegeek-games-and-ratings-datasets) over the past year or so. Using these snapshots, we observe how the number of games and ratings in the database has grown:
 
-{{< img src="games" alt="Number of games and ratings on BGG over time" >}}
+{{< img src="games" plate=true alt="Number of games and ratings on BGG over time" >}}
 
 We can now repeat the exact same calculation we did in the [previous post]({{<ref "posts/reverse_engineer_bgg/index.md#optimisation">}}): For each point in time, the algorithm searches for the number of dummy ratings that yields an estimated geek score closest to the actual score. Now, we have a bunch of data points that correlate the total number of ratings with the number of dummies used at that time. Here's what it looks like:
 
-{{< img src="ratings" alt="Number of total ratings vs dummy ratings" >}}
+{{< img src="ratings" plate=true alt="Number of total ratings vs dummy ratings" >}}
 
 We get a pretty nice straight line – the dashed line in the plot is fitted with linear regression, i.e., the straight line that most closely fits our data. Its formula is:
 

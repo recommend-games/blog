@@ -35,7 +35,7 @@ hugo --minify                   # production build into public/
 and CSVs from `experiments/`) into their post bundles and regenerates
 `content/posts/.gitignore` so the copies are not committed. Every mapped
 source is required: the script exits non-zero if any is missing. Re-run it
-whenever an experiment's output changes. Without it, the `img` and `video`
+whenever an experiment's output changes. Without it, the `img` and `animation`
 shortcodes fail the build with the name of the missing resource.
 
 ## CI and deployment
@@ -53,28 +53,150 @@ so nothing runs twice):
 - `layouts/_default/rss.xml` is Hugo's embedded RSS template with
   `.Summary` replaced by `.Content`, so feeds carry full posts. Keep this
   override until Hugo or the theme offer full-content feeds.
-- `layouts/shortcodes/` holds the site's own shortcodes (`img`, `video`,
-  `game`, `sdj`, …). Only `video` shadows a theme shortcode: ours plays
-  inline like a GIF (autoplay, loop, muted, no controls) and matches `src`
-  without its extension, whereas the theme's shows controls and needs the
-  exact file name. Keep ours unless posts are migrated to that behaviour.
+- `layouts/shortcodes/` holds the site's own shortcodes (`img`,
+  `animation`, `game`, `sdj`, …). `animation` plays a video inline like a
+  GIF (autoplay, loop, muted, no controls) and matches `src` without its
+  extension; the theme's own `video` shortcode shows controls and needs the
+  exact file name. Don't give a shortcode a name the theme already uses:
+  `hugo server` then mixes up the two when the file changes.
+- `layouts/list.html`, `layouts/_partials/nav.html` and
+  `layouts/_partials/header.html` are copies of the theme's files of the
+  same names, changed for the site's own look (see below).
+- `layouts/taxonomy.html` is a copy of the theme's index of tags and
+  categories, changed so that categories show their own titles in the
+  legend's order. Tags are listed as in the theme.
+- Those four copies were taken from Beautiful Hugo v5.3.0, as their header
+  comments say; a theme update must carry the theme's changes to them over
+  (see Updating Hugo and the theme).
+- `layouts/_partials/after_content.html` and
+  `layouts/_partials/head_custom.html` fill hooks that the theme leaves
+  empty. The first adds the "Powered by BGG" credit to posts with
+  `bgg_data: true`, inlining the logo so that dark mode can turn its
+  lettering light; the second preloads the fonts.
+
+## Look and feel
+
+The site keeps the theme's structure and scripts but has its own look:
+
+- `assets/css/custom.css` holds all the styles: the fonts, the colours for
+  light and dark mode (mapped onto the theme's `--bh-*` and `--dark-*`
+  variables), and the rules for the navbar, home page, post cards, post
+  body, tables and footer. The theme loads it after its own CSS.
+- The fonts, Archivo for headings and Source Serif 4 for text, are
+  self-hosted in `static/fonts/` next to their SIL Open Font License texts.
+  `webFonts: false` in `hugo.yaml` stops the theme from loading its Google
+  Fonts, and `layouts/_partials/head_custom.html` preloads the two main
+  files.
+- Every post names one category in its front matter
+  (`categories: [BGG data]`). Each category has a page,
+  `content/categories/<name>/_index.md`, with its exact title, the colour
+  of its cube and its place in the home page legend (`weight`); a new
+  category needs one. The legend and the post headers link to these pages.
+- Images, videos and Bokeh charts stand on their own. Plots and
+  screenshots get `plate=true` on the `img`, `animation` or `bokeh` shortcode
+  (`{{% bokeh src="x.json" plate=true %}}`), which puts them on a white plate
+  (dimmed in dark mode); box covers, photos, logos and animations don't.
+- The award shortcodes (`sdj`, `kdj`, `kindersdj`) print the name in bold
+  after a pawn in the award's colour. Use them for every mention of an
+  award rather than colouring text by hand.
+- The byline of a post by the site's author shows the avatar set in
+  `Params.author.avatar` (an image in the About page's bundle).
+- `layouts/_partials/nav.html` is a sticky bar with the logo and the title.
+  `layouts/_partials/header.html` renders the home masthead and the headers
+  of posts, pages and lists.
+- `layouts/list.html` shows the home page, sections and tag pages as a grid
+  of cards (`layouts/_partials/ap/card.html`), the first one wide. A card's
+  picture is the post's `share_img`, resized by
+  `layouts/_partials/ap/card-image.html`.
 
 ## Updating Hugo and the theme
 
-This procedure also applies to the
-[RH blog](https://gitlab.com/mshepherd/riemannhypothesis.blog), which shares
-the same baseline.
+The site copies some of the theme's templates and restyles the rest, so an
+update can break the look while the build still passes and the HTML barely
+changes. Work through every step below; `<old>` and `<new>` are the pinned
+and the candidate theme tags.
 
 1. Read the [Hugo release notes](https://github.com/gohugoio/hugo/releases)
    and the theme's commits since the pinned tag. Look for deprecations and
-   template changes.
-2. Build the current pin and the candidate from clean checkouts, each in the
+   template changes, above all in the files listed in steps 2 to 5.
+2. **Templates copied from the theme.** See what the theme changed in its
+   own versions of the four copies, and carry over every change that still
+   applies; then update the version in their header comments:
+
+   ```bash
+   git -C themes/beautifulhugo diff <old> <new> -- \
+     layouts/list.html layouts/taxonomy.html \
+     layouts/_partials/nav.html layouts/_partials/header.html
+   ```
+
+   For the two hooks (`after_content.html`, `head_custom.html`), check that
+   the theme still calls them (`grep -rn after_content\|head_custom
+   themes/beautifulhugo/layouts`).
+3. **Hugo's RSS template.** `layouts/_default/rss.xml` is Hugo's embedded
+   RSS template with `.Summary` replaced by `.Content` in `<description>`.
+   Compare it with the embedded template of the new Hugo version (in
+   Hugo's repository under `tpl/tplimpl/embedded/templates/`) and carry
+   over the changes, keeping `.Content`.
+4. **Styles.** `assets/css/custom.css` builds on the theme's CSS, and no
+   build checks that. Diff the theme's styles and front-end libraries
+   (`git -C themes/beautifulhugo diff <old> <new> -- assets/css
+   data/beautifulhugo/vendor.toml`) and check what `custom.css` relies on:
+   - the theme's `--bh-*` and `--dark-*` variables, which the "Theme
+     variables" section of `custom.css` sets;
+   - the theme's class names: `.navbar-custom`, `.post-preview`,
+     `.post-pager`, `.blog-tags`, `ul.share`, `.footer-links`, `.toc-panel`
+     and others;
+   - the dark-mode link rule `[data-theme="dark"] p a` in the theme's
+     `dark.css`, which `custom.css` beats with `p.`-prefixed selectors;
+   - Bootstrap 5.3 and Font Awesome 7 as loaded by the theme
+     (`vendor.toml`): `--bs-*` variables, `--fa-inverse` and the
+     `fa-stack` markup of the footer icons, which the BoardGameGeek icon
+     (`.ap-icon-bgg`) imitates;
+   - workarounds for theme bugs, each explained by a comment in
+     `custom.css`: the body fixed at 100vh, the navbar shrinking on scroll,
+     the post pager shown on wide screens and the 404 page's padding. Drop
+     a workaround once the theme fixes the bug.
+5. **Theme settings and data.** The footer's icons, links and order come
+   from the theme's registry `data/beautifulhugo/social.toml`, keyed by
+   `Params.author` in `hugo.yaml`; BoardGameGeek is a `custom` entry.
+   `webFonts: false` keeps the theme from loading Google Fonts. The share
+   buttons are hard-coded in the theme's `share-links.html` and still show
+   Twitter's old bird: check whether the update changes that.
+6. Build the current pin and the candidate from clean checkouts, each in the
    official image (`ghcr.io/gohugoio/hugo:<version>`).
-3. Compare the outputs: the set of generated paths, `index.xml`,
+7. Compare the outputs: the set of generated paths, `index.xml`,
    `sitemap.xml`, `<img>`/`<video>` counts and a normalised diff of the
    HTML. Resized images are renamed whenever Hugo's processing hash
    changes, which is expected. Review every remaining difference.
-4. Run `hugo --logLevel info` and check for deprecation notices.
-5. Bump the image tag in `.gitlab-ci.yml`, the theme submodule and the
-   table above in one merge request. Check the branch pipeline before
-   merging.
+8. Run `hugo --logLevel info` and check for deprecation notices.
+9. **Look at the site** in light mode, dark mode and at phone width
+   (390 px), next to the current live site:
+   - the home page and `/page/2/` (cards, legend, hero card on page 1
+     only);
+   - a category page and `/categories/`;
+   - a post with tables and award pawns (e.g. the Game Designer Hall of
+     Fame), a post with Bokeh charts (e.g. SUSD effect 2), a Spiel des
+     Jahres predictions post full of box covers, and a World Cup post with
+     the bracket animation;
+   - a post's header (category, avatar), its end (BGG credit, categories,
+     tags, share buttons, pager) and the footer;
+   - the 404 page.
+
+   Look for colours or fonts falling back to the theme's, plates around
+   images that shouldn't have one (or missing where `plate=true`), a navbar
+   that stops sticking, and anything wider than the screen.
+10. Bump the image tag in `.gitlab-ci.yml`, the theme submodule and the
+    table above in one merge request. Check the branch pipeline before
+    merging.
+
+The [RH blog](https://gitlab.com/mshepherd/riemannhypothesis.blog) shares
+the Hugo and theme pins with this site but not its templates and styles:
+steps 1 and 6 to 10 apply there, steps 2 to 5 only to what it overrides
+itself.
+
+## Troubleshooting
+
+- An image shows blank under `hugo server` but fine in a `hugo` build:
+  `hugo server` reuses processed images already in `public/`, including
+  empty ones left by an interrupted run, and `--ignoreCache` doesn't touch
+  them. Delete `public/` (it is build output) and restart the server.

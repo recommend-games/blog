@@ -5,6 +5,8 @@ share_img: /posts/recommend-games-ranking/history_crop.png
 author: Markus Shepherd
 type: post
 date: 2022-02-22T22:02:22+02:00
+categories:
+  - BGG data
 tags:
   - news
   - ranking
@@ -23,7 +25,7 @@ Recommendations are based on a technique known as collaborative filtering. Basic
 
 So, why change this and create a new ranking? There's a number of problems with the old ranking. For one, it's really swingy.[^stochastic] Seriously, just take a look at the [history](https://recommend.games/#/history/fac):[^smoothed]
 
-[{{< img src="history_crop" size="x300" alt="Ancient history" >}}](history_full.png)
+[{{< img src="history_crop" plate=true size="x300" alt="Ancient history" >}}](history_full.png)
 
 Maybe more importantly, the exact algorithm to determine those recommendations for new users is extremely obscure. There's been a [long-standing ticket](https://gitlab.com/recommend.games/board-game-recommender/-/issues/38) to find out what's going on. The answer isn't documented anywhere, but you can find it somewhere in [these lines of code](https://github.com/apple/turicreate/blob/30eced4508bf86c4c59a1fef96bd0b23363db283/src/toolkits/recsys/models/itemcf.cpp#L194). Let me know if you can make sense of them, I've simply given up at some point.
 
@@ -42,7 +44,7 @@ For the first point we count each calendar month that the user was active on BGG
 
 The second point is a little trickier. Mathematically speaking, we want to assess how closely a user's ratings follow a normal distribution. There are a couple of neat statistical tests that do that, the one that's considered best is the [Shapiro–Wilk test](https://en.wikipedia.org/wiki/Shapiro%E2%80%93Wilk_test). What we care about is a number between 0 and 1 that somehow measures how much a user's rating distribution resembles a bell. Take, for instance, Tom Vasel's ratings. He clearly users a nice spread for his ratings:
 
-{{< img src="tomvasel" size="x300" alt="Tom Vasel's ratings" >}}
+{{< img src="tomvasel" plate=true size="x300" alt="Tom Vasel's ratings" >}}
 
 If on the other hand a user only ever rates games with a 10, never any other score, their factor would be 0, and again, they wouldn't take part in the R.G rankings calculations.
 

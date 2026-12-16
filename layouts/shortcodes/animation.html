@@ -1,7 +1,11 @@
+{{- /* An animation: a looping, muted video from the page bundle. src: the file name,
+       without extension if unambiguous; alt; style; controls=true;
+       plate=true: put it on a plate. */ -}}
 {{- $src := .Page.Resources.GetMatch (printf "%s*" (.Get "src")) -}}
-{{- if not $src }}{{ errorf "video: no page resource matches %q at %s" (.Get "src") .Position }}{{ end -}}
+{{- if not $src }}{{ errorf "animation: no page resource matches %q at %s" (.Get "src") .Position }}{{ end -}}
 <video
 	autoplay loop muted playsinline preload="auto"
+	{{- if eq (printf "%v" (.Get "plate")) "true" }} class="ap-plated"{{ end }}
 	style="max-width: 100%; height: auto;{{ with .Get "style" }} {{ . | safeCSS }}{{ end }}"
 	{{- if eq (.Get "controls") "true" }} controls{{ end }}>
 	<source src="{{ $src.RelPermalink }}" type="{{ $src.MediaType.Type }}">

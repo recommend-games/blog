@@ -1,0 +1,114 @@
+{{- /*
+  Copied from Beautiful Hugo v5.3.0 (see "Updating Hugo and the theme" in
+  README.md before updating the theme).
+
+  Site override of the theme's header.html, one header per kind of page:
+  - home: the masthead (logo, wordmark, tagline and the category legend,
+    each entry a link to the category's page);
+  - posts: category (a link), title, subtitle and a line with author, date
+    and reading time. A post by the site's author (Params.author.name)
+    shows the avatar (Params.author.avatar, an image in a page bundle)
+    next to the name, both linking to the page that holds the image;
+  - other pages (About, Donations): title and subtitle;
+  - the tag index: the title;
+  - sections and tag pages: the kind, the title and the number of posts.
+  The theme's big header images (bigimg) are not supported: the site does
+  not use them.
+*/ -}}
+{{- $isPost := and .IsPage (in (partial "func/main-sections.html" .) .Type) -}}
+{{- $colClass := cond .Params.fullWidth "col-12" "col-md-10 offset-md-1" -}}
+{{- if .IsHome }}
+<header class="ap-wrap ap-masthead">
+  <div class="ap-masthead-brand">
+    {{- with .Site.Params.logo }}
+    <img class="ap-masthead-logo ap-logo" src="{{ strings.TrimPrefix "/" . | relURL }}" alt="" width="96" height="96">
+    {{- end }}
+    {{- /* The wordmark splits "Analysis Paralysis" so that the two "alysis"
+           line up; the hidden span gives the plain title to screen readers. */}}
+    <h1 class="ap-wordmark">
+      <span class="visually-hidden">{{ .Site.Params.homeTitle | default .Site.Title }}</span>
+      <span class="ap-wordmark-grid" aria-hidden="true"><span>An</span><span>alysis</span><span>Par</span><span>alysis</span></span>
+    </h1>
+  </div>
+  <div class="ap-masthead-text">
+    {{- with .Site.Params.subtitle }}
+    <p class="ap-tagline">{{ replaceRE "❤️?" `<span class="ap-heart" role="img" aria-label="love">&#x2665;&#xFE0E;</span>` (htmlEscape .) | safeHTML }}</p>
+    {{- end }}
+    {{- with site.GetPage "/categories" }}{{ with .Pages.ByWeight }}
+    <ul class="ap-legend" aria-label="Categories">
+      {{- range . }}
+      <li class="ap-topic-{{ .Params.colour }}"><a href="{{ .RelPermalink }}"><span class="ap-cube" aria-hidden="true"></span>{{ .Title }}</a></li>
+      {{- end }}
+    </ul>
+    {{- end }}{{ end }}
+  </div>
+  {{ partial "header_custom.html" . }}
+</header>
+{{- else if .IsPage }}
+<header class="ap-header">
+  <div class="container">
+    <div class="row">
+      <div class="{{ $colClass }}">
+        <div class="ap-post-header">
+          {{- if $isPost }}{{ with partial "ap/category.html" . }}
+          <p class="ap-kicker ap-topic-{{ .colour }}"><a href="{{ .url }}"><span class="ap-cube" aria-hidden="true"></span>{{ .name }}</a></p>
+          {{- end }}{{ end }}
+          <h1 class="ap-title">{{ .Title }}</h1>
+          {{- with .Params.subtitle }}
+          <p class="ap-dek">{{ . }}</p>
+          {{- end }}
+          {{- if $isPost }}
+          {{- $format := partial "func/date-format.html" . }}
+          <p class="ap-meta">
+            {{- with partial "author_list.html" . }}
+            {{- $avatar := "" }}{{ $home := "" }}
+            {{- if and (eq (len .) 1) (eq (index . 0).name site.Params.author.name) }}
+              {{- with site.Params.author.avatar }}
+                {{- $file := path.Base . }}
+                {{- with site.GetPage (printf "/%s" (path.Dir .)) }}
+                  {{- $home = .RelPermalink }}
+                  {{- with .Resources.GetMatch $file }}{{ $avatar = .Fill "96x96 webp q85 Center" }}{{ end }}
+                {{- end }}
+              {{- end }}
+            {{- end }}
+            <span class="ap-meta-author">
+              {{- if $avatar }}<a href="{{ $home }}"><img class="ap-avatar" src="{{ $avatar.RelPermalink }}" alt="" width="28" height="28">{{ (index . 0).name }}</a>
+              {{- else }}
+              {{- range $i, $a := . }}{{ if $i }}, {{ end }}{{ if $a.url }}<a href="{{ $a.url }}">{{ $a.name }}</a>{{ else }}{{ $a.name }}{{ end }}{{ end -}}
+              {{- end -}}
+            </span>
+            {{- end }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ time.Format $format .Date }}</time>
+            {{- if $.Param "readingTime" }}
+            <span>{{ .ReadingTime }} min read</span>
+            {{- end }}
+          </p>
+          {{- end }}
+        </div>
+      </div>
+    </div>
+  </div>
+  {{ partial "header_custom.html" . }}
+</header>
+{{- else if eq .Kind "taxonomy" }}
+<header class="ap-header">
+  <div class="container">
+    <div class="row">
+      <div class="{{ $colClass }}">
+        <h1 class="ap-title">{{ .Title }}</h1>
+      </div>
+    </div>
+  </div>
+  {{ partial "header_custom.html" . }}
+</header>
+{{- else }}
+{{- $count := len (partial "func/list-pages.html" .) }}
+<header class="ap-wrap ap-list-header">
+  {{- if eq .Kind "term" }}
+  <p class="ap-kicker">{{ .Data.Singular | title }}</p>
+  {{- end }}
+  <h1 class="ap-title">{{ .Title }}</h1>
+  <p class="ap-list-count">{{ $count }} {{ cond (eq $count 1) "post" "posts" }}</p>
+  {{ partial "header_custom.html" . }}
+</header>
+{{- end }}

@@ -1,0 +1,13 @@
+{{- /*
+  A post's category: the first in its front matter, with its exact name,
+  its cube colour and the URL of its page, all from the category's page
+  (content/categories/<name>/_index.md). Returns a dict (name, colour, url),
+  or "" for a post without a category.
+*/ -}}
+{{- $category := "" -}}
+{{- with .GetTerms "categories" -}}
+  {{- with index . 0 -}}
+    {{- $category = dict "name" .Title "colour" (.Params.colour | default "") "url" .RelPermalink -}}
+  {{- end -}}
+{{- end -}}
+{{- return $category -}}

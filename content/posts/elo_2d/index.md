@@ -6,6 +6,8 @@ share_img: /posts/world-cup-2026-knockouts/knockout_bracket_share.png
 author: Markus Shepherd
 type: post
 date: 2026-06-28T15:45:11+03:00
+categories:
+  - Elo series
 tags:
   - Elo rating
   - Football
@@ -50,7 +52,7 @@ There's no single lesson here beyond the obvious one the [snooker write-ups]({{<
 
 The group stage is done, so instead of simulating 72 matches and then the knockouts, the engine only needs to simulate forward from the Round of 32 – much like the [snooker simulations]({{<ref "posts/elo_2b/index.md">}}) that always started from a fixed draw.
 
-{{< video src="bracket_and_counter" alt="Animation of the simulated brackets freezing into the predicted average while the title-win counter fills in" >}}
+{{< animation src="bracket_and_counter" alt="Animation of the simulated brackets freezing into the predicted average while the title-win counter fills in" >}}
 
 Here is the left-hand panel of that animation, frozen for inspection:
 
@@ -96,7 +98,7 @@ Both did. They're converging.[^vig-and-odds]
 
 And the same picture plotted log-log, so the disagreements stand out:
 
-{{< img src="market_vs_model" alt="Log-log scatter of conditional model versus Polymarket title probabilities, with the diagonal marked and the biggest disagreements labelled" >}}
+{{< img src="market_vs_model" plate=true alt="Log-log scatter of conditional model versus Polymarket title probabilities, with the diagonal marked and the biggest disagreements labelled" >}}
 
 The most famous edge – 🇪🇸 Spain's +19.3pp – has shrunk to +14.2pp. Not because the model held firm while the market caught up: both moved. The model cooled on 🇪🇸 Spain (35.3% → 24.7%); the market went further still (16.0% → 10.5%). 🇦🇷 Argentina is the mirror: here the market did the catching up. Polymarket nearly tripled their implied chance from 8.3% to 22.0% while the model climbed more modestly (23.0% → 31.8%), narrowing the gap from +14.7pp to +9.8pp – but leaving 🇦🇷 Argentina as the clearest model-vs-market disagreement that remains.
 

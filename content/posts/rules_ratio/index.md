@@ -6,6 +6,8 @@ share_img: /posts/rules-ratio/residual_rules_ratio_vs_complexity.png
 author: Markus Shepherd
 type: post
 date: 2026-03-12T00:41:55+02:00
+categories:
+  - BGG data
 tags:
   - Rules ratio
   - W. Eric Martin
@@ -34,7 +36,7 @@ The basic idea behind the Rules Ratio is to look at how many rules questions a g
 
 Concretely, consider one of my favourite games: {{% game 51 %}}Ricochet Robots{{% /game %}}. As of the time of writing, there are a total of [183 forum threads](https://boardgamegeek.com/boardgame/51/ricochet-robots/forums/0) [🗄️](https://web.archive.org/web/https://boardgamegeek.com/boardgame/51/ricochet-robots/forums/0), 22 of which concern rules:
 
-{{% img src="ricochet_robots" alt="Screenshot of Ricochet Robots forums, highlighting the total thread count (183) and the number of rules questions (22)." %}}
+{{< img src="ricochet_robots" plate=true alt="Screenshot of Ricochet Robots forums, highlighting the total thread count (183) and the number of rules questions (22)." >}}
 
 So its RR is \\(22 / 183 \approx 12\\%\\). Simple and to the point.
 
@@ -89,7 +91,7 @@ For this article, the intuition is simple: heavier games should generate more ru
 
 Let's visualise this:
 
-{{% bokeh "rules_ratio_vs_complexity.json" %}}
+{{% bokeh src="rules_ratio_vs_complexity.json" plate=true %}}
 
 Every dot represents a game, positioned by its complexity (x-axis) and RR (y-axis). Games with more ratings will be larger, while the colour encodes the game type. This is an interactive plot, so I'll invite you to explore it by hovering over the dots and finding your favourite game. (For readability, the plot only includes games in the BGG top 1000 or with ≥10k ratings.)
 
@@ -156,7 +158,7 @@ In theory, RRR ranges from −100 to +100 wem (a game can’t have less than 0% 
 
 What does this look like in practice? First, let's do the same plot as before, but with RRR instead of RR:
 
-{{% bokeh "residual_rules_ratio_vs_complexity.json" %}}
+{{% bokeh src="residual_rules_ratio_vs_complexity.json" plate=true %}}
 
 Note how the upward trend has turned into a horizontal line. This is the same idea we used to [debias the BGG rankings]({{<ref "posts/debiased_rankings/index.md">}}).
 

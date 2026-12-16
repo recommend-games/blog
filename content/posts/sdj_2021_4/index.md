@@ -5,6 +5,8 @@ share_img: /posts/spiel-des-jahres-2021-winners/318977.jpg
 author: Markus Shepherd
 type: post
 date: 2021-07-27T00:00:00+03:00
+categories:
+  - Spiel des Jahres
 tags:
   - SdJ
   - SdJ 2021
