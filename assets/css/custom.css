@@ -298,13 +298,15 @@ body.nav-short-permanent .navbar-custom {
   box-shadow: 0 0 0 2px var(--ap-accent);
 }
 
+/* Bootstrap draws the bars as a background image in 75% grey; as a mask
+   they take the ink colour of the other buttons, in both themes, and the
+   thicker stroke matches the weight of the Font Awesome icons. */
 .navbar-custom .navbar-toggler-icon {
   width: 22px;
   height: 22px;
-}
-
-[data-theme="dark"] .navbar-custom .navbar-toggler-icon {
-  filter: invert(1);
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") center / 100% no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3E%3Cpath stroke='black' stroke-linecap='round' stroke-miterlimit='10' stroke-width='3' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E") center / 100% no-repeat;
 }
 
 /* Wide screens: brand on the left, then the menu, then the buttons. */
@@ -329,6 +331,26 @@ body.nav-short-permanent .navbar-custom {
 
   .navbar-custom .navbar-nav .nav-link {
     padding-inline: 0;
+  }
+}
+
+/* Phones: a smaller brand and narrower buttons keep the bar on one row down
+   to 360px; at full size it needs 414px. The buttons stay 44px tall. */
+@media (max-width: 419.98px) {
+  .navbar-custom .ap-brand {
+    gap: 8px;
+    margin-right: 8px;
+    font-size: 16px;
+  }
+
+  .navbar-custom .ap-brand img {
+    width: 26px;
+    height: 26px;
+  }
+
+  .navbar-custom .theme-toggle,
+  .navbar-custom .navbar-toggler {
+    width: 40px;
   }
 }
 
@@ -391,7 +413,9 @@ body.nav-short-permanent .navbar-custom {
   justify-self: end;
 }
 
-.ap-wordmark-grid > :nth-child(even) {
+/* Accent on "alysis" of Analysis and "Par" of Paralysis: a 2×2 checkerboard. */
+.ap-wordmark-grid > :nth-child(2),
+.ap-wordmark-grid > :nth-child(3) {
   color: var(--ap-accent);
 }
 
@@ -1612,6 +1636,14 @@ footer .credits a:hover {
 
   article.blog-post > .ap-plated {
     padding: 10px;
+  }
+}
+
+/* Phones: the dice next to the wordmark would push it past the margin, and
+   the navbar right above shows the same dice anyway. */
+@media (max-width: 419.98px) {
+  .ap-masthead-logo {
+    display: none;
   }
 }
 
