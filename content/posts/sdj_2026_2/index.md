@@ -37,7 +37,7 @@ bgg_data: true
 
 {{< img src="sdj-all" size="x300" alt="Spiel des Jahres" >}}
 
-[Nominations are out](https://www.spiel-des-jahres.de/preistraeger/best-of-2026/) [🗄️](https://web.archive.org/web/https://www.spiel-des-jahres.de/preistraeger/best-of-2026/)! The jury selected a total of sixteen games for their longlists, nine for {{% sdj / %}} and seven for {{% kdj / %}}. Out of these games, three games each are nominated for the two awards and can hope to get the coveted meeple added to their covers on July 12.
+[Nominations are out](https://www.spiel-des-jahres.de/preistraeger/best-of-2026/) [🗄️](https://web.archive.org/web/20260519/https://www.spiel-des-jahres.de/preistraeger/best-of-2026/)! The jury selected a total of sixteen games for their longlists, nine for {{% sdj / %}} and seven for {{% kdj / %}}. Out of these games, three games each are nominated for the two awards and can hope to get the coveted meeple added to their covers on July 12.
 
 Let's dive straight into the nominations and recommendations, before we discuss how good (or bad) [my predictions]({{<ref "posts/sdj_2026/index.md">}}) were and whether they agreed with our [{{% kdj %}}Kennerspiel{{% /kdj %}} score]({{<ref "posts/kennerspiel/index.md">}}).
 

@@ -74,7 +74,7 @@ That, plus a host bonus of +100 Elo whenever a host plays in its own country, is
 
 ## Who's on top? Current Elo and the draw
 
-Here is the snapshot we're starting from. All Elo ratings are from [eloratings.net](https://eloratings.net/) [🗄️](https://web.archive.org/web/https://eloratings.net/) on 2026-06-10 – one day before the opener.[^elo-source]
+Here is the snapshot we're starting from. All Elo ratings are from [eloratings.net](https://eloratings.net/) [🗄️](https://web.archive.org/web/20260611/https://eloratings.net/) on 2026-06-10 – one day before the opener.[^elo-source]
 
 | Rank | Team        | Group |   Elo | FIFA rank |
 |-----:|:------------|:-----:|------:|----------:|
@@ -211,7 +211,7 @@ If the model holds up I'll come back in seven weeks for a *did we get it right?*
 [^combinations]: This number comes from the number of possible combinations, calculated via the good old binomial coefficient: \\({12 \choose 8} = \frac{12!}{8! \cdot 4!} = 495\\). I'm glad you've asked.
 [^poisson-choice]: A more sophisticated model would let the two lambdas vary independently (a so-called bivariate Poisson, or a Dixon-Coles correction for the empirically thin draw shoulders). I've deliberately kept v1 honest about its limits – one tunable parameter, one Elo input and no team-specific attack/defence ratings.
 [^tiebreaks]: FIFA's full procedure also includes a fair-play / conduct score before falling back to FIFA rank, which the simulator deliberately doesn't model – yellow- and red-card counts aren't an Elo-derivable quantity.
-[^elo-source]: [eloratings.net](https://eloratings.net/) [🗄️](https://web.archive.org/web/https://eloratings.net/) maintains the established World Football Elo Ratings, updated after every international match. The simulator freezes the snapshot at 2026-06-10 20:33 UTC so that results from inside the tournament can't quietly feed back into the forecast mid-run.
+[^elo-source]: [eloratings.net](https://eloratings.net/) [🗄️](https://web.archive.org/web/20260611/https://eloratings.net/) maintains the established World Football Elo Ratings, updated after every international match. The simulator freezes the snapshot at 2026-06-10 20:33 UTC so that results from inside the tournament can't quietly feed back into the forecast mid-run.
 [^group-d]: Group D is also the group where the model's biggest *home* effect lives: without the +100 Elo bonus, the 🇺🇸 United States would be a long way behind 🇹🇷 Turkey and 🇵🇾 Paraguay for qualification rather than essentially tied. The bonus doesn't carry into the knockouts, though – so even a 🇺🇸 USA win in Group D leaves them up against 🇪🇸 Spain's half of the bracket with a vanilla 1726 Elo.
 [^market-snap]: Polymarket prices change minute by minute; the comparison is a single snapshot taken just before the tournament started. By the time you read this, the numbers will already have drifted – 🇪🇸 Spain in particular will be priced very differently after match one, regardless of what happens in it.
 [^vig-and-odds]: Decimal odds quote the total return per unit stake including the stake, so fair odds for probability \\(p\\) are exactly \\(1/p\\). If you sum the market-implied probabilities across all 48 contracts, you'll get slightly more than 100% – the overround is how the market makes a living. Polymarket's overround on this market is about 3%; a typical sportsbook is closer to 5–8%. Either way: the house always wins.

@@ -46,7 +46,7 @@ I've been doing [this]({{<ref "posts/sdj_2020_3/index.md">}}) [for]({{<ref "post
 
 {{< img src="sdj-2026" size="x300" alt="Spiel des Jahres 2026" >}}
 
-Before we dive into the individual games, let's look at some numbers to see some objective measures for them – as far as this is possible. What we've got at our disposal are the [jury's reviews](reviews.csv), [recommendations to the `S_d_J` bot](https://recommend.games/#/?for=S_d_J&yearMin=2026&yearMax=2025&include=456440,400495,462742&excludeRated=false), BoardGameGeek's average rating and the [Bayesian rating]({{<ref "posts/reverse_engineer_bgg/index.md">}}). Additionally, I've created a [poll on BGG](https://boardgamegeek.com/thread/3728142/poll-spiel-des-jahres-2026-and-kennerspiel-des-jah) [🗄️](https://web.archive.org/web/https://boardgamegeek.com/thread/3728142/poll-spiel-des-jahres-2026-and-kennerspiel-des-jah) where the geeks could have their say:
+Before we dive into the individual games, let's look at some numbers to see some objective measures for them – as far as this is possible. What we've got at our disposal are the [jury's reviews](reviews.csv), [recommendations to the `S_d_J` bot](https://recommend.games/#/?for=S_d_J&yearMin=2026&yearMax=2025&include=456440,400495,462742&excludeRated=false), BoardGameGeek's average rating and the [Bayesian rating]({{<ref "posts/reverse_engineer_bgg/index.md">}}). Additionally, I've created a [poll on BGG](https://boardgamegeek.com/thread/3728142/poll-spiel-des-jahres-2026-and-kennerspiel-des-jah) [🗄️](https://web.archive.org/web/20260710/https://boardgamegeek.com/thread/3728142/poll-spiel-des-jahres-2026-and-kennerspiel-des-jah) where the geeks could have their say:
 
 | Game | [Jury](reviews.csv) | [R.G](https://recommend.games/#/?for=S_d_J&yearMin=2026&yearMax=2025&include=456440,400495,462742&excludeRated=false) | Average | Bayes | [Poll](https://boardgamegeek.com/thread/3728142/poll-spiel-des-jahres-2026-and-kennerspiel-des-jah) |
 |:---|---:|---:|---:|---:|---:|
@@ -71,7 +71,7 @@ Following the footsteps of {{% game 370591 %}}Dorfromantik{{% /game %}}, this is
 
 The jury has nominated many legacy games over the years, but never actually given a main award to one (the special award for {{% game 221107 %}}Pandemic Legacy: Season 2{{% /game %}} being closest to an exception). I won't fall into the trap of claiming a pattern from a small sample – a lesson I learned the hard way when I excluded {{% game 373106 %}}Sky Team{{% /game %}} from consideration two years ago because the jury had never chosen a two-player game. {{% game 456440 %}}Cozy Stickerville{{% /game %}} feels more compact and hence somewhat even more disposable than other legacy games – but of course that didn't stop the Exit games from winning either.
 
-If you want to know more about the story behind the game, I highly recommend [Ben Maddox](https://5g4d.com/) [🗄️](https://web.archive.org/web/https://5g4d.com/)'s interview with designer [Corey Konieczka](https://recommend.games/#/?designer=6651):
+If you want to know more about the story behind the game, I highly recommend [Ben Maddox](https://5g4d.com/) [🗄️](https://web.archive.org/web/20260710/https://5g4d.com/)'s interview with designer [Corey Konieczka](https://recommend.games/#/?designer=6651):
 
 {{< youtube id=c7xuOtguInw max-width="640px" >}}
 
