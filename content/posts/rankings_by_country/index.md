@@ -20,10 +20,7 @@ tags:
 bgg_data: true
 ---
 
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-3.4.1.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-widgets-3.4.1.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-tables-3.4.1.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-api-3.4.1.min.js" ></script>
+{{< bokeh-js "3.4.1" >}}
 
 BoardGameGeek (BGG) users can select their country of residence in their profile. The main purpose is to find other users in your region to play face to face or maybe trade games, but but over here at [Recommend.Games](https://recommend.games/#/) we obviously cannot help ourselves but to use this information for some interesting statistics. 🤓
 

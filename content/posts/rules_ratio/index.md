@@ -18,10 +18,7 @@ tags:
 bgg_data: true
 ---
 
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.2.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-widgets-3.8.2.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-tables-3.8.2.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-api-3.8.2.min.js" ></script>
+{{< bokeh-js "3.8.2" >}}
 
 [W. Eric Martin](https://www.wericmartin.com) [🗄️](https://web.archive.org/web/20260312/https://www.wericmartin.com) (WEM) ran the BoardGameGeek (BGG) [news section](https://boardgamegeek.com/blog/1/boardgamegeek-news) for 15 years. Earlier this year, he launched his own outlet[^fediverse] called [Board Game Beat](https://www.boardgamebeat.com) [🗄️](https://web.archive.org/web/20260312/https://www.boardgamebeat.com). In between his signature game release updates, he writes entertaining and insightful analyses of the broader hobby. In one of his [recent articles](https://www.wericmartin.com/the-rules-ratio-a-new-stat-to-geek-out-about/) [🗄️](https://web.archive.org/web/20260312/https://www.wericmartin.com/the-rules-ratio-a-new-stat-to-geek-out-about/), he proposed the **Rules Ratio**. The title invites us to geek out about it, so geek out we shall! 🤓
 

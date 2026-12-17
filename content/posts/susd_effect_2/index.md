@@ -20,10 +20,7 @@ tags:
 bgg_data: true
 ---
 
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-3.10.2.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-widgets-3.10.2.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-tables-3.10.2.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-api-3.10.2.min.js" ></script>
+{{< bokeh-js "3.10.2" >}}
 
 At the end of September, Tom Brewster left [Shut Up & Sit Down](https://www.shutupandsitdown.com/) [🗄️](https://web.archive.org/web/20261209/https://www.shutupandsitdown.com/) (SU&SD). Nobody outside the company knew until this month, when he [announced his new channel](https://boardgamewire.com/index.php/2026/12/02/tom-brewster-leaves-shut-up-sit-down-after-disagreement-over-business-direction-unveils-new-channel-trusty-store/) [🗄️](https://web.archive.org/web/20261209/https://boardgamewire.com/index.php/2026/12/02/tom-brewster-leaves-shut-up-sit-down-after-disagreement-over-business-direction-unveils-new-channel-trusty-store/), Trusty Store, and explained why he'd left: he had disagreed with the direction of the business while being publicly responsible for it, and being editor "did not afford much control". Matt Lees [replied on the SU&SD website](https://www.shutupandsitdown.com/update-regarding-toms-departure/) [🗄️](https://web.archive.org/web/20261209/https://www.shutupandsitdown.com/update-regarding-toms-departure/), disputing that Tom had lacked control and adding that, for a long time, Tom had made it clear that the style of videos Matt was making was "actively detracting from his vision for the future of the channel".
 
