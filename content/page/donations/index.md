@@ -4,7 +4,7 @@ date: 2020-04-26T12:00:00+03:00
 comments: false
 ---
 
-[Recommend.Games](https://recommend.games/) and [Analysis Paralysis](https://analysisparalysis.games/) always have been and always will be 100% open source and free from paywalls, ads or tracking.[^tracking] That doesn't make them free to run: there's the server for Recommend.Games and the yearly domain fees. Above all, they take a great deal of time.
+[Recommend.Games](https://recommend.games/) and [Analysis Paralysis](https://analysisparalysis.games/) always have been and always will be 100% open source and free from paywalls, ads or tracking. That doesn't make them free to run: there's the server for Recommend.Games and the yearly domain fees. Above all, they take a great deal of time.
 
 Donations help cover these costs, show your appreciation and might one day allow us to spend even more time on these projects. If you find some value in what we're doing and your finances allow you to support us, you can do so by donating through any of the links below (Wise and PayPal allow us to keep most of your donation):
 
@@ -20,5 +20,3 @@ If you'd rather donate to a charity of your choice, why not give some money to a
 Finally, you can always support us for free by sharing our content, giving feedback or contributing to our projects on [GitLab](https://gitlab.com/recommend.games/).
 
 **Thank you for your support!** 🙏
-
-[^tracking]: We don't track you ourselves. But some pages embed third-party services, such as YouTube videos, that might. We're working on improving that too.

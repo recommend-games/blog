@@ -40,7 +40,7 @@ I'm all over the internet, so if you want to get in touch, you have a choice of 
 
 If you enjoy our work, please check out the [Donations]({{<ref "page/donations/index.md">}}) page or tell your friends about us.
 
-<img alt="My recent plays on BoardGameGeek" src="https://boardgamegeek.com/jswidget.php?username=Markus%20Shepherd&numitems=10&header=1&text=title&images=medium&show=recentplays&imagesonly=1&imagepos=center&inline=1&domains%5B%5D=boardgame&imagewidget=1" />
+{{< bgg-plays user="Markus Shepherd" alt="My recent plays on BoardGameGeek" >}}
 
 ## Built with open source
 

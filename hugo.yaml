@@ -15,6 +15,12 @@ DefaultContentLanguage: en
 theme: beautifulhugo
 enableRobotsTXT: true
 
+# Embed YouTube videos from youtube-nocookie.com (read by
+# layouts/shortcodes/youtube.html).
+privacy:
+  youtube:
+    privacyEnhanced: true
+
 Params:
   subtitle: Board Games ❤️ Data Science
   mainSections:
@@ -24,6 +30,10 @@ Params:
   favicon: favicon.ico
   # The site hosts its own fonts (static/fonts), so skip the theme's Google Fonts.
   webFonts: false
+  # Serve the theme's third-party assets (Bootstrap, highlight.js, PhotoSwipe,
+  # KaTeX, Font Awesome) from the site instead of CDNs: Hugo fetches them at
+  # build time and checks them against the pinned SRI hashes.
+  selfHosted: true
   dateFormat: January 2, 2006
   commit: false
   rss: true

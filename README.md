@@ -38,6 +38,11 @@ source is required: the script exits non-zero if any is missing. Re-run it
 whenever an experiment's output changes. Without it, the `img` and `animation`
 shortcodes fail the build with the name of the missing resource.
 
+The build needs network access: it downloads the theme's libraries,
+BokehJS, YouTube thumbnails and the BGG plays image, so that the pages
+load nothing from other sites (see No third-party requests). Hugo keeps
+the downloads in its cache directory, so later local builds reuse them.
+
 ## CI and deployment
 
 GitLab CI runs only branch pipelines (no separate merge request pipelines,
@@ -46,7 +51,8 @@ so nothing runs twice):
 - `test` builds every branch other than the default branch.
 - `deploy` builds the default branch and publishes `public/` to GitLab
   Pages. A daily schedule on the default branch republishes the site so
-  that posts with a future date go live.
+  that posts with a future date go live, and so that the BGG plays image
+  on the About page stays current.
 
 ## Custom templates
 
@@ -59,6 +65,20 @@ so nothing runs twice):
   extension; the theme's own `video` shortcode shows controls and needs the
   exact file name. Don't give a shortcode a name the theme already uses:
   `hugo server` then mixes up the two when the file changes.
+- `layouts/shortcodes/youtube.html` replaces Hugo's built-in `youtube`
+  shortcode but copies nothing from it. It shows a poster (the thumbnail,
+  fetched at build time) with a play button, linking to the video on
+  YouTube; `assets/js/youtube.js` swaps in the player on a plain click.
+  Arguments: `id`, `title` (the video's title, for the play button's label
+  and the player), `max-width`, `start` and `end`. It still reads Hugo's
+  `privacy.youtube` settings: `privacyEnhanced` (on in `hugo.yaml`) plays
+  from youtube-nocookie.com, `disable` leaves videos out.
+- `bokeh-js` (`{{< bokeh-js "3.8.2" >}}`, before a post's first `bokeh`
+  chart) serves the four BokehJS files of that version from the site. Each
+  post keeps the version its chart JSON was made with.
+- `bgg-plays` shows a BGG user's recent-plays image, fetched at build time
+  and refreshed by the daily build. If BGG refuses the request, a link to
+  the user's BGG profile stands in.
 - `layouts/list.html`, `layouts/_partials/nav.html` and
   `layouts/_partials/header.html` are copies of the theme's files of the
   same names, changed for the site's own look (see below).
@@ -68,11 +88,42 @@ so nothing runs twice):
 - Those four copies were taken from Beautiful Hugo v5.3.0, as their header
   comments say; a theme update must carry the theme's changes to them over
   (see Updating Hugo and the theme).
-- `layouts/_partials/after_content.html` and
-  `layouts/_partials/head_custom.html` fill hooks that the theme leaves
+- `layouts/_partials/after_content.html`,
+  `layouts/_partials/head_custom.html` and
+  `layouts/_partials/scripts_custom.html` fill hooks that the theme leaves
   empty. The first adds the "Powered by BGG" credit to posts with
   `bgg_data: true`, inlining the logo so that dark mode can turn its
-  lettering light; the second preloads the fonts.
+  lettering light; the second preloads the fonts; the third loads the
+  site's own scripts before `</body>`, each only on the pages that need it
+  (`youtube.js` on pages with a video).
+
+## No third-party requests
+
+The Donations page promises no tracking, so a page loads nothing from
+another site before the reader clicks something:
+
+- `selfHosted: true` in `hugo.yaml` makes the theme fetch Bootstrap,
+  highlight.js, PhotoSwipe, KaTeX and Fuse.js at build time (checked against
+  the hashes in the theme's `data/beautifulhugo/vendor.toml`) and serve
+  Font Awesome from its own `static/`. The theme's MathJax option always
+  loads from a CDN, so keep KaTeX for maths.
+- Bokeh charts, YouTube videos and the BGG plays image go through the
+  `bokeh-js`, `youtube` and `bgg-plays` shortcodes above. Don't paste
+  `<script src>`, `<iframe>` or `<img>` tags that point to other sites.
+
+To check a build, list the other sites its pages load from; the list
+should be empty:
+
+```bash
+hugo --minify
+grep -rhoE '<(script|link|iframe|img|source|video)[^>]* (src|href)="(https?:)?//[^"/]+' \
+  --include='*.html' public | sed -E 's/.*="//' |
+  grep -v '^https://analysisparalysis\.games' | sort | uniq -c
+```
+
+The check only sees the HTML. Watch the network tab of the browser's
+developer tools too: nothing should leave the site before a click on a
+video.
 
 ## Look and feel
 
@@ -129,14 +180,19 @@ and the candidate theme tags.
      layouts/_partials/nav.html layouts/_partials/header.html
    ```
 
-   For the two hooks (`after_content.html`, `head_custom.html`), check that
-   the theme still calls them (`grep -rn after_content\|head_custom
-   themes/beautifulhugo/layouts`).
-3. **Hugo's RSS template.** `layouts/_default/rss.xml` is Hugo's embedded
+   For the three hooks (`after_content.html`, `head_custom.html`,
+   `scripts_custom.html`), check that the theme still calls them
+   (`grep -rn 'after_content\|head_custom\|scripts_custom'
+   themes/beautifulhugo/layouts`). Without `scripts_custom.html`, a click
+   on a video opens YouTube instead of playing in the page.
+3. **Hugo's templates.** `layouts/_default/rss.xml` is Hugo's embedded
    RSS template with `.Summary` replaced by `.Content` in `<description>`.
    Compare it with the embedded template of the new Hugo version (in
    Hugo's repository under `tpl/tplimpl/embedded/templates/`) and carry
-   over the changes, keeping `.Content`.
+   over the changes, keeping `.Content`. The `youtube` shortcode replaces
+   Hugo's but copies nothing from it, so there is nothing to carry over;
+   check the release notes for changes to the `privacy.youtube` settings it
+   reads.
 4. **Styles.** `assets/css/custom.css` builds on the theme's CSS, and no
    build checks that. Diff the theme's styles and front-end libraries
    (`git -C themes/beautifulhugo diff <old> <new> -- assets/css
@@ -159,7 +215,10 @@ and the candidate theme tags.
 5. **Theme settings and data.** The footer's icons, links and order come
    from the theme's registry `data/beautifulhugo/social.toml`, keyed by
    `Params.author` in `hugo.yaml`; BoardGameGeek is a `custom` entry.
-   `webFonts: false` keeps the theme from loading Google Fonts. The share
+   `webFonts: false` keeps the theme from loading Google Fonts, and
+   `selfHosted: true` serves the libraries in `vendor.toml` from the site:
+   check that the new version still self-hosts every library the site
+   uses. The share
    buttons are hard-coded in the theme's `share-links.html` and still show
    Twitter's old bird: check whether the update changes that.
 6. Build the current pin and the candidate from clean checkouts, each in the
@@ -167,7 +226,9 @@ and the candidate theme tags.
 7. Compare the outputs: the set of generated paths, `index.xml`,
    `sitemap.xml`, `<img>`/`<video>` counts and a normalised diff of the
    HTML. Resized images are renamed whenever Hugo's processing hash
-   changes, which is expected. Review every remaining difference.
+   changes, which is expected. Review every remaining difference. Run the
+   check in No third-party requests on the candidate's build: it must list
+   no other site.
 8. Run `hugo --logLevel info` and check for deprecation notices.
 9. **Look at the site** in light mode, dark mode and at phone width
    (390 px), next to the current live site:
@@ -178,6 +239,9 @@ and the candidate theme tags.
      Fame), a post with Bokeh charts (e.g. SUSD effect 2), a Spiel des
      Jahres predictions post full of box covers, and a World Cup post with
      the bracket animation;
+   - a post with YouTube videos (e.g. the Spiel des Jahres 2026
+     predictions, part 2): the posters, and a click that plays the video;
+   - the About page with the BGG plays image;
    - a post's header (category, avatar), its end (BGG credit, categories,
      tags, share buttons, pager) and the footer;
    - the 404 page.

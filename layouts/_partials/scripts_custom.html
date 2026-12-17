@@ -1,0 +1,7 @@
+{{- /* The site's own scripts, each only on the pages that need it. The
+       theme includes this partial just before </body>. */ -}}
+{{- if .HasShortcode "youtube" }}
+{{- with resources.Get "js/youtube.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}" defer></script>
+{{- end }}
+{{- end }}

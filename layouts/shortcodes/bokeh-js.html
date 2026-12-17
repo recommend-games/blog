@@ -1,0 +1,16 @@
+{{- /* BokehJS for the bokeh shortcode's charts, fetched from cdn.bokeh.org
+       at build time and served from the site, so readers make no request
+       to Bokeh's CDN. The only argument is the Bokeh version, which must
+       match the version that made the post's chart JSON. Place it before
+       the first chart, as the plain script tags were. */ -}}
+{{- $version := .Get 0 }}
+{{- if not $version }}{{ errorf "bokeh-js: needs the Bokeh version at %s" .Position }}{{ end }}
+{{- range slice "" "-widgets" "-tables" "-api" }}
+	{{- $name := printf "bokeh%s-%s.min.js" . $version }}
+	{{- $url := printf "https://cdn.bokeh.org/bokeh/release/%s" $name }}
+	{{- with resources.GetRemote $url }}
+<script src="{{ (resources.Copy (printf "vendor/bokeh/%s" $name) .).RelPermalink }}"></script>
+	{{- else }}
+		{{- errorf "bokeh-js: %s not found (%s)" $url $.Position }}
+	{{- end }}
+{{- end }}
