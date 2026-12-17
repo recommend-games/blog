@@ -112,12 +112,13 @@ another site before the reader clicks something:
   `<script src>`, `<iframe>` or `<img>` tags that point to other sites.
 
 To check a build, list the other sites its pages load from; the list
-should be empty:
+should be empty. `--minify` drops the quotes around attribute values, so
+the pattern takes them as optional:
 
 ```bash
 hugo --minify
-grep -rhoE '<(script|link|iframe|img|source|video)[^>]* (src|href)="(https?:)?//[^"/]+' \
-  --include='*.html' public | sed -E 's/.*="//' |
+grep -rhoE "<(script|link|iframe|img|source|video)[^>]* (src|href)=[\"']?(https?:)?//[^\"'/ >]+" \
+  --include='*.html' public | sed -E "s/.*=[\"']?//" |
   grep -v '^https://analysisparalysis\.games' | sort | uniq -c
 ```
 
