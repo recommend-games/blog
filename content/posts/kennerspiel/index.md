@@ -20,10 +20,7 @@ tags:
 bgg_data: true
 ---
 
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-2.2.3.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-widgets-2.2.3.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-tables-2.2.3.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-api-2.2.3.min.js" ></script>
+{{< bokeh-js "2.2.3" >}}
 
 {{% sdj %}}Spiel des Jahres 2021{{% /sdj %}} nominations might still be a couple of months away, but I thought now is still a good time to return to one of the harder questions in [my predictions post from last year]({{<ref "posts/sdj_2020/index.md">}}): What exactly makes a game a {{% kdj %}}Kennerspiel{{% /kdj %}}? By that I don't mean the qualities that earn a game the award, but the distinction between the more casual {{% sdj %}}Spiel{{% /sdj %}} and the more complex {{% kdj %}}Kennerspiel{{% /kdj %}} categories.
 

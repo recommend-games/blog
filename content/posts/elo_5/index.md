@@ -16,10 +16,7 @@ tags:
 bgg_data: true
 ---
 
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-3.8.1.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-widgets-3.8.1.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-tables-3.8.1.min.js" ></script>
-<script type="text/javascript" src="https://cdn.bokeh.org/bokeh/release/bokeh-api-3.8.1.min.js" ></script>
+{{< bokeh-js "3.8.1" >}}
 
 TODO: Intro + Hook
 

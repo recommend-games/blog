@@ -65,7 +65,7 @@ A reminder of just how badly the algorithm misjudged this category: not one of t
 
 *Build your village with over 800 stickers!*
 
-{{< youtube id=1Et5f5sT3M0 max-width="640px" >}}
+{{< youtube id=1Et5f5sT3M0 max-width="640px" title="Nominiert für das Spiel des Jahres 2026: Cozy Sticker Ville" >}}
 
 Following the footsteps of {{% game 370591 %}}Dorfromantik{{% /game %}}, this is another cozy game about building up a village together without competing to win – neither against the other players nor against the game. The shared story is the heart of the game and the dilemmas as the spice – both praised and simultaneously criticised for being too simplistic.
 
@@ -73,7 +73,7 @@ The jury has nominated many legacy games over the years, but never actually give
 
 If you want to know more about the story behind the game, I highly recommend [Ben Maddox](https://5g4d.com/) [🗄️](https://web.archive.org/web/20260710/https://5g4d.com/)'s interview with designer [Corey Konieczka](https://recommend.games/#/?designer=6651):
 
-{{< youtube id=c7xuOtguInw max-width="640px" >}}
+{{< youtube id=c7xuOtguInw max-width="640px" title="Spiel des Jahres 2026 - Cozy Stickerville with Corey Konieczka" >}}
 
 
 ### {{% game 400495 %}}JinxO{{% /game %}}
@@ -84,13 +84,13 @@ If you want to know more about the story behind the game, I highly recommend [Be
 
 *Jinx your friend to become victorious.*
 
-{{< youtube id=3l2RbN5Bfcs max-width="640px" >}}
+{{< youtube id=3l2RbN5Bfcs max-width="640px" title="Nominiert für das Spiel des Jahres 2026: Dito!" >}}
 
 The inevitable party – or shall we rather say communication – game amongst the nominations. I don't think I can describe the game in a way that won't sound like the thousandth iteration on word association games. But simplicity and familiarity aren't bad qualities for a game targeted at the broadest possible audience, and the jury's reviews are uniformly strong. The game clearly hasn't landed with the 'geeks (yet), but that is obviously immaterial to the jury.
 
 The designer [Martin Ang](https://recommend.games/#/?designer=121032) comes from Indonesia and hence could continue the Asian success story started last year by {{% game 413246 %}}Bomb Buster{{% /game %}}'s [Hisashi Hayashi](https://recommend.games/#/?designer=39436). Learn more about {{% game 400495 %}}JinxO{{% /game %}} and its designer in the 5G4D interview:
 
-{{< youtube id=T_XmSrmvv14 max-width="640px" >}}
+{{< youtube id=T_XmSrmvv14 max-width="640px" title="Spiel des Jahres 2026 - Dito with Martin Ang" >}}
 
 
 ### {{% game 462742 %}}Morty Sorty Magic Shop{{% /game %}}
@@ -101,13 +101,13 @@ The designer [Martin Ang](https://recommend.games/#/?designer=121032) comes from
 
 *Apprentices try to demonstrate their talent for stocking the shelves.*
 
-{{< youtube id=gCvofEc4a6c max-width="640px" >}}
+{{< youtube id=gCvofEc4a6c max-width="640px" title="Nominiert für das Spiel des Jahres 2026: Morty Sorty Magic Shop" >}}
 
 The real dark horse in the {{% sdj / %}} race. Few ratings, few reviews – few chances? I don't think that the recency of its release is the game's problem, but rather the lack of enthusiasm in its reception. So far, everything I've read had strong *sure, why not?* instead of *yes, let's go!* vibes.
 
 Watch the 5G4D interview with designer [Markus Slawitscheck](https://recommend.games/#/?designer=110904) who has the chance to be the first to complete the triple after winning {{% kdj %}}Kennerspiel{{% /kdj %}} in 2023 for {{% game 359970 %}}Challengers!{{% /game %}} and {{% kindersdj %}}Kinderspiel{{% /kindersdj %}} in 2024 for {{% game 368899 %}}Magic Keys{{% /game %}}:
 
-{{< youtube id=M7pW2dyy14o max-width="640px" >}}
+{{< youtube id=M7pW2dyy14o max-width="640px" title="Spiel des Jahres 2026 - Morty Sorty with Markus Slawitscheck" >}}
 
 
 ### Who will win?
@@ -138,7 +138,7 @@ A much tidier picture than on the {{% sdj %}}Spiel{{% /sdj %}} side: {{% game 41
 
 *Team up and use your wits and gear to crack the tactics of intelligent boss monsters.*
 
-{{< youtube id=yOe658Nuwto max-width="640px" >}}
+{{< youtube id=yOe658Nuwto max-width="640px" title="Nominiert für das Kennerspiel des Jahres 2026: Boss Fighters QR" >}}
 
 There's been quite a lot of buzz around the latest co-op by the two {{% game 370591 %}}Dorfromantik{{% /game %}} designers since its release in Essen, and the publisher Pegasus certainly went out of their way to fuel it.
 
@@ -150,7 +150,7 @@ To cut a long story short: I'm positive that the jury means it when they say tha
 
 Learn more about the game and its development in the 5G4D interview with [Lukas Zach](https://recommend.games/#/?designer=7808) and [Michael Palm](https://recommend.games/#/?designer=461):
 
-{{< youtube id=AzDVZfD13xU max-width="640px" >}}
+{{< youtube id=AzDVZfD13xU max-width="640px" title="The Kenner Spiel des Jahres 2026 - Boss Fighters QR with Michael Palm and Lukas Zach" >}}
 
 
 ### {{% game 425549 %}}Moon Colony Bloodbath{{% /game %}}
@@ -161,7 +161,7 @@ Learn more about the game and its development in the 5G4D interview with [Lukas 
 
 *Whatever can go wrong will go wrong. Players compete to keep their colonists alive.*
 
-{{< youtube id=uPaB4veAIyw max-width="640px" >}}
+{{< youtube id=uPaB4veAIyw max-width="640px" title="Nominiert für das Kennerspiel des Jahres 2026: Moon Colony Bloodbath" >}}
 
 This is the only one of the six (or nine) nominees I've actually played, so I can offer more personal opinions than just vibes: I really like the theme including the dark humour, though I will admit that the moral dimension the jury is so keen on didn't really hit me during play. As far as tableau builders go (a genre I'm not particularly fond of) it's really good – this is where the theme is the strongest when the game pivots and ends, as promised on the cover, in a bloodbath. What I like less is all the rest. 😅 The promise of a deck builder with a shared deck sounds super appealing, but in truth this game is at best deckbuilding-flavoured, with the deck just a randomiser of events and any cards you add only ever affecting a single player. This made it feel more like a rondel game, sans the usual planning it affords. In general, the interaction in this game is very low – at least in my one play I didn't care at all what the other players were doing.
 
@@ -171,7 +171,7 @@ So, I don't want to discount {{% game 425549 %}}Moon Colony Bloodbath{{% /game %
 
 If you want to understand why I'm wrong about claiming the game is not interactive, watch Ben Maddox chat to designer [Donald X. Vaccarino](https://recommend.games/#/?designer=10525):
 
-{{< youtube id=OYYEXheFKkA max-width="640px" >}}
+{{< youtube id=OYYEXheFKkA max-width="640px" title="Kennerspiel des Jahres 2026 - Moon Colony Bloodbath with Donald X. Vaccarino" >}}
 
 
 ### {{% game 417197 %}}Rebirth{{% /game %}}
@@ -182,7 +182,7 @@ If you want to understand why I'm wrong about claiming the game is not interacti
 
 *Rebuild old lands in a lush, hopeful future.*
 
-{{< youtube id=J_UpbAUFtx0 max-width="640px" >}}
+{{< youtube id=J_UpbAUFtx0 max-width="640px" title="Nominiert für das Kennerspiel des Jahres 2026: Rebirth" >}}
 
 Watched from a number of different angles, {{% game 417197 %}}Rebirth{{% /game %}} looks like the perfect {{% kdj %}}Kennerspiel{{% /kdj %}}: a clear step up from a {{% sdj %}}Spiel{{% /sdj %}}, but still elegant and approachable. A meaty puzzle to solve without being exhausting. An inoffensive task and an appealing presentation. The numbers (see above) certainly all point to Scotland (or Ireland) this year.
 
@@ -192,7 +192,7 @@ Obviously, the jury won't take this into consideration when deciding on the winn
 
 If you want to know how [Reiner Knizia](https://recommend.games/#/?designer=2) feels about this prospect himself, watch his 5G4D interview:
 
-{{< youtube id=kunA5SVz9L4 max-width="640px" >}}
+{{< youtube id=kunA5SVz9L4 max-width="640px" title="Spiel des Jahres 2026 - Rebirth with Reiner Knizia" >}}
 
 
 ### Who will win?
@@ -215,7 +215,7 @@ As promised, I'm going to try and predict the winner of {{% kindersdj / %}} for 
 
 *Monsters hide in Halloween costumes to avoid being caught by the Seer.*
 
-{{< youtube id=1wM3uIEjslA max-width="640px" >}}
+{{< youtube id=1wM3uIEjslA max-width="640px" title="Nominiert für das Kinderspiel des Jahres 2026: Buh Party" >}}
 
 
 ### {{% game 435346 %}}Mooki Island{{% /game %}}
@@ -226,7 +226,7 @@ As promised, I'm going to try and predict the winner of {{% kindersdj / %}} for 
 
 *Befriend adorable Mookies, but watch out for the Spider!*
 
-{{< youtube id=EzhJcgO4_-8 max-width="640px" >}}
+{{< youtube id=EzhJcgO4_-8 max-width="640px" title="Nominiert für das Kinderspiel des Jahres 2026: Die Insel der Mookies" >}}
 
 
 ### {{% game 420360 %}}Mimose & Sam{{% /game %}}
@@ -237,7 +237,7 @@ As promised, I'm going to try and predict the winner of {{% kindersdj / %}} for 
 
 *Play as Mimose, Sam or the fruit thief in a One-vs-All deduction game for families!*
 
-{{< youtube id=8PQWKHXRBX0 max-width="640px" >}}
+{{< youtube id=8PQWKHXRBX0 max-width="640px" title="Nominiert für das Kinderspiel des Jahres 2026: Verflixt Verzaubert" >}}
 
 
 ### Who will win?

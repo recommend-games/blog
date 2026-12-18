@@ -29,7 +29,7 @@ bgg_data: true
 
 Their recent[^recent] review of {{% game 332686 %}}John Company{{% /game %}} is an interesting case study:
 
-{{< youtube id="ykrqCX2_mhU" >}}
+{{< youtube id="ykrqCX2_mhU"  title="John Company: The Colossal Game of Colonialist Greed" >}}
 
 The game was by no means a hidden gem before: designer Cole Wehrle has two games in the BoardGameGeek (BGG) top 50 with {{% game 237182 %}}Root{{% /game %}} and {{% game 256960 %}}Pax Pamir{{% /game %}}, the latter being released by his own publishing house [Wehrlegig Games](https://wehrlegig.com/) [🗄️](https://web.archive.org/web/20240317/https://wehrlegig.com/) as well. So it's fair to say that {{% game 332686 %}}John Company{{% /game %}} already had a lot of eyes on it. Still, when we look at the number of ratings[^num_ratings] on BGG, it's hard to deny the apparent increase in the slope after the video was released:
 

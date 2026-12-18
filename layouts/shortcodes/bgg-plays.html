@@ -1,0 +1,34 @@
+{{- /* The image of a BGG user's recent plays (BGG's widget), fetched at
+       build time and served from the site, so readers make no request to
+       BGG. The cache key holds the build date: the daily scheduled build
+       fetches a fresh image, a rebuild on the same day reuses it. If BGG
+       refuses the request, a link to the user's profile stands in (no
+       warning: the build runs with --panicOnWarning). user: the BGG user
+       name; alt: the alt text, also the link text of the fallback. */ -}}
+{{- $user := .Get "user" }}
+{{- if not $user }}{{ errorf "bgg-plays: needs a user argument at %s" .Position }}{{ end }}
+{{- $alt := .Get "alt" | default "Recent plays on BoardGameGeek" }}
+{{- $query := querify (dict
+	"username" $user
+	"numitems" 10
+	"header" 1
+	"text" "title"
+	"images" "medium"
+	"show" "recentplays"
+	"imagesonly" 1
+	"imagepos" "center"
+	"inline" 1
+	"domains[]" "boardgame"
+	"imagewidget" 1
+) }}
+{{- $url := printf "https://boardgamegeek.com/jswidget.php?%s" $query }}
+{{- $key := printf "bgg-plays-%s-%s" (urlize $user) (now.Format "2006-01-02") }}
+{{- $img := false }}
+{{- with try (resources.GetRemote $url (dict "key" $key)) }}
+	{{- with .Value }}{{ if eq .MediaType.MainType "image" }}{{ $img = . }}{{ end }}{{ end }}
+{{- end }}
+{{- with $img }}
+<img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $alt }}" />
+{{- else }}
+<p><a href="https://boardgamegeek.com/user/{{ replace (urlquery $user) "+" "%20" }}">{{ $alt }}</a></p>
+{{- end }}
