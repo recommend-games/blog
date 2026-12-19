@@ -48,11 +48,19 @@ the downloads in its cache directory, so later local builds reuse them.
 GitLab CI runs only branch pipelines (no separate merge request pipelines,
 so nothing runs twice):
 
-- `test` builds every branch other than the default branch.
-- `deploy` builds the default branch and publishes `public/` to GitLab
-  Pages. A daily schedule on the default branch republishes the site so
-  that posts with a future date go live, and so that the BGG plays image
-  on the About page stays current.
+- `build` builds every branch twice: `public/` is the site,
+  `public-scan/` the same site with links to `http://localhost:8000/`
+  for the privacy check.
+- `privacy` serves `public-scan/` in the Website Evidence Collector's
+  container and runs `scripts/wec_check.sh` on a fixed list of pages (see
+  No third-party requests). It fails if a page makes a request to another
+  site or sets a cookie, localStorage or a tracking beacon. The reports
+  are kept as the job's `wec-output` artifact.
+- `deploy` publishes `public/` to GitLab Pages, on the default branch
+  only and only after `privacy` passed. A daily schedule on the default
+  branch republishes the site so that posts with a future date go live,
+  and so that the BGG plays image on the About page stays current; a
+  failing privacy check stops that too.
 
 ## Custom templates
 
@@ -169,6 +177,18 @@ In `~/wec-output/inspection.json`, `hosts.requests.thirdParty`,
 `hosts.cookies`, `hosts.localStorage` and `beacons` should all be empty.
 `hosts.links.thirdParty` only lists sites the pages link to. WEC clicks
 nothing, so it never sees the YouTube player.
+
+`scripts/wec_check.sh`, which the `privacy` CI job runs, does the same
+for a local build, one page at a time, and checks those fields. Build for
+localhost first, or the pages' links point at the live site:
+
+```bash
+hugo --minify --baseURL http://localhost:8000/ --destination public-scan
+scripts/wec_check.sh public-scan ~/wec-output
+```
+
+A page that loads something new (a new shortcode, embed or Bokeh
+version) belongs in the script's list of pages.
 
 ## Look and feel
 

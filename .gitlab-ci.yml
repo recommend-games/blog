@@ -12,23 +12,63 @@ variables:
   GIT_SUBMODULE_STRATEGY: recursive
   UV_VERSION: "0.13.15"
   UV_PYTHON: "3.13"
+  WEC_IMAGE: code.europa.eu:4567/edps/website-evidence-collector/website-evidence-collector:latest
+  WEC_PORT: "8000"
 
 workflow:
   rules:
     - if: $CI_COMMIT_BRANCH
 
-.build:
+stages:
+  - build
+  - check
+  - deploy
+
+# Two builds: public/ is the site, public-scan/ the same site with
+# localhost links for the privacy job (the second build reuses the first
+# one's downloads).
+build:
+  stage: build
   script:
     - uv run --locked sync_assets.py
     - hugo --minify --panicOnWarning
+    - hugo --minify --panicOnWarning --baseURL "http://localhost:${WEC_PORT}/" --destination public-scan
+  artifacts:
+    paths:
+      - public
+      - public-scan
+    expire_in: 48 hours
 
-test:
-  extends: .build
-  rules:
-    - if: $CI_COMMIT_BRANCH != $CI_DEFAULT_BRANCH
+# Fails if a page makes a third-party request or sets a cookie, localStorage
+# or a beacon; see "No third-party requests" in README.md.
+privacy:
+  stage: check
+  image:
+    name: ${WEC_IMAGE}
+    entrypoint: [""]
+  needs: [build]
+  variables:
+    GIT_SUBMODULE_STRATEGY: none
+    WEC: website-evidence-collector.js
+    WEC_BROWSER_ARGS: --no-sandbox
+    PORT: ${WEC_PORT}
+  before_script: []
+  script:
+    - scripts/wec_check.sh public-scan wec-output
+  artifacts:
+    when: always
+    paths:
+      - wec-output
+    expire_in: 1 week
 
 deploy:
-  extends: .build
+  stage: deploy
+  needs: [build, privacy]
+  variables:
+    GIT_STRATEGY: none
+  before_script: []
+  script:
+    - echo "Publishing public/"
   pages: true
   artifacts:
     paths:
