@@ -8,11 +8,7 @@ date: 2024-10-23T12:00:00+03:00
 categories:
   - Beyond games
 tags:
-  - Beyond games
   - Mathematics
-  - Number theory
-  - Prime numbers
-  - Riemann zeta function
   - Riemann hypothesis
   - Python
 ---

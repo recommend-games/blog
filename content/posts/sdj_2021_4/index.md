@@ -8,23 +8,10 @@ date: 2021-07-27T00:00:00+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2021
   - Spiel des Jahres
   - Spiel des Jahres 2021
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2021
   - Winners
-  - Game of the Year
-  - Germany
-  - The Adventures of Robin Hood
-  - 'MicroMacro: Crime City'
-  - Zombie Teenz Evolution
-  - Fantasy Realms
-  - Lost Ruins of Arnak
-  - Paleo
 bgg_data: true
 ---
 

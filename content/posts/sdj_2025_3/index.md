@@ -8,29 +8,11 @@ date: 2025-07-10T23:21:26+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2025
   - Spiel des Jahres
   - Spiel des Jahres 2025
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2025
-  - Game of the Year
-  - Germany
   - Predictions
-  - Spiel des Jahres nominations
-  - Spiel des Jahres 2025 nominations
-  - SdJ nominations
-  - Kennerspiel nominations
-  - Kennerspiel des Jahres nominations
-  - Kennerspiel des Jahres 2025 nominations
-  - Bomb Busters
-  - Flip 7
-  - Krakel Orakel
-  - 'Endeavor: Deep Sea'
-  - Faraway
-  - Looot
+  - Nominations
 bgg_data: true
 ---
 

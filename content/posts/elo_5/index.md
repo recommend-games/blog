@@ -9,9 +9,10 @@ draft: true
 categories:
   - Elo series
 tags:
-  - Elo rating
   - Board games
   - Luck vs skill
+  - p-deterministic games
+  - BoardGameGeek
 bgg_data: true
 ---
 

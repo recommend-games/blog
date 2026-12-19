@@ -8,21 +8,9 @@ date: 2020-05-21T18:31:00+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
   - Spiel des Jahres
   - Spiel des Jahres 2020
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2020
-  - Game of the Year
-  - Germany
-  - My City
-  - Nova Luna
-  - Pictures
-  - Cartographers
-  - The Crew
-  - King's Dilemma
 bgg_data: true
 ---
 

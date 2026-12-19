@@ -9,8 +9,8 @@ date: 2025-04-19T12:00:00+03:00
 categories:
   - Elo series
 tags:
-  - Elo rating
   - Snooker
+  - Simulation
 ---
 
 ## Welcome to the Crucible

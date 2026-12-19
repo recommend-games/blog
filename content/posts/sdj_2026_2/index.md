@@ -8,30 +8,11 @@ date: 2026-05-19T17:00:00+02:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2026
   - Spiel des Jahres
   - Spiel des Jahres 2026
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2026
-  - Game of the Year
-  - Germany
   - Predictions
-  - Spiel des Jahres nominations
-  - Spiel des Jahres 2026 nominations
-  - SdJ nominations
-  - Kennerspiel nominations
-  - Kennerspiel des Jahres nominations
-  - Kennerspiel des Jahres 2026 nominations
-  - Cozy Stickerville
-  - JinxO
-  - 'Dito!'
-  - Morty Sorty Magic Shop
-  - Boss Fighters QR
-  - Moon Colony Bloodbath
-  - Rebirth
+  - Nominations
 bgg_data: true
 ---
 

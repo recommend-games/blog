@@ -78,6 +78,8 @@ related:
       weight: 100
     - name: keywords
       weight: 80
+    - name: categories
+      weight: 100
     - name: date
       weight: 10
 

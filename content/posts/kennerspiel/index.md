@@ -8,15 +8,9 @@ date: 2021-02-22T22:34:57+02:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
   - Spiel des Jahres
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Game of the Year
-  - Germany
-  - Logistic regression
-  - Spiel des Jahres 2021 predictions
+  - Regression
 bgg_data: true
 ---
 

@@ -10,10 +10,10 @@ categories:
   - BGG data
 tags:
   - Shut Up & Sit Down
-  - SU&SD
   - Synthetic Control
   - John Company
-  - Cole Wehrle
+  - BoardGameGeek
+  - Ratings
 bgg_data: true
 ---
 

@@ -9,9 +9,7 @@ categories:
   - Behind the scenes
 tags:
   - Announcement
-  - Internal
   - Recommend.Games
-  - Analysis Paralysis
 ---
 
 When this blog published its [first post]({{<ref "posts/sdj_2020/index.md">}}) in May 2020, it was called *Data & Games*, and its subtitle billed it as "the Recommend.Games blog on board game analyses".[^playful] It has been **Analysis Paralysis** since that November. As of today, it finally lives at an address that says so: **[analysisparalysis.games](https://analysisparalysis.games/)**.

@@ -8,29 +8,11 @@ date: 2023-07-13T15:32:50+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2023
   - Spiel des Jahres
   - Spiel des Jahres 2023
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2023
-  - Game of the Year
-  - Germany
   - Predictions
-  - Spiel des Jahres nominations
-  - Spiel des Jahres 2023 nominations
-  - SdJ nominations
-  - Kennerspiel nominations
-  - Kennerspiel des Jahres nominations
-  - Kennerspiel des Jahres 2023 nominations
-  - Dorfromantik
-  - Fun Facts
-  - 'Next Station: London'
-  - 'Challengers!'
-  - IKI
-  - Planet Unknown
+  - Nominations
 bgg_data: true
 ---
 

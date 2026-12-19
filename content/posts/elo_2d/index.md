@@ -9,9 +9,8 @@ date: 2026-06-28T15:45:11+03:00
 categories:
   - Elo series
 tags:
-  - Elo rating
   - Football
-  - World Cup
+  - Simulation
 ---
 
 The group stage is over, the Round of 32 is set – and the model has changed its mind. ⚽️
