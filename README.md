@@ -85,7 +85,10 @@ so nothing runs twice):
 - `layouts/taxonomy.html` is a copy of the theme's index of tags and
   categories, changed so that categories show their own titles in the
   legend's order. Tags are listed as in the theme.
-- Those four copies were taken from Beautiful Hugo v5.3.0, as their header
+- `layouts/baseof.html` is a copy of the theme's page skeleton, changed
+  only to open `<head>` with `layouts/_partials/ap/security-meta.html`
+  (see No third-party requests).
+- Those five copies were taken from Beautiful Hugo v5.3.0, as their header
   comments say; a theme update must carry the theme's changes to them over
   (see Updating Hugo and the theme).
 - `layouts/_partials/after_content.html`,
@@ -110,6 +113,14 @@ another site before the reader clicks something:
 - Bokeh charts, YouTube videos and the BGG plays image go through the
   `bokeh-js`, `youtube` and `bgg-plays` shortcodes above. Don't paste
   `<script src>`, `<iframe>` or `<img>` tags that point to other sites.
+- `layouts/_partials/ap/security-meta.html` sets a Content-Security-Policy
+  and a referrer policy in `<meta>` tags (GitLab Pages doesn't let a
+  project set response headers). The browser then refuses anything from
+  another site, apart from the YouTube player after a click, so a slip
+  shows up as a broken page and in the console. Pages with the `bokeh-js`
+  shortcode also allow `eval`, which BokehJS needs to draw its axes. Links
+  to other sites send no `Referer`. A new kind of embed needs its host
+  added to the policy.
 
 To check a build, list the other sites its pages load from; the list
 should be empty. `--minify` drops the quotes around attribute values, so
@@ -172,12 +183,12 @@ and the candidate theme tags.
    and the theme's commits since the pinned tag. Look for deprecations and
    template changes, above all in the files listed in steps 2 to 5.
 2. **Templates copied from the theme.** See what the theme changed in its
-   own versions of the four copies, and carry over every change that still
+   own versions of the five copies, and carry over every change that still
    applies; then update the version in their header comments:
 
    ```bash
    git -C themes/beautifulhugo diff <old> <new> -- \
-     layouts/list.html layouts/taxonomy.html \
+     layouts/baseof.html layouts/list.html layouts/taxonomy.html \
      layouts/_partials/nav.html layouts/_partials/header.html
    ```
 
