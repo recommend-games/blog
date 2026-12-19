@@ -10,6 +10,7 @@ categories:
   - Elo series
 tags:
   - Football
+  - Simulation
 ---
 
 The group stage is over, the Round of 32 is set – and the model has changed its mind. ⚽️

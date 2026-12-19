@@ -6,12 +6,15 @@ author: Markus Shepherd
 type: post
 date: 2022-02-22T22:02:22+02:00
 categories:
-  - BGG data
+  - Behind the scenes
 tags:
   - Announcement
   - Rankings
   - Highest rated games
   - Alternative rankings
+  - BoardGameGeek
+  - Ratings
+  - Recommend.Games
 bgg_data: true
 ---
 

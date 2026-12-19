@@ -12,6 +12,8 @@ tags:
   - Shut Up & Sit Down
   - Synthetic Control
   - John Company
+  - BoardGameGeek
+  - Ratings
 bgg_data: true
 ---
 

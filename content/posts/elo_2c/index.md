@@ -10,6 +10,7 @@ categories:
   - Elo series
 tags:
   - Football
+  - Simulation
 ---
 
 ## FIFA is a mafia. Now let's watch football.

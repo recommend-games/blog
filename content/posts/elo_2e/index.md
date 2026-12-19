@@ -10,6 +10,7 @@ categories:
   - Elo series
 tags:
   - Football
+  - Simulation
 ---
 
 🇪🇸 Spain won. 🏆

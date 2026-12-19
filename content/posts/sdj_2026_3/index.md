@@ -13,6 +13,8 @@ tags:
   - Kennerspiel des Jahres
   - Predictions
   - Nominations
+  - Kinderspiel des Jahres
+  - Reiner Knizia
 bgg_data: true
 ---
 

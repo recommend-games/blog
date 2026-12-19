@@ -13,6 +13,7 @@ tags:
   - Recommend.Games
   - PyTorch
   - Machine learning
+  - Recommendation engine
 ---
 
 As of today, the recommendations at [Recommend.Games](https://recommend.games/#/) come out of an entirely new piece of machinery. [Turi Create](https://github.com/apple/turicreate), the toolkit that trained our model for years, is gone. The model is now trained with PyTorch, in code we wrote ourselves, in version 4 of our open source [board-game-recommender](https://gitlab.com/recommend.games/board-game-recommender).

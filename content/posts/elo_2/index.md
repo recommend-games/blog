@@ -10,6 +10,7 @@ categories:
   - Elo series
 tags:
   - Snooker
+  - Simulation
 ---
 
 ## Welcome to the Crucible

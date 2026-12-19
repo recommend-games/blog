@@ -10,6 +10,7 @@ categories:
   - Elo series
 tags:
   - Snooker
+  - Simulation
 ---
 
 ## A year in the making

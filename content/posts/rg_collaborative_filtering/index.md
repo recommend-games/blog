@@ -6,7 +6,7 @@ author: Markus Shepherd
 type: post
 date: 2024-05-09T21:47:57+03:00
 categories:
-  - BGG data
+  - Behind the scenes
 tags:
   - Recommend.Games
   - Collaborative filtering

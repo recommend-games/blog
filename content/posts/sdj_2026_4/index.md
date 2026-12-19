@@ -12,6 +12,8 @@ tags:
   - Spiel des Jahres 2026
   - Kennerspiel des Jahres
   - Winners
+  - Kinderspiel des Jahres
+  - Reiner Knizia
 bgg_data: true
 ---
 

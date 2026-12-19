@@ -13,6 +13,9 @@ tags:
   - Ratings
   - Highest rated games
   - Cult of the new
+  - Geek score
+  - Bayesian average
+  - Regression
 bgg_data: true
 ---
 

@@ -13,6 +13,9 @@ tags:
   - Rankings
   - Ratings
   - Alternative rankings
+  - Cult of the new
+  - Regression
+  - Bayesian average
 bgg_data: true
 ---
 
