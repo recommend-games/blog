@@ -63,13 +63,18 @@ for page in "${pages[@]}"; do
 	echo "--- ${page}"
 	# -f: WEC takes only URLs under the scanned page as first party, so the
 	# site's own CSS and JS would count as third party on every subpage.
+	status=0
 	# shellcheck disable=SC2086 # WEC_BROWSER_ARGS is a list of arguments
 	"$wec" "${base}${page}" -f "${base}/" -o "${out}/${name}" --overwrite --no-pdf --no-screenshots \
-		-- ${WEC_BROWSER_ARGS:-} >"${out}/${name}.log" 2>&1 || {
+		-- ${WEC_BROWSER_ARGS:-} >"${out}/${name}.log" 2>&1 || status=$?
+	# The browser profile WEC leaves behind is most of the output's files and
+	# says nothing about the page.
+	rm -rf "${out}/${name}/browser-profile"
+	if [[ "$status" -ne 0 ]]; then
 		echo "WEC failed on ${page}; see ${out}/${name}.log" >&2
 		failed=1
 		continue
-	}
+	fi
 	report="${out}/${name}/inspection.json"
 	# Everything that must be empty, by kind, and the number of findings.
 	findings=$(jq -c '{
