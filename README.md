@@ -137,6 +137,39 @@ The check only sees the HTML. Watch the network tab of the browser's
 developer tools too: nothing should leave the site before a click on a
 video.
 
+To check the live site, [Webbkoll](https://webbkoll.5july.net/) and
+[Blacklight](https://themarkup.org/blacklight) scan a page online. The
+EDPS's [Website Evidence
+Collector](https://code.europa.eu/EDPS/website-evidence-collector) (WEC)
+runs the same kind of scan locally, in a headless Chrome, and records
+every host, cookie, localStorage entry and tracking beacon. It needs Node
+24.22.1 or later. The package is in the project's own registry, not on
+npmjs.org, and npm blocks the install script that downloads WEC's Chrome,
+so install it in two steps:
+
+```bash
+npm install --global @EDPS/website-evidence-collector \
+  --@EDPS:registry=https://code.europa.eu/api/v4/projects/812/packages/npm/
+node "$(npm root --global)/@EDPS/website-evidence-collector/node_modules/puppeteer/install.mjs"
+```
+
+WEC writes its report (HTML, PDF, DOCX, JSON, a HAR of all requests and a
+browser profile, about 50 MB) to `./output`, so point `-o` outside the
+repository. `-l` adds a page to the scan, `-m <n>` adds n pages picked
+from the links:
+
+```bash
+website-evidence-collector https://analysisparalysis.games/ -o ~/wec-output --overwrite \
+  -l https://analysisparalysis.games/page/about/ \
+  -l https://analysisparalysis.games/posts/susd-effect-2/ \
+  -l https://analysisparalysis.games/posts/spiel-des-jahres-2026-predictions-part-2/
+```
+
+In `~/wec-output/inspection.json`, `hosts.requests.thirdParty`,
+`hosts.cookies`, `hosts.localStorage` and `beacons` should all be empty.
+`hosts.links.thirdParty` only lists sites the pages link to. WEC clicks
+nothing, so it never sees the YouTube player.
+
 ## Look and feel
 
 The site keeps the theme's structure and scripts but has its own look:
