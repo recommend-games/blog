@@ -48,11 +48,19 @@ the downloads in its cache directory, so later local builds reuse them.
 GitLab CI runs only branch pipelines (no separate merge request pipelines,
 so nothing runs twice):
 
-- `test` builds every branch other than the default branch.
-- `deploy` builds the default branch and publishes `public/` to GitLab
-  Pages. A daily schedule on the default branch republishes the site so
-  that posts with a future date go live, and so that the BGG plays image
-  on the About page stays current.
+- `build` builds every branch twice: `public/` is the site,
+  `public-scan/` the same site with links to `http://localhost:8000/`
+  for the privacy check.
+- `privacy` serves `public-scan/` in the Website Evidence Collector's
+  container and runs `scripts/wec_check.sh` on a fixed list of pages (see
+  No third-party requests). It fails if a page makes a request to another
+  site or sets a cookie, localStorage or a tracking beacon. The reports
+  are kept as the job's `wec-output` artifact.
+- `deploy` publishes `public/` to GitLab Pages, on the default branch
+  only and only after `privacy` passed. A daily schedule on the default
+  branch republishes the site so that posts with a future date go live,
+  and so that the BGG plays image on the About page stays current; a
+  failing privacy check stops that too.
 
 ## Custom templates
 
@@ -85,7 +93,10 @@ so nothing runs twice):
 - `layouts/taxonomy.html` is a copy of the theme's index of tags and
   categories, changed so that categories show their own titles in the
   legend's order. Tags are listed as in the theme.
-- Those four copies were taken from Beautiful Hugo v5.3.0, as their header
+- `layouts/baseof.html` is a copy of the theme's page skeleton, changed
+  only to open `<head>` with `layouts/_partials/ap/security-meta.html`
+  (see No third-party requests).
+- Those five copies were taken from Beautiful Hugo v5.3.0, as their header
   comments say; a theme update must carry the theme's changes to them over
   (see Updating Hugo and the theme).
 - `layouts/_partials/after_content.html`,
@@ -110,6 +121,14 @@ another site before the reader clicks something:
 - Bokeh charts, YouTube videos and the BGG plays image go through the
   `bokeh-js`, `youtube` and `bgg-plays` shortcodes above. Don't paste
   `<script src>`, `<iframe>` or `<img>` tags that point to other sites.
+- `layouts/_partials/ap/security-meta.html` sets a Content-Security-Policy
+  and a referrer policy in `<meta>` tags (GitLab Pages doesn't let a
+  project set response headers). The browser then refuses anything from
+  another site, apart from the YouTube player after a click, so a slip
+  shows up as a broken page and in the console. Pages with the `bokeh-js`
+  shortcode also allow `eval`, which BokehJS needs to draw its axes. Links
+  to other sites send no `Referer`. A new kind of embed needs its host
+  added to the policy.
 
 To check a build, list the other sites its pages load from; the list
 should be empty. `--minify` drops the quotes around attribute values, so
@@ -125,6 +144,51 @@ grep -rhoE "<(script|link|iframe|img|source|video)[^>]* (src|href)=[\"']?(https?
 The check only sees the HTML. Watch the network tab of the browser's
 developer tools too: nothing should leave the site before a click on a
 video.
+
+To check the live site, [Webbkoll](https://webbkoll.5july.net/) and
+[Blacklight](https://themarkup.org/blacklight) scan a page online. The
+EDPS's [Website Evidence
+Collector](https://code.europa.eu/EDPS/website-evidence-collector) (WEC)
+runs the same kind of scan locally, in a headless Chrome, and records
+every host, cookie, localStorage entry and tracking beacon. It needs Node
+24.22.1 or later. The package is in the project's own registry, not on
+npmjs.org, and npm blocks the install script that downloads WEC's Chrome,
+so install it in two steps:
+
+```bash
+npm install --global @EDPS/website-evidence-collector \
+  --@EDPS:registry=https://code.europa.eu/api/v4/projects/812/packages/npm/
+node "$(npm root --global)/@EDPS/website-evidence-collector/node_modules/puppeteer/install.mjs"
+```
+
+WEC writes its report (HTML, PDF, DOCX, JSON, a HAR of all requests and a
+browser profile, about 50 MB) to `./output`, so point `-o` outside the
+repository. `-l` adds a page to the scan, `-m <n>` adds n pages picked
+from the links:
+
+```bash
+website-evidence-collector https://analysisparalysis.games/ -o ~/wec-output --overwrite \
+  -l https://analysisparalysis.games/page/about/ \
+  -l https://analysisparalysis.games/posts/susd-effect-2/ \
+  -l https://analysisparalysis.games/posts/spiel-des-jahres-2026-predictions-part-2/
+```
+
+In `~/wec-output/inspection.json`, `hosts.requests.thirdParty`,
+`hosts.cookies`, `hosts.localStorage` and `beacons` should all be empty.
+`hosts.links.thirdParty` only lists sites the pages link to. WEC clicks
+nothing, so it never sees the YouTube player.
+
+`scripts/wec_check.sh`, which the `privacy` CI job runs, does the same
+for a local build, one page at a time, and checks those fields. Build for
+localhost first, or the pages' links point at the live site:
+
+```bash
+hugo --minify --baseURL http://localhost:8000/ --destination public-scan
+scripts/wec_check.sh public-scan ~/wec-output
+```
+
+A page that loads something new (a new shortcode, embed or Bokeh
+version) belongs in the script's list of pages.
 
 ## Look and feel
 
@@ -172,12 +236,12 @@ and the candidate theme tags.
    and the theme's commits since the pinned tag. Look for deprecations and
    template changes, above all in the files listed in steps 2 to 5.
 2. **Templates copied from the theme.** See what the theme changed in its
-   own versions of the four copies, and carry over every change that still
+   own versions of the five copies, and carry over every change that still
    applies; then update the version in their header comments:
 
    ```bash
    git -C themes/beautifulhugo diff <old> <new> -- \
-     layouts/list.html layouts/taxonomy.html \
+     layouts/baseof.html layouts/list.html layouts/taxonomy.html \
      layouts/_partials/nav.html layouts/_partials/header.html
    ```
 

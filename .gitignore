@@ -28,7 +28,12 @@ Temporary Items
 
 # Hugo
 public/
+/public-scan/
 /resources/
+
+# Website Evidence Collector reports
+/output/
+/wec-output/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

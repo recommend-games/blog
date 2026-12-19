@@ -1,0 +1,50 @@
+{{- /*
+  Copied from Beautiful Hugo v5.3.0 (see "Updating Hugo and the theme" in
+  README.md before updating the theme).
+
+  Site override of the theme's baseof.html. The only difference from the
+  theme: layouts/_partials/ap/security-meta.html opens <head>. A policy in a
+  <meta> tag only covers what comes after it, and the theme's first script
+  comes before head.html (and so before head_custom.html).
+*/ -}}
+{{/* hugo.toml [module.hugoVersion] only warns; this stops the build. */}}
+{{ if lt hugo.Version "0.146.2" }}
+	{{ errorf "Please use Hugo version 0.146.2 or higher!" }}
+{{ end }}
+
+{{ $themeMode := $.Param "colorScheme" | default "auto" }}
+{{- $themeAttr := "" -}}
+{{- if eq $themeMode "dark" -}}{{ $themeAttr = ` data-theme="dark"` }}{{ else if eq $themeMode "light" -}}{{ $themeAttr = ` data-theme="light"` }}{{ end -}}
+<!DOCTYPE html>
+<html lang="{{ .Lang }}" itemscope itemtype="https://schema.org/WebPage"{{ $themeAttr | safeHTMLAttr }}>
+  <head>
+    {{- partial "ap/security-meta.html" . }}
+    {{- if eq $themeMode "auto" -}}
+    <script>
+      (function() {
+        var saved = localStorage.getItem('theme');
+        if (saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
+        } else if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.setAttribute('data-theme', 'dark');
+        }
+      })();
+    </script>
+    {{- end -}}
+    {{ partial "head.html" . }}
+  </head>
+  <body{{ if or .Params.navShort .Site.Params.navShort }} class="nav-short-permanent"{{ end }}>
+    {{ partial "nav.html" . }}
+    {{ block "header" . }}{{ partial "header.html" . }}{{ end }}
+    {{ block "main" . }}{{ end }}
+    {{/* Outside "main" so site layouts that override it still get the panel. */}}
+    {{ partial "toc.html" . }}
+    {{ block "footer" . }}
+      {{ partial "footer.html" . }}
+      {{ partial "footer_custom.html" . }}
+      {{ partial "scripts.html" . }}
+    {{ end }}
+  </body>
+</html>
