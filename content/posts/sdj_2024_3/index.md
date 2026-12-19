@@ -8,29 +8,11 @@ date: 2024-07-08T12:00:00+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2024
   - Spiel des Jahres
   - Spiel des Jahres 2024
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2024
-  - Game of the Year
-  - Germany
   - Predictions
-  - Spiel des Jahres nominations
-  - Spiel des Jahres 2024 nominations
-  - SdJ nominations
-  - Kennerspiel nominations
-  - Kennerspiel des Jahres nominations
-  - Kennerspiel des Jahres 2024 nominations
-  - Captain Flip
-  - In the Footsteps of Darwin
-  - Sky Team
-  - Daybreak
-  - The Guild of Merchant Explorers
-  - 'Ticket to Ride Legacy: Legends of the West'
+  - Nominations
 bgg_data: true
 ---
 

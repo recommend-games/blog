@@ -8,23 +8,10 @@ date: 2023-05-20T22:24:54+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2023
   - Spiel des Jahres
   - Spiel des Jahres 2023
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2023
-  - Game of the Year
-  - Germany
   - Predictions
-  - Spiel des Jahres predictions
-  - Spiel des Jahres 2023 predictions
-  - SdJ predictions
-  - Kennerspiel predictions
-  - Kennerspiel des Jahres predictions
-  - Kennerspiel des Jahres 2023 predictions
 bgg_data: true
 ---
 

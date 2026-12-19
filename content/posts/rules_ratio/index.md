@@ -9,9 +9,6 @@ date: 2026-03-12T00:41:55+02:00
 categories:
   - BGG data
 tags:
-  - Rules ratio
-  - W. Eric Martin
-  - Board Game Beat
   - BoardGameGeek
   - Rulebooks
   - Regression

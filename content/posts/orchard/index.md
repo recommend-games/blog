@@ -9,11 +9,7 @@ categories:
   - Game studies
 tags:
   - Orchard
-  - First Orchard
-  - Haba
-  - Child's play
   - Children's games
-  - Win rates
   - Game length
 ---
 

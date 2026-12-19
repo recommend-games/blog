@@ -9,7 +9,6 @@ draft: true
 categories:
   - Elo series
 tags:
-  - Elo rating
   - Board games
   - Luck vs skill
 bgg_data: true

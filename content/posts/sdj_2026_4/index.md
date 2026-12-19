@@ -8,21 +8,10 @@ date: 2026-07-12T21:00:00+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2026
   - Spiel des Jahres
   - Spiel des Jahres 2026
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2026
   - Winners
-  - Game of the Year
-  - Germany
-  - 'Dito!'
-  - JinxO
-  - Rebirth
-  - Mooki Island
 bgg_data: true
 ---
 

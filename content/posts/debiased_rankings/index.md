@@ -10,10 +10,9 @@ categories:
   - BGG data
 tags:
   - BoardGameGeek
-  - Debiasing
-  - ranking
-  - rating
-  - alternative rankings
+  - Rankings
+  - Ratings
+  - Alternative rankings
 bgg_data: true
 ---
 

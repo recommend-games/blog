@@ -8,10 +8,10 @@ date: 2022-02-22T22:02:22+02:00
 categories:
   - BGG data
 tags:
-  - news
-  - ranking
-  - highest rated games
-  - alternative rankings
+  - Announcement
+  - Rankings
+  - Highest rated games
+  - Alternative rankings
 bgg_data: true
 ---
 

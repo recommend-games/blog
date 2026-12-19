@@ -11,7 +11,6 @@ categories:
 tags:
   - Announcement
   - Recommend.Games
-  - Internal
   - PyTorch
   - Machine learning
 ---

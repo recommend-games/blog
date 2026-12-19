@@ -12,11 +12,7 @@ tags:
   - Spiel des Jahres
   - Kennerspiel des Jahres
   - Kinderspiel des Jahres
-  - Game of the Year
-  - Hall of Fame
   - Designers
-  - Records
-  - Statistics
   - Wolfgang Kramer
   - Reiner Knizia
 bgg_data: true

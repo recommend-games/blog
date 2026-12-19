@@ -8,23 +8,10 @@ date: 2026-05-17T23:27:41+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2026
   - Spiel des Jahres
   - Spiel des Jahres 2026
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2026
-  - Game of the Year
-  - Germany
   - Predictions
-  - Spiel des Jahres predictions
-  - Spiel des Jahres 2026 predictions
-  - SdJ predictions
-  - Kennerspiel predictions
-  - Kennerspiel des Jahres predictions
-  - Kennerspiel des Jahres 2026 predictions
 bgg_data: true
 ---
 

@@ -9,16 +9,12 @@ categories:
   - BGG data
 tags:
   - BoardGameGeek
-  - BGG
-  - ranking
-  - rating
-  - statistics
-  - Bayesian
-  - geek score
-  - top 100
-  - dummy ratings
-  - highest rated games
-  - alternative rankings
+  - Rankings
+  - Ratings
+  - Bayesian average
+  - Geek score
+  - Highest rated games
+  - Alternative rankings
 bgg_data: true
 ---
 
