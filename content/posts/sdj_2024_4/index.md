@@ -8,19 +8,10 @@ date: 2024-07-21T22:54:32+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2024
   - Spiel des Jahres
   - Spiel des Jahres 2024
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2024
   - Winners
-  - Game of the Year
-  - Germany
-  - Sky Team
-  - Daybreak
 bgg_data: true
 ---
 

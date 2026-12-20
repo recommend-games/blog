@@ -9,9 +9,8 @@ date: 2026-07-19T18:00:00-04:00
 categories:
   - Elo series
 tags:
-  - Elo rating
   - Football
-  - World Cup
+  - Simulation
 ---
 
 🇪🇸 Spain won. 🏆

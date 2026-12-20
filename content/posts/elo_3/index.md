@@ -9,17 +9,11 @@ date: 2025-12-05T12:00:00+02:00
 categories:
   - Elo series
 tags:
-  - Elo rating
   - Board games
   - Luck vs skill
-  - Game analytics
-  - Rating systems
   - Probability
-  - Statistics
-  - Skill measurement
   - Snooker
   - Tennis
-  - Sports analytics
   - Simulation
   - p-deterministic games
   - Machine learning

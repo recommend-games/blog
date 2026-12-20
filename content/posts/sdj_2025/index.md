@@ -8,23 +8,10 @@ date: 2025-05-17T00:05:57+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2025
   - Spiel des Jahres
   - Spiel des Jahres 2025
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2025
-  - Game of the Year
-  - Germany
   - Predictions
-  - Spiel des Jahres predictions
-  - Spiel des Jahres 2025 predictions
-  - SdJ predictions
-  - Kennerspiel predictions
-  - Kennerspiel des Jahres predictions
-  - Kennerspiel des Jahres 2025 predictions
 bgg_data: true
 ---
 

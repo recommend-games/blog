@@ -10,13 +10,10 @@ categories:
   - BGG data
 tags:
   - Shut Up & Sit Down
-  - SU&SD
   - Synthetic Control
-  - YouTube
   - John Company
-  - Tom Brewster
-  - Matt Lees
-  - Quintin Smith
+  - BoardGameGeek
+  - Ratings
 bgg_data: true
 ---
 

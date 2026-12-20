@@ -9,9 +9,8 @@ date: 2026-06-11T12:00:00+03:00
 categories:
   - Elo series
 tags:
-  - Elo rating
   - Football
-  - World Cup
+  - Simulation
 ---
 
 ## FIFA is a mafia. Now let's watch football.

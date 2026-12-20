@@ -8,29 +8,11 @@ date: 2022-05-24T17:04:17+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2022
   - Spiel des Jahres
   - Spiel des Jahres 2022
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2022
-  - Game of the Year
-  - Germany
   - Predictions
-  - Spiel des Jahres nominations
-  - Spiel des Jahres 2022 nominations
-  - SdJ nominations
-  - Kennerspiel nominations
-  - Kennerspiel des Jahres nominations
-  - Kennerspiel des Jahres 2022 nominations
-  - Cascadia
-  - SCOUT
-  - Top Ten
-  - Cryptid
-  - 'Dune: Imperium'
-  - Living Forest
+  - Nominations
 bgg_data: true
 ---
 

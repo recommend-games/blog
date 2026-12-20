@@ -12,10 +12,10 @@ tags:
   - BoardGameGeek
   - Ratings
   - Highest rated games
-  - Corey Thompson
-  - Board Games Insider
-  - Golden age
   - Cult of the new
+  - Geek score
+  - Bayesian average
+  - Regression
 bgg_data: true
 ---
 

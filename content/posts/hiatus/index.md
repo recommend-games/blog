@@ -10,7 +10,6 @@ tags:
   - Announcement
   - Hiatus
   - Recommend.Games
-  - Internal
 ---
 
 *Update: The [hiatus is over]({{<ref "posts/hiatus_2/index.md">}})! Recommend.Games is back, albeit with some reduced functionality.*

@@ -1,0 +1,37 @@
+{{- /*
+  The headers GitLab Pages won't let the site set, as <meta> tags. The
+  site's baseof.html puts them first in <head>: the policy covers only what
+  comes after it.
+
+  Content-Security-Policy: the browser loads nothing from another site
+  (see "No third-party requests" in README.md), apart from the YouTube
+  player after a click. Beyond 'self' it allows:
+  - inline scripts: the theme's (colour scheme, highlight.js, the KaTeX
+    onload handler, the 404 page) and the bokeh shortcode's loader;
+  - inline styles: style="" from Markdown table alignment, Chroma, the
+    shortcodes, KaTeX and Bokeh;
+  - data: images: the SVG icons in Bootstrap's CSS and custom.css;
+  - eval, only on pages with Bokeh charts (the bokeh-js shortcode):
+    BokehJS formats axis labels with new Function(), and without it no
+    chart draws.
+  A <meta> policy ignores frame-ancestors, report-uri/report-to and
+  Report-Only mode.
+
+  Referrer: links to other sites send no Referer. youtube.js gives the
+  player its own policy, because YouTube won't play without one.
+*/ -}}
+{{- /* The player's host, as in layouts/shortcodes/youtube.html. */ -}}
+{{- $youtube := cond site.Config.Privacy.YouTube.PrivacyEnhanced "www.youtube-nocookie.com" "www.youtube.com" }}
+{{- $script := "script-src 'self' 'unsafe-inline'" }}
+{{- if .HasShortcode "bokeh-js" }}{{ $script = printf "%s 'unsafe-eval'" $script }}{{ end }}
+{{- $csp := delimit (slice
+	"default-src 'self'"
+	$script
+	"style-src 'self' 'unsafe-inline'"
+	"img-src 'self' data:"
+	(printf "frame-src https://%s" $youtube)
+	"base-uri 'self'"
+	"form-action 'self'"
+) "; " }}
+    <meta http-equiv="Content-Security-Policy" content="{{ $csp }}">
+    <meta name="referrer" content="no-referrer">

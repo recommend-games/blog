@@ -10,6 +10,7 @@ categories:
   - Spiel des Jahres
 tags:
   - Spiel des Jahres
+  - Kennerspiel des Jahres
 ---
 
 Some of you might have notices that I'm a bit of a {{% sdj / %}} fanboy. 🙃 Every year when the award season rolls around, the discussion about the purpose and the influence of {{% sdj / %}} comes up again. So I thought it's a good idea to collect my thoughts on the subject in one handy place I can easily reference in the future. 🤓

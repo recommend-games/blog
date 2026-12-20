@@ -8,20 +8,10 @@ date: 2023-07-31T16:25:13+03:00
 categories:
   - Spiel des Jahres
 tags:
-  - SdJ
-  - SdJ 2023
   - Spiel des Jahres
   - Spiel des Jahres 2023
-  - KSdJ
-  - Kennerspiel
   - Kennerspiel des Jahres
-  - Kennerspiel des Jahres 2023
   - Winners
-  - Game of the Year
-  - Germany
-  - Dorfromantik
-  - 'Challengers!'
-  - 'Unlock!'
 bgg_data: true
 ---
 
