@@ -42,6 +42,14 @@ If you enjoy our work, please check out the [Donations]({{<ref "page/donations/i
 
 {{< bgg-plays user="Markus Shepherd" alt="My recent plays on BoardGameGeek" >}}
 
+## How I use AI
+
+I'm an AI developer by trade, so it won't surprise you that AI helps with this blog, too, both as a coding agent and as a writer. How much it contributes varies a lot from one article to the next: sometimes it writes most of the code or drafts most of the text, sometimes much less, and the older articles were written before any of this existed.
+
+What doesn't vary: the questions, the story and the conclusions are mine, nothing goes out before I've edited and approved it, and I'm responsible for every number and every word. If you find a mistake, that's on me – please let me know.
+
+Some articles end with a short note on how they were made. For all of them, you can follow the work commit by commit in the [GitLab repository](https://gitlab.com/recommend.games/blog), since everything is open source.
+
 ## Built with open source
 
 Analysis Paralysis is made with free and open source software, and we're grateful to everyone behind it:
