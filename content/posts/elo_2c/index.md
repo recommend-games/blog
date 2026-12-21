@@ -206,6 +206,8 @@ If the model holds up I'll come back in seven weeks for a *did we get it right?*
 
 *All the code, data snapshots and figures for this article live on [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/world_cup_2026).*
 
+*How this article was made: the simulation builds on the Elo model I designed for [snooker]({{<ref "posts/elo_2/index.md">}}). From there, I set the task and the direction, and an AI coding agent did nearly all of the work: the code, the plots and animations, the adaptation to the group stage and – in conversation with me – the scoreline model, with me supervising its choices along the way. AI drafted much of the text, too; I shaped the scope and the narrative and made the final edits. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 
 [^combinations]: This number comes from the number of possible combinations, calculated via the good old binomial coefficient: \\({12 \choose 8} = \frac{12!}{8! \cdot 4!} = 495\\). I'm glad you've asked.
 [^poisson-choice]: A more sophisticated model would let the two lambdas vary independently (a so-called bivariate Poisson, or a Dixon-Coles correction for the empirically thin draw shoulders). I've deliberately kept v1 honest about its limits – one tunable parameter, one Elo input and no team-specific attack/defence ratings.
