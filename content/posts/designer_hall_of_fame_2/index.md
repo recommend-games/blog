@@ -369,4 +369,6 @@ Who makes it into the Hall of Fame? Every designer with at least 2 wins (special
 
 If you'd like to dig through the numbers yourself, here are the complete results for all [designers](designers.csv) and [games](games.csv). Unlike the table above, the designer file counts each game only once, at the highest step it reached. The analysis code is on [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/sdj_designers).
 
+*How this article was made: the analysis runs on the code I wrote for [part 1]({{<ref "posts/designer_hall_of_fame/index.md">}}), with a few new statistics added by an AI coding agent. I wrote the first draft myself; AI then reworked and expanded it, and I heavily shaped the narrative and phrasing before it went out. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 [^series]: Strictly speaking, the jury handed out 18 {{% kdj %}}Kennerspiel{{% /kdj %}} awards, because the 2017 award went to three Exit games at once. I count them as one game, and the same goes for the three Sherlock cases that were recommended together in 2019.
