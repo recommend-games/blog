@@ -110,6 +110,8 @@ The draw is set, the baize is freshly ironed, and for once the maths and the mon
 
 *All code and data remain available on [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/elo).*
 
+*How this article was made: the forecast reruns the Elo model I designed and coded for [last year's article]({{<ref "posts/elo_2/index.md">}}) on one more year of data. AI drafted the text, which I then shaped and edited before it went out. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 [^k-update]: As the dataset grows, the optimal \\(K\\) shifts slightly. With one more year's data the optimiser now returns 44.6 rather than 42 – a small change that has no material effect on the rankings or predictions.
 [^odds-quotes]: There are different ways to quote odds. The one I'm using for this article is called the decimal or European style, which most easily translates to probabilities. The fractional or British style (which is more common in snooker bets for obvious reasons) quotes the potential win as a fraction. E.g., decimal odds of 5.00 would be quoted as 4/1 (or simply 4) in fractional style.
 [^max-and-vig]: Note that I've only used the highest odds offered by any broker. If you were to place a bet, you'd always want to go with the provider who offers you the highest payout, so that number is the most relevant. It's also worth pointing out that when you sum up the probabilities implied by the odds, they will usually exceed 100%. That's because the odds are slightly shorter than fair value – the bookmaker takes their cut (also known as vigorish). Remember: the house always wins.
