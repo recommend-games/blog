@@ -147,3 +147,5 @@ So, in that respect this year was a pretty average year for the predictions. It 
 Again, a poor performance: I've only predicted two out of six nominations correctly (one on the wrong list), matching the (bottom) performance from last year. Have I lost my edge? Well, I know it won't stop me from coming back next year with more predictions.
 
 That's it for now, we'll be back soon with a little more in-depth analyses on the six nominees and their chances of winning an award.
+
+*How this article was made: I wrote the code and the text myself. AI extracted the jury members' ratings from their reviews in the Kritikenrundschau. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
