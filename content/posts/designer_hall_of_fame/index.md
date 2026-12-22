@@ -262,4 +262,6 @@ This table includes designers with at least 2 wins or 5 nominations across all c
 
 Download the full results here: [designers](designers.csv) and [games](games.csv). As always, you can find the code for this analysis from [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/sdj_designers).
 
+*How this article was made: no AI was involved. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 [^exit]: Arguably, there's 15 {{% kdj / %}} winners: In 2017, the jury gave the award to the first three games in the Exit series. In all statistics, I only count them as a single entry. Similarly, in 2019, the first three entries of the Sherlock series got recommended, which I also count as just a single game.

@@ -182,6 +182,8 @@ If you want to verify the model and run the code yourself, as always you can fin
 
 Finally, let me conclude by saying that I've spent a lot of time on this article (probably much more than I should have 😅), so I hope you enjoyed it and learned something interesting. I know I did. 🤓 If you did too, please consider sharing it with your friends, on social media or wherever the cool kids hang out these days. It's a great way to support the blog and help it grow. 🙏
 
+*How this article was made: no AI was involved. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 
 [^recent]: I've been working on this article for a very long time, OK? When I started writing it, the video was pretty recent. 😅
 [^num_ratings]: Those numbers are actually the number of all "collection items" on BGG, which include ratings, owned and pre-ordered games, wishlists, logged plays and more. For the sake of simplicity, I just refer to "ratings" throughout. This number is obviously just a coarse proxy for interest (positive or negative), but at least it's a number we can measure and have readily available thanks to the scraping I do for [Recommend.Games](https://recommend.games/#/). Also note that the values are somewhat approximate since I don't have all the freshest data at all times. Approximations upon approximations to synthesise a counterfactual world – but it's the best we've got. 🤷

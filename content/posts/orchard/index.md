@@ -61,4 +61,6 @@ I'll leave you with one final thought: as an obsessive data collector, I have lo
 
 *PS*: You can find the code for the simulations [here](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/orchard).
 
+*How this article was made: no AI was involved. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 [^raven]: The raven path in {{% game 41302 %}}First Orchard{{% /game %}} actually has 5 steps, but you start off path and lose when the raven steps off the path into the orchard, i.e., after 6 raven rolls.

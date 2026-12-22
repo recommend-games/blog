@@ -127,3 +127,5 @@ There's some good news though: 11, 11, 12, 14, 15, 16, 22. Those are the positio
 Again, not great… Only two out of six nominees called correctly, one of them on the wrong list. That's my worst year so far – the score so far is two years with three and two years with four correct predictions. I did announce this more or less, but it's still a bit disappointing. I've got some ideas how to improve the algorithm for next year, so let's hope it'll be better… 🤞
 
 That's it for now, we'll be back soon with a little more in-depth analyses on the six nominees and their chances of winning an award.
+
+*How this article was made: no AI was involved. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
