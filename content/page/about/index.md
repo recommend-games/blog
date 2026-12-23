@@ -48,7 +48,7 @@ I'm an AI developer by trade, so it won't surprise you that AI helps with this b
 
 What doesn't vary: the questions, the story and the conclusions are mine, nothing goes out before I've edited and approved it, and I'm responsible for every number and every word. If you find a mistake, that's on me – please let me know.
 
-Every article since 2023 ends with a short note on how it was made. For all of them, you can follow the work commit by commit in the [GitLab repository](https://gitlab.com/recommend.games/blog), since everything is open source.
+Every article since 2023 ends with a short note on how it was made. For every article, you can follow the work commit by commit in the [GitLab repository](https://gitlab.com/recommend.games/blog), since everything is open source.
 
 ## Built with open source
 
