@@ -69,3 +69,5 @@ This is a great choice on so many levels. A fun game with a serious, yet not imp
 Another year with two co-operative winners after [2021]({{<ref "posts/sdj_2021/index.md">}}), and two particularly complex ones by the last few years' standards. Maybe this saves us some of the annual "{{% sdj / %}} is only for kids and party games" discussions next year.
 
 The last thing to notice is that the irony of having {{% game 334986 %}}Daybreak{{% /game %}} share the winners' photo with a game about flying, as well as the plastic heavy {{% kindersdj %}}Kinderspiel{{% /kindersdj %}} winner {{% game 368899 %}}Magic Keys{{% /game %}}, seems to be completely lost on the jury. Maybe they should seek some professional help with their show next year – to make it more entertaining and ensure we're back on time for supper. 😋
+
+*How this article was made: no AI was involved. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*

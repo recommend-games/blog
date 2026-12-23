@@ -25,7 +25,7 @@ Everything we do is open source, including work in progress: the code behind the
 
 {{< img src="markus" size="x300" alt="Markus Shepherd" style="border-radius: 50%;" >}}
 
-My name is [Markus Shepherd](https://riemannhypothesis.blog/about/me/) (né Schepke) and I'm a mathematician 🧮 turned AI developer 👨‍🔬 and board game enthusiast 🎲 from 🇩🇪 Germany living in 🇫🇮 Finland with my wife 👩‍⚕️ and our daughters Stella ✨ and Luna 🌝.
+My name is [Markus Shepherd](https://riemannhypothesis.blog/about/me/) (né Schepke) and I'm a mathematician 🧮 turned machine learning practitioner 👨‍🔬 and board game enthusiast 🎲 from 🇩🇪 Germany living in 🇫🇮 Finland with my wife 👩‍⚕️ and our daughters Stella ✨ and Luna 🌝.
 
 I'm all over the internet, so if you want to get in touch, you have a choice of platforms where I will probably forget to respond. Please don't take it personally. 🤷
 
@@ -41,6 +41,14 @@ I'm all over the internet, so if you want to get in touch, you have a choice of 
 If you enjoy our work, please check out the [Donations]({{<ref "page/donations/index.md">}}) page or tell your friends about us.
 
 {{< bgg-plays user="Markus Shepherd" alt="My recent plays on BoardGameGeek" >}}
+
+## How I use AI
+
+Machine learning is my day job, so it won't surprise you that AI helps with this blog, too, both as a coding agent and as a writer. How much it contributes varies a lot from one article to the next: sometimes it writes most of the code or drafts most of the text, sometimes much less, and the older articles were written before any of this existed.
+
+What doesn't vary: the questions, the story and the conclusions are mine, nothing goes out before I've edited and approved it, and I'm responsible for every number and every word. If you find a mistake, that's on me – please let me know.
+
+Every article since 2023 ends with a short note on how it was made. For the full picture, everything is open source: you can follow the work commit by commit in the [GitLab repository](https://gitlab.com/recommend.games/blog).
 
 ## Built with open source
 

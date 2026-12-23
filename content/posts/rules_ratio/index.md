@@ -253,6 +253,8 @@ The expected RR for a given complexity is estimated with a binomial (logistic) G
 
 The scatter plots show a readability subset (top 1000 by rank or ≥10k ratings), but all summary statistics and leaderboards use the full sample.
 
+*How this article was made: the idea and the model are mine; AI helped with the code and drafted the text, which I then edited. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 
 [^fediverse]: Come for the board game news, stay for their policy of [not tracking users](https://www.wericmartin.com/board-game-beat-policies/) [🗄️](https://web.archive.org/web/20260312/https://www.wericmartin.com/board-game-beat-policies/) and their [Fediverse first](https://www.wericmartin.com/federated-social-media-video/) [🗄️](https://web.archive.org/web/20260312/https://www.wericmartin.com/federated-social-media-video/) approach. 🤓
 [^threads]: WEM mentions forum posts in his article, but from the screenshot and numbers it's evident he's using threads. I think this is the correct choice for what we're interested in: every distinct rules question typically goes into its own thread, and we want to know how many rules questions a given game triggers, not how many posts it takes to resolve them.

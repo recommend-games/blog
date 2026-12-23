@@ -153,6 +153,8 @@ Put together, this gives us the toolset we wanted: given real multiplayer game l
 
 Next time, we'll finally unleash this machinery on actual board games. We'll look at real play logs, see which games behave more like 30%-skill worlds and which ones look closer to 80% skill, and maybe settle a few pub arguments along the way. 🤓
 
+*How this article was made: I wrote the Python code and the text; AI did most of the port to Rust and served as my editor. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 
 [^flexible-payoff]: Dürsch et al. use a flexible payoff structure which makes the formulae and implementation more confusing. For our purposes, the fixed payoff based on ranks is enough, so I tried to keep things simple.
 [^exercise]: If you're itching to do the algebra yourself, be my guest – that's the unofficial "exercise to the reader" for this section. I decided you didn't need to watch me juggle minus signs for a page.

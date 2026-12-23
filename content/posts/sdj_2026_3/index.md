@@ -240,3 +240,5 @@ After watching the three {{% kindersdj %}}Kinderspiel{{% /kindersdj %}} clips th
 So here are their bonus picks: according to my daughters, {{% sdj %}}Spiel des Jahres 2026{{% /sdj %}} will be {{% game 456440 %}}Cozy Stickerville{{% /game %}} and {{% kdj %}}Kennerspiel des Jahres 2026{{% /kdj %}} will be {{% game 454672 %}}Boss Fighters QR{{% /game %}}. Mark their words!
 
 Alright, that's it for the predictions. As I've already mentioned in [part 1]({{<ref "posts/sdj_2026/index.md">}}), this really is the hardest year yet, with both awards closer than ever. Truly, none of the six nominees will surprise me if we see their covers revealed on Sunday. We shall see if my predictions are any good this year – or if my daughters are already besting me… 😎
+
+*How this article was made: the predictions in this series run on code I wrote by hand years ago, which AI has since updated. The articles follow the format I've used [since 2021]({{<ref "posts/sdj_2021/index.md">}}), and the story is mine; AI helped with the copy-editing. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*

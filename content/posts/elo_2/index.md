@@ -229,6 +229,8 @@ The next Elo article will finally drill deeper into the often teased nuances of 
 
 *As always, you can find all the code for the simulations etc from [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/elo).*
 
+*How this article was made: I wrote the code and the text; AI helped with the plots and served as my editor. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 
 [^snooker-predictions]: There's a number of different decisions one needs to make for such a system, e.g., what matches to include, how to score them, the ubiquitous choice of \\(K\\), etc. If you want to compare my results with a different approach, take a look at [snooker-predictions.com](https://snooker-predictions.com/rankings.html) [🗄️](https://web.archive.org/web/20250419/https://snooker-predictions.com/rankings.html).
 [^42]: Seriously, it's not a Douglas Adams reference. The maths just worked out that way.

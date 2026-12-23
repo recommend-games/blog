@@ -59,3 +59,5 @@ Since 18 September the new model has been in the hands of a handful of people fr
 There is a lot more to say about how you re-implement a model from scratch and then prove it agrees with the thing it replaced: how the old artefacts were converted, how the training loop was rebuilt, how the memory diet was done and how we decided it was ready. Those are their own posts, and they'll land here over the coming weeks.
 
 For now: the engine has a new heart, and it beats the same way. 🫀
+
+*How this article was made: the switch to PyTorch was my own journey, with AI writing much of the new code under my direction. The article is largely an AI summary of that journey, which I then edited. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*

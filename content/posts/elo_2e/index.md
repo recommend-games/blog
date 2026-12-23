@@ -99,5 +99,7 @@ Thanks for reading along since June. See you for the next 48-team fever dream in
 
 *All the code, data snapshots and figures for this article live on [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/world_cup_2026). The full match-by-match grading table is [here](knockout_score_predictions.csv); the full 42-snapshot trajectory data is [here](probability_trajectory.csv).*
 
+*How this article was made: the simulation builds on the Elo model I designed for [snooker]({{<ref "posts/elo_2/index.md">}}). I set the direction; AI did most of the coding and the plots, adapted the model to the group stage and suggested the scoreline model. AI also drafted much of the text, which I then edited. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 [^bronze]: The bronze medal match sits outside the simulator's structured pipeline – it isn't part of the single-elimination bracket the model tracks – so it's excluded from the 31-match grading and covered separately, below.
 [^shootout-note]: "Underdog" here means the side the model gave less than 50% to win the tie inside 90 minutes; the shootout itself isn't separately modelled, so this is a real-world coincidence the simulator has no mechanism to have predicted.

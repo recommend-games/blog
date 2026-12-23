@@ -67,3 +67,5 @@ While I don't make predictions for the {{% kindersdj / %}} (simply because I hav
 I'll leave you with the remark that this was the second year in a row where both winners are on the high end of complexity for their respective awards. The jury keeps emphasising, and I hope the 'geek crowd will finally accept, that really all eligible games are considered for {{% sdj / %}} and the jury picks in the end the games which resonated best with the target audience. This could be a party game, a simple card game or a challenging deduction game. By and large, the hobby is alive and well, and the sixteen games on the longlist reflect its wide variety.
 
 As always, I'm already excited what the next year of games have in store for us. 🤓
+
+*How this article was made: I wrote the code and the text; AI extracted the jury members' ratings from their reviews in the Kritikenrundschau. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
