@@ -162,7 +162,7 @@ As in 2024, some caveats apply: ratings on BGG are a coarse measure of interest,
 
 You can find the results for all 206 reviews in [this CSV file](susd_effect.csv). If you want to verify the model and run the code yourself, as always you can find the complete code on [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/synthetic_control), including all the details on the data, the flags and the placebo test.
 
-*How this article was made: the analysis builds on the code I wrote for the [2024 article]({{<ref "posts/susd_effect/index.md">}}), which AI updated. The story is mine; AI drafted the text, which I then edited. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+*How this article was made: the analysis builds on the code I wrote for the [2024 article]({{<ref "posts/susd_effect/index.md">}}); AI updated it for this one. The story is mine; AI drafted the text, which I then edited. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
 
 
 [^flags]: Mostly (48 of the 55) because the synthetic twin's count drifts too far from the game's own before the review, and 7 because the game was too new to have enough history. The CSV file lists the reason for each review.
