@@ -24,4 +24,6 @@ That's the entire announcement. But the [last]({{<ref "posts/hiatus/index.md">}}
 
 *So what actually changes?* Nothing else. Same blog, same author, same [open source](https://gitlab.com/recommend.games), same complete absence of paywalls, ads or tracking. Just a name and an address that finally agree with each other.
 
+*How this article was made: AI drafted this announcement, which I then edited. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 [^playful]: Until two days before that first post, it was *Playful Data*. Naming things is hard.

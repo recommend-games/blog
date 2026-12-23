@@ -248,5 +248,7 @@ So even more than in previous years, I'll be excited to hear what the jury will 
 
 Finally, let's not forget {{% kindersdj / %}}. I'm really curious about that one – but from a regular customer's perspective, since I really appreciate the guidance to new games I can try with my kids. 👨‍👩‍👧‍👧
 
+*How this article was made: no AI was involved. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 
 [^eligible]: As every year, it's not straightforward to determine what games are eligible for the awards. Generally speaking, it'd be those games release between April 2022 and March 2023 into German retail. Hence, filtering by BGG release year will exclude games that were released earlier elsewhere, but only recently in Germany, and likewise let some games pass that have not seen a German release in that time window. I did my best to catch what I could, but there's always some that get away.

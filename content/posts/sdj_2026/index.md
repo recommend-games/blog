@@ -256,5 +256,7 @@ Also, let's not forget {{% kindersdj / %}} – my daughters are now 5 and 6 year
 
 Stay tuned for May 19th! 🤩
 
+*How this article was made: the predictions in this series run on code I wrote by hand years ago, which AI has since updated. The articles follow the format I've used [since 2021]({{<ref "posts/sdj_2021/index.md">}}), and the story is mine; AI helped with the copy-editing. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 
 [^eligible]: As every year, it's not straightforward to determine what games are eligible for the awards. Generally speaking, it'd be those games released between April 2025 and March 2026 into German retail. Hence, filtering by BGG release year will exclude games that were released earlier elsewhere, but only recently in Germany, and likewise let some games pass that have not seen a German release in that time window. I did my best to catch what I could, but there's always some that get away.

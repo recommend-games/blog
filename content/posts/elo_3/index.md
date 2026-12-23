@@ -139,6 +139,8 @@ The result is a smooth, monotone curve: higher \\(p\\) consistently leads to a l
 
 There's still one big limitation left: everything so far has assumed two-player games. In the next part of this series, we'll teach Elo to handle real multiplayer tables – the kind we actually have in modern board games – and only then move on to real-world data.
 
+*How this article was made: I wrote the Python code and the text; AI did most of the port to Rust and served as my editor. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 
 [^tennis-atp]: Interestingly, the Elo distribution for men's tennis (ATP) looks more similar to the one for snooker than to the one for women's tennis.
 [^snooker]: Remember that \\(K=42\\) I used in the [snooker article]({{<ref "posts/elo_2/index.md">}}#how-elo-predicts-the-winners)? I promised I'd explain in excruciating depth where it came from and I think I kept my promise.

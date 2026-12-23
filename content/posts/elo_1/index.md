@@ -166,6 +166,8 @@ You might have noticed and already complained that I didn't give a single concre
 
 I also want to shift the view from players' individual strengths to the overall distribution of ratings in order to answer the initial question of how we can quantify luck and skills in games in general. That's going to get even more scientific – find out in [part 3]({{<ref "posts/elo_3/index.md">}})! 🧑‍🔬
 
+*How this article was made: I wrote the code and the text; AI served as my editor. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+
 
 [^no-acronym]: Please note that Elo is a proper name and not an acronym, so please never ever spell it in all caps – it's disrespectful to the person who invented the rating system.
 [^multiplayer]: Since the Elo system was developed for chess, it's been originally formulated for two-player zero-sum games only. For simplicity, we stick with that case for this article. There are various ways to generalise to multiplayer settings and we shall examine those in [future articles]({{<ref "posts/elo_4/index.md">}}).

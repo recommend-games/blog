@@ -95,3 +95,5 @@ After calling only five out of eight winners correctly in the past four years, g
 Both {{% sdj %}}Spiel{{% /sdj %}} and {{% kdj %}}Kennerspiel{{% /kdj %}} winning designers wrote their own personal and very different headlines – one cannot help but be charmed by them. Dr Knizia's triple is a welcome opportunity to update my [designer hall of fame]({{<ref "posts/designer_hall_of_fame/index.md">}}), so look out for the article in the next few weeks. 🤓 *Update: [Here it is]({{<ref "posts/designer_hall_of_fame_2/index.md">}})!*
 
 Roll on next year – and maybe I'll finally let my daughters have a say on the grown-ups' games too. 😉
+
+*How this article was made: the predictions in this series run on code I wrote by hand years ago, which AI has since updated. The articles follow the format I've used [since 2021]({{<ref "posts/sdj_2021/index.md">}}), and the story is mine; AI helped with the copy-editing. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*

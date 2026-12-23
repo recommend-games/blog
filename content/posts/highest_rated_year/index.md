@@ -105,3 +105,5 @@ I don't think there's a definitive answer. [Grade inflation](https://en.wikipedi
 But it's also true that designer games are still a very young art form and their creators have made a tremendous amount of progress in their craft over the past decades. In that respect, it's understandable that gamers want to express their appreciation for those advances. Let's just hope we won't run out of rating space before this century is over: At the current pace, every game will be a perfect 10 by the year 2110.
 
 *You can find the full results from the ranking data [here](years_from_rankings.csv) and the test results [here](years_from_rankings_stats.csv), results from the rating data [here](years_from_ratings.csv) and corresponding test results [here](years_from_ratings_stats.csv). As always, you can find the full analysis code and notebooks on [GitLab](https://gitlab.com/recommend.games/blog/-/tree/master/experiments/highest_rated_year).*
+
+*How this article was made: no AI was involved. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
