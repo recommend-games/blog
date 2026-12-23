@@ -68,4 +68,4 @@ I'll leave you with the remark that this was the second year in a row where both
 
 As always, I'm already excited what the next year of games have in store for us. 🤓
 
-*How this article was made: I wrote the code and the text myself. AI extracted the jury members' ratings from their reviews in the Kritikenrundschau. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+*How this article was made: I wrote the code and the text; AI extracted the jury members' ratings from their reviews in the Kritikenrundschau. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*

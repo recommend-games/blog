@@ -144,4 +144,4 @@ This is a really tough one. From the overall reviews, it seems {{% game 367966 %
 
 Alright, that's it for the predictions, we'll see each other again in a couple of days to discuss the results. I know I'll be glued to the livestream. 🤩
 
-*How this article was made: I wrote the code and the text myself. AI extracted the jury members' ratings from their reviews in the Kritikenrundschau. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+*How this article was made: I wrote the code and the text; AI extracted the jury members' ratings from their reviews in the Kritikenrundschau. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*

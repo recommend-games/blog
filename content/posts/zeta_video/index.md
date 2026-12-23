@@ -29,4 +29,4 @@ But the real reason I wanted to draw your attention to the video: I just find it
 
 Enjoy! I promise, the next post will be about board games again… 😎
 
-*How this article was made: I wrote the text and the code behind the animation myself. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+*How this article was made: I wrote the text and the code behind the animation. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
