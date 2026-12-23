@@ -5,7 +5,7 @@ slug: elo-part-5-todo
 share_img: /posts/elo-part-5-todo/skill_vs_complexity.png
 author: Markus Shepherd
 type: post
-date: 2026-03-31T12:00:00+03:00
+date: 2027-01-01T12:00:00+03:00
 draft: true
 categories:
   - Elo series
@@ -17,7 +17,7 @@ tags:
 bgg_data: true
 ---
 
-{{< bokeh-js "3.8.1" >}}
+{{< bokeh-js "3.10.2" >}}
 
 TODO: Intro + Hook
 
