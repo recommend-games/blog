@@ -60,4 +60,4 @@ There is a lot more to say about how you re-implement a model from scratch and t
 
 For now: the engine has a new heart, and it beats the same way. 🫀
 
-*How this article was made: the switch to PyTorch was my own journey, but an AI coding agent wrote much of the new code along the way, under my direction. This article is largely an AI summary of that journey, which I then edited before it went out. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+*How this article was made: the switch to PyTorch was my own journey, with AI writing much of the new code under my direction. The article is largely an AI summary of that journey, which I then edited. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
