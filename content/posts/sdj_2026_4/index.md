@@ -96,4 +96,4 @@ Both {{% sdj %}}Spiel{{% /sdj %}} and {{% kdj %}}Kennerspiel{{% /kdj %}} winning
 
 Roll on next year – and maybe I'll finally let my daughters have a say on the grown-ups' games too. 😉
 
-*How this article was made: the predictions in this series run on code I wrote by hand years ago, which an AI coding agent has since updated. The articles follow the format I've used [since 2021]({{<ref "posts/sdj_2021/index.md">}}), and the story is mine; AI helped with the copy-editing. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+*How this article was made: the predictions in this series run on code I wrote by hand years ago, which AI has since updated. The articles follow the format I've used [since 2021]({{<ref "posts/sdj_2021/index.md">}}), and the story is mine; AI helped with the copy-editing. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*

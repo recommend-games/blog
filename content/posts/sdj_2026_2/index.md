@@ -152,4 +152,4 @@ The silver lining: my [honourable mentions]({{<ref "posts/sdj_2026/index.md#hono
 
 That's it for now, we'll be back soon with a little more in-depth analysis on the six nominees and their chances of winning an award. (And also my children's favourite for {{% kindersdj / %}}. 🥰)
 
-*How this article was made: the predictions in this series run on code I wrote by hand years ago, which an AI coding agent has since updated. The articles follow the format I've used [since 2021]({{<ref "posts/sdj_2021/index.md">}}), and the story is mine; AI helped with the copy-editing. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
+*How this article was made: the predictions in this series run on code I wrote by hand years ago, which AI has since updated. The articles follow the format I've used [since 2021]({{<ref "posts/sdj_2021/index.md">}}), and the story is mine; AI helped with the copy-editing. [More on how I use AI]({{<ref "page/about/index.md#how-i-use-ai">}}).*
